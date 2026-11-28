@@ -288,7 +288,41 @@ overflow-y: auto;
 }
   .children-row { gap:10px; }
 }
- 
+ @media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  header,
+  .search-panel,
+  #treeTitle + div {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #treeTitle {
+    margin: 0 0 15px !important;
+  }
+
+  #treeArea {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}
 </style>
 </head>
 
