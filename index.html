@@ -4101,7 +4101,37 @@ onclick="toggleFamilyGallery()">
     </div>
 </section>
 <!-- END FAMILY PHOTO GALLERY -->
+<!-- FAMILY NEWS & ANNOUNCEMENTS -->
+<section id="familyAnnouncementsSection" class="family-announcements-section hidden">
 
+    <button type="button" onclick="toggleFamilyAnnouncements()"
+    style="float:right;font-size:26px;background:none;border:0;color:white;cursor:pointer;">
+        ×
+    </button>
+
+    <h2>Family News & Announcements</h2>
+    <p>Latest news and updates from the Sayedan family</p>
+
+    <div id="familyAnnouncementsAdminPanel" style="display:none;">
+        <input type="text" id="announcementTitle"
+        placeholder="Announcement title">
+
+        <textarea id="announcementMessage"
+        placeholder="Write announcement..."></textarea>
+
+        <button type="button" onclick="publishFamilyAnnouncement()">
+            Publish Announcement
+        </button>
+
+        <p id="announcementStatus"></p>
+    </div>
+
+    <div id="familyAnnouncementsList">
+        <p>Loading announcements...</p>
+    </div>
+
+</section>
+<!-- END FAMILY NEWS & ANNOUNCEMENTS -->
   </header>
 </div>
  
