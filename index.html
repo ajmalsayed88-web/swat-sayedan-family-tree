@@ -6230,7 +6230,10 @@ function closeDashboard(){
   .setAttribute("aria-expanded","false");
 }
   // FAMILY PHOTO GALLERY
-
+function toggleFamilyGallery() {
+    const gallery = document.getElementById("familyGallerySection");
+    gallery.classList.toggle("hidden");
+}
 async function loadFamilyGallery() {
     const grid = document.getElementById("familyGalleryGrid");
     const adminPanel = document.getElementById("familyGalleryAdminPanel");
