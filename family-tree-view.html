@@ -289,9 +289,23 @@ overflow-y: auto;
   .children-row { gap:10px; }
 }
  @media print {
-  @page {
+
+  @page portraitPage {
+    size: portrait;
+    margin: 5mm;
+  }
+
+  @page landscapePage {
     size: landscape;
-    margin: 10mm;
+    margin: 5mm;
+  }
+
+  body.print-portrait {
+    page: portraitPage;
+  }
+
+  body.print-landscape {
+    page: landscapePage;
   }
 
   header,
@@ -302,16 +316,21 @@ overflow-y: auto;
 
   body {
     background: white !important;
+    margin: 0 !important;
   }
 
   main {
+    width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
   }
 
   #treeTitle {
-    margin: 0 0 15px !important;
+    display: block !important;
+    text-align: center;
+    margin: 0 0 8px !important;
+    font-size: 16px !important;
   }
 
   #treeArea {
@@ -321,6 +340,12 @@ overflow-y: auto;
     overflow: visible !important;
     border: none !important;
     padding: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #treeArea .tree-root {
+    justify-content: flex-start !important;
   }
 }
 </style>
