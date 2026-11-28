@@ -3949,6 +3949,40 @@ onclick="window.location.href='ancestor-history.html'">
 </div>
   </header>
 </div>
+  <!-- FAMILY PHOTO GALLERY -->
+<section id="familyGallerySection" class="family-gallery-section">
+    <div class="family-gallery-heading">
+        <h2>Family Photo Gallery</h2>
+        <p>Memories, moments and heritage of the Sayedan family</p>
+    </div>
+
+    <!-- ADMIN UPLOAD PANEL -->
+    <div id="familyGalleryAdminPanel" style="display:none;">
+        <input
+            type="file"
+            id="familyGalleryFile"
+            accept="image/jpeg,image/png,image/webp"
+        >
+
+        <input
+            type="text"
+            id="familyGalleryCaption"
+            placeholder="Write a photo caption"
+        >
+
+        <button type="button" onclick="uploadFamilyPhoto()">
+            Upload Photo
+        </button>
+
+        <p id="familyGalleryStatus"></p>
+    </div>
+
+    <!-- PHOTOS VISIBLE TO EVERYONE -->
+    <div id="familyGalleryGrid">
+        <p>Loading family photos...</p>
+    </div>
+</section>
+<!-- END FAMILY PHOTO GALLERY -->
 <div id="infoModal" class="login-modal hidden" onclick="closeInfoModal(event)">
  <section class="card login-card info-card">
   <button class="close-login" onclick="closeInfoModal()">×</button>
