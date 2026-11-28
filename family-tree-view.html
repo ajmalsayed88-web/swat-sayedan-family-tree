@@ -474,6 +474,32 @@ let currentPath = [];
 let childCache = new Map();
 let expandedBranches = new Set();
 function printFamilyTree(orientation) {
+  if (!treeCanvas) {
+    alert("Please search and select a family member first.");
+    return;
+  }
+
+  const oldZoom = treeCanvas.style.zoom;
+
+  const pageWidth = orientation === "landscape" ? 287 : 200;
+  const pageHeight = orientation === "landscape" ? 200 : 287;
+
+  const availableWidth = pageWidth * 96 / 25.4;
+  const availableHeight = pageHeight * 96 / 25.4;
+
+  const treeWidth = treeCanvas.scrollWidth;
+  const treeHeight = treeCanvas.scrollHeight;
+
+  const scale = Math.min(
+    1,
+    availableWidth / treeWidth,
+    availableHeight / treeHeight
+  );
+
+  treeCanvas.style.zoom = scale;
+  treeArea.scrollLeft = 0;
+  treeArea.scrollTop = 0;
+
   document.body.classList.remove(
     "print-portrait",
     "print-landscape"
@@ -481,14 +507,16 @@ function printFamilyTree(orientation) {
 
   document.body.classList.add("print-" + orientation);
 
-  window.print();
-
   window.addEventListener("afterprint", function() {
+    treeCanvas.style.zoom = oldZoom;
+
     document.body.classList.remove(
       "print-portrait",
       "print-landscape"
     );
   }, { once: true });
+
+  window.print();
 }
 function say(message) {
   statusBox.textContent = message;
