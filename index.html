@@ -6522,7 +6522,115 @@ async function uploadFamilyPhoto() {
 
     await loadFamilyGallery();
 }
+// FAMILY NEWS & ANNOUNCEMENTS
 
+function toggleFamilyAnnouncements() {
+    document.getElementById("familyAnnouncementsSection")
+        .classList.toggle("hidden");
+}
+
+async function loadFamilyAnnouncements() {
+    const list = document.getElementById("familyAnnouncementsList");
+    const adminPanel = document.getElementById("familyAnnouncementsAdminPanel");
+
+    if (!list || !adminPanel) return;
+
+    adminPanel.style.display = isAdmin ? "block" : "none";
+    list.textContent = "Loading announcements...";
+
+    const { data, error } = await db
+        .from("family_announcements")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        list.textContent = "Unable to load announcements: " + error.message;
+        return;
+    }
+
+    list.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        list.textContent = "No announcements yet.";
+        return;
+    }
+
+    data.forEach(item => {
+        const card = document.createElement("div");
+        card.style.cssText =
+            "background:rgba(255,255,255,0.12);padding:14px;margin:12px 0;border-radius:10px;";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const message = document.createElement("p");
+        message.textContent = item.message;
+
+        const date = document.createElement("small");
+        date.textContent = new Date(item.created_at).toLocaleDateString();
+
+        card.append(title, message, date);
+
+        if (isAdmin) {
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.textContent = "Delete";
+            deleteButton.onclick = () => deleteFamilyAnnouncement(item.id);
+            card.appendChild(deleteButton);
+        }
+
+        list.appendChild(card);
+    });
+}
+
+async function publishFamilyAnnouncement() {
+    if (!isAdmin) return;
+
+    const title = document.getElementById("announcementTitle").value.trim();
+    const message = document.getElementById("announcementMessage").value.trim();
+    const statusBox = document.getElementById("announcementStatus");
+
+    if (!title || !message) {
+        statusBox.textContent = "Please enter both title and message.";
+        return;
+    }
+
+    statusBox.textContent = "Publishing...";
+
+    const { error } = await db
+        .from("family_announcements")
+        .insert({ title, message });
+
+    if (error) {
+        statusBox.textContent = "Publish failed: " + error.message;
+        return;
+    }
+
+    document.getElementById("announcementTitle").value = "";
+    document.getElementById("announcementMessage").value = "";
+    statusBox.textContent = "Announcement published successfully!";
+
+    await loadFamilyAnnouncements();
+}
+
+async function deleteFamilyAnnouncement(id) {
+    if (!isAdmin) return;
+    if (!confirm("Are you sure you want to delete this announcement?")) return;
+
+    const { error } = await db
+        .from("family_announcements")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        alert("Delete failed: " + error.message);
+        return;
+    }
+
+    await loadFamilyAnnouncements();
+}
+
+// END FAMILY NEWS & ANNOUNCEMENTS
 // END FAMILY PHOTO GALLERY
  async function start(){
  if(SUPABASE_URL.includes("PASTE_")||SUPABASE_KEY.includes("PASTE_")){
