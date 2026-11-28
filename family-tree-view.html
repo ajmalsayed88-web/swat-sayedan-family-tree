@@ -475,53 +475,60 @@ let childCache = new Map();
 let expandedBranches = new Set();
 function printFamilyTree(orientation) {
   if (!treeCanvas) {
-    alert("Please search and select a family member first.");
+    alert("Please select a family member first.");
     return;
   }
 
   const root = treeCanvas.querySelector(".tree-root");
   if (!root) return;
 
-  const oldZoom = treeCanvas.style.zoom;
-  const oldWidth = treeCanvas.style.width;
-  const oldHeight = treeCanvas.style.height;
+  const old = {
+    zoom: treeCanvas.style.zoom,
+    width: treeCanvas.style.width,
+    height: treeCanvas.style.height,
+    left: root.style.left,
+    transform: root.style.transform,
+    position: root.style.position
+  };
 
   treeCanvas.style.zoom = "1";
+  root.style.left = "0";
+  root.style.transform = "none";
+  root.style.position = "relative";
+  root.style.width = "max-content";
 
-  const rect = root.getBoundingClientRect();
+  const width = root.scrollWidth;
+  const height = root.scrollHeight;
 
   const pageWidth = orientation === "landscape" ? 287 : 200;
-  const pageHeight = orientation === "landscape" ? 195 : 282;
+  const pageHeight = orientation === "landscape" ? 200 : 287;
 
   const availableWidth = pageWidth * 96 / 25.4;
-  const availableHeight = pageHeight * 96 / 25.4;
+  const availableHeight = (pageHeight - 15) * 96 / 25.4;
 
   const scale = Math.min(
-    availableWidth / rect.width,
-    availableHeight / rect.height,
-    1
+    availableWidth / width,
+    availableHeight / height
   );
 
-  treeCanvas.style.width = rect.width + "px";
-  treeCanvas.style.height = rect.height + "px";
-  treeCanvas.style.zoom = String(scale);
+  root.style.transform = "scale(" + scale + ")";
+  root.style.transformOrigin = "top left";
 
-  document.body.classList.remove(
-    "print-portrait",
-    "print-landscape"
-  );
+  treeCanvas.style.width = width * scale + "px";
+  treeCanvas.style.height = height * scale + "px";
 
+  document.body.classList.remove("print-portrait", "print-landscape");
   document.body.classList.add("print-" + orientation);
 
   window.addEventListener("afterprint", function() {
-    treeCanvas.style.zoom = oldZoom;
-    treeCanvas.style.width = oldWidth;
-    treeCanvas.style.height = oldHeight;
+    treeCanvas.style.zoom = old.zoom;
+    treeCanvas.style.width = old.width;
+    treeCanvas.style.height = old.height;
+    root.style.left = old.left;
+    root.style.transform = old.transform;
+    root.style.position = old.position;
 
-    document.body.classList.remove(
-      "print-portrait",
-      "print-landscape"
-    );
+    document.body.classList.remove("print-portrait", "print-landscape");
   }, { once: true });
 
   window.print();
