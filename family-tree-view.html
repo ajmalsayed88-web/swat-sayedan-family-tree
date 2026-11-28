@@ -345,10 +345,13 @@ overflow-y: auto;
     <div id="results"></div>
   </section>
 
-  <h2 id="treeTitle">Family Ancestral Tree</h2>
-  <div style="text-align:center;margin:15px;">
-  <button type="button" onclick="window.print()">
-    🖨 Print Family Tree
+ <div style="text-align:center;margin:15px;">
+  <button type="button" onclick="printFamilyTree('portrait')">
+    🖨 Print Portrait
+  </button>
+
+  <button type="button" onclick="printFamilyTree('landscape')">
+    🖨 Print Landscape
   </button>
 </div>
   <section id="treeArea"></section>
