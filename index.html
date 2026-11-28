@@ -6205,6 +6205,123 @@ function closeDashboard(){
  document.querySelector(".dashboard-toggle")
   .setAttribute("aria-expanded","false");
 }
+  // FAMILY PHOTO GALLERY
+
+async function loadFamilyGallery() {
+    const grid = document.getElementById("familyGalleryGrid");
+    const adminPanel = document.getElementById("familyGalleryAdminPanel");
+
+    if (!grid || !adminPanel) return;
+
+    adminPanel.style.display = isAdmin ? "block" : "none";
+
+    grid.textContent = "Loading family photos...";
+
+    const { data, error } = await db
+        .from("family_gallery")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        grid.textContent = "Unable to load family photos: " + error.message;
+        return;
+    }
+
+    grid.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        grid.textContent = "No family photos have been uploaded yet.";
+        return;
+    }
+
+    data.forEach(photo => {
+        const imageUrl = db.storage
+            .from("family-gallery")
+            .getPublicUrl(photo.image_path).data.publicUrl;
+
+        const card = document.createElement("div");
+        card.style.cssText =
+            "display:inline-block;width:220px;margin:10px;vertical-align:top;";
+
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = photo.caption || "Family photograph";
+        image.loading = "lazy";
+        image.style.cssText =
+            "width:100%;height:180px;object-fit:cover;border-radius:10px;";
+
+        const caption = document.createElement("p");
+        caption.textContent = photo.caption || "Sayedan Family";
+        caption.style.cssText = "text-align:center;font-weight:bold;";
+
+        card.append(image, caption);
+        grid.appendChild(card);
+    });
+}
+
+async function uploadFamilyPhoto() {
+    if (!isAdmin) return;
+
+    const fileInput = document.getElementById("familyGalleryFile");
+    const captionInput = document.getElementById("familyGalleryCaption");
+    const statusBox = document.getElementById("familyGalleryStatus");
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+        statusBox.textContent = "Please select a photo first.";
+        return;
+    }
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        statusBox.textContent = "Please select a JPG, PNG or WEBP image.";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        statusBox.textContent = "Photo must be smaller than 5 MB.";
+        return;
+    }
+
+    statusBox.textContent = "Uploading photo...";
+
+    const filePath = Date.now() + "-" +
+        crypto.randomUUID() + "-" +
+        file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+    const { error: uploadError } = await db.storage
+        .from("family-gallery")
+        .upload(filePath, file);
+
+    if (uploadError) {
+        statusBox.textContent = "Upload failed: " + uploadError.message;
+        return;
+    }
+
+    const { data: sessionData } = await db.auth.getSession();
+
+    const { error: saveError } = await db
+        .from("family_gallery")
+        .insert({
+            image_path: filePath,
+            caption: captionInput.value.trim(),
+            created_by: sessionData.session?.user?.id || null
+        });
+
+    if (saveError) {
+        await db.storage.from("family-gallery").remove([filePath]);
+        statusBox.textContent = "Could not save photo: " + saveError.message;
+        return;
+    }
+
+    fileInput.value = "";
+    captionInput.value = "";
+    statusBox.textContent = "Photo uploaded successfully!";
+
+    await loadFamilyGallery();
+}
+
+// END FAMILY PHOTO GALLERY
  async function start(){
  if(SUPABASE_URL.includes("PASTE_")||SUPABASE_KEY.includes("PASTE_")){
   status("Please add your Supabase Project URL and Publishable key in the code.");
