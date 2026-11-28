@@ -3824,48 +3824,22 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .stat-card {
         inset 0 3px 5px rgba(0,0,0,0.25),
         0 2px 0 #023D2C !important;
 }
-  /* FAMILY GALLERY POPUP PANEL */
+  /* COMPACT CENTERED FAMILY GALLERY */
 .family-gallery-section {
     position: fixed !important;
     top: 50% !important;
     left: 50% !important;
     transform: translate(-50%, -50%) !important;
     z-index: 9999 !important;
-    width: min(900px, calc(100vw - 30px)) !important;
-    max-height: calc(100vh - 40px) !important;
+    width: min(560px, calc(100vw - 30px)) !important;
+    max-height: 75vh !important;
     overflow-y: auto !important;
-    padding: 28px !important;
+    padding: 22px !important;
     background: linear-gradient(145deg, #0b3828, #176344) !important;
     border: 2px solid #c9a44c !important;
-    border-radius: 18px !important;
+    border-radius: 16px !important;
     box-shadow: 0 15px 45px rgba(0,0,0,0.5) !important;
     color: white !important;
-}
-
-.family-gallery-section > button:first-child {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-}
-
-.family-gallery-heading {
-    text-align: center;
-    margin-bottom: 22px;
-}
-
-.family-gallery-heading h2 {
-    color: #f5d98b;
-    margin: 5px 35px 10px;
-}
-
-.family-gallery-heading p {
-    color: #e4eee6;
-}
-
-@media (max-width: 600px) {
-    .family-gallery-section {
-        padding: 22px 14px !important;
-    }
 }
 </style>
 </head>
