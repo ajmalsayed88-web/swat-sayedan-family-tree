@@ -4022,7 +4022,9 @@ onclick="toggleFamilyGallery()">
     </div>
 
     <!-- ADMIN UPLOAD PANEL -->
-    <div id="familyGalleryAdminPanel" style="display:none;">
+<div id="familyGalleryAdminPanel" style="display:none;">
+
+    <div class="gallery-upload-row">
         <input
             type="file"
             id="familyGalleryFile"
@@ -4032,15 +4034,16 @@ onclick="toggleFamilyGallery()">
         <input
             type="text"
             id="familyGalleryCaption"
-            placeholder="Write a photo caption"
+            placeholder="Photo caption..."
         >
-
-        <button type="button" onclick="uploadFamilyPhoto()">
-            Upload Photo
-        </button>
-
-        <p id="familyGalleryStatus"></p>
     </div>
+
+    <button type="button" onclick="uploadFamilyPhoto()">
+        Upload Photo
+    </button>
+
+    <p id="familyGalleryStatus"></p>
+</div>
 
     <!-- PHOTOS VISIBLE TO EVERYONE -->
     <div id="familyGalleryGrid">
