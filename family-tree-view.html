@@ -448,7 +448,23 @@ window.addEventListener("mouseup", function() {
 let currentPath = [];
 let childCache = new Map();
 let expandedBranches = new Set();
+function printFamilyTree(orientation) {
+  document.body.classList.remove(
+    "print-portrait",
+    "print-landscape"
+  );
 
+  document.body.classList.add("print-" + orientation);
+
+  window.print();
+
+  window.addEventListener("afterprint", function() {
+    document.body.classList.remove(
+      "print-portrait",
+      "print-landscape"
+    );
+  }, { once: true });
+}
 function say(message) {
   statusBox.textContent = message;
 }
