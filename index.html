@@ -3841,6 +3841,35 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .stat-card {
     box-shadow: 0 15px 45px rgba(0,0,0,0.5) !important;
     color: white !important;
 }
+  /* GALLERY PHOTO AND CAPTION IN ONE ROW */
+#familyGalleryAdminPanel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+
+#familyGalleryAdminPanel input[type="file"] {
+    width: 50%;
+    min-width: 0;
+    font-size: 12px;
+}
+
+#familyGalleryAdminPanel input[type="text"] {
+    width: 50%;
+    min-width: 0;
+    padding: 10px;
+}
+
+@media (max-width: 450px) {
+    #familyGalleryAdminPanel {
+        flex-wrap: wrap;
+    }
+
+    #familyGalleryAdminPanel input {
+        width: 100%;
+    }
+}
 </style>
 </head>
 
