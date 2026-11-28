@@ -3909,6 +3909,52 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .stat-card {
         font-size: 10px;
     }
 }
+  /* FAMILY ANNOUNCEMENTS POPUP */
+.family-announcements-section {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 10000 !important;
+    width: min(560px, calc(100vw - 30px)) !important;
+    max-height: 75vh !important;
+    overflow-y: auto !important;
+    padding: 22px !important;
+    background: linear-gradient(145deg, #0b3828, #176344) !important;
+    border: 2px solid #c9a44c !important;
+    border-radius: 16px !important;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.5) !important;
+    color: white !important;
+}
+
+.family-announcements-section h2 {
+    color: #f2d58a;
+    text-align: center;
+}
+
+.family-announcements-section > p {
+    text-align: center;
+}
+
+#familyAnnouncementsAdminPanel input,
+#familyAnnouncementsAdminPanel textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 10px 0;
+    padding: 11px;
+    border: 1px solid #c9a44c;
+    border-radius: 8px;
+}
+
+#familyAnnouncementsAdminPanel textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#familyAnnouncementsList {
+    margin-top: 18px;
+}
 </style>
 </head>
 
