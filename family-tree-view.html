@@ -479,26 +479,32 @@ function printFamilyTree(orientation) {
     return;
   }
 
+  const root = treeCanvas.querySelector(".tree-root");
+  if (!root) return;
+
   const oldZoom = treeCanvas.style.zoom;
+  const oldWidth = treeCanvas.style.width;
+  const oldHeight = treeCanvas.style.height;
+
+  treeCanvas.style.zoom = "1";
+
+  const rect = root.getBoundingClientRect();
 
   const pageWidth = orientation === "landscape" ? 287 : 200;
-  const pageHeight = orientation === "landscape" ? 200 : 287;
+  const pageHeight = orientation === "landscape" ? 195 : 282;
 
   const availableWidth = pageWidth * 96 / 25.4;
   const availableHeight = pageHeight * 96 / 25.4;
 
-  const treeWidth = treeCanvas.scrollWidth;
-  const treeHeight = treeCanvas.scrollHeight;
-
   const scale = Math.min(
-    1,
-    availableWidth / treeWidth,
-    availableHeight / treeHeight
+    availableWidth / rect.width,
+    availableHeight / rect.height,
+    1
   );
 
-  treeCanvas.style.zoom = scale;
-  treeArea.scrollLeft = 0;
-  treeArea.scrollTop = 0;
+  treeCanvas.style.width = rect.width + "px";
+  treeCanvas.style.height = rect.height + "px";
+  treeCanvas.style.zoom = String(scale);
 
   document.body.classList.remove(
     "print-portrait",
@@ -509,6 +515,8 @@ function printFamilyTree(orientation) {
 
   window.addEventListener("afterprint", function() {
     treeCanvas.style.zoom = oldZoom;
+    treeCanvas.style.width = oldWidth;
+    treeCanvas.style.height = oldHeight;
 
     document.body.classList.remove(
       "print-portrait",
