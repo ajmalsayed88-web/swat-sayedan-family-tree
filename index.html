@@ -3870,6 +3870,45 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .stat-card {
         width: 100%;
     }
 }
+  /* JOIN PHOTO FILE AND CAPTION */
+.gallery-upload-row {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 12px;
+}
+
+.gallery-upload-row input[type="file"] {
+    width: 50%;
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid #c9a44c;
+    border-radius: 8px 0 0 8px;
+    background: white;
+    color: #193b2c;
+}
+
+.gallery-upload-row input[type="text"] {
+    width: 50%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #c9a44c;
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+    outline: none;
+}
+
+#familyGalleryAdminPanel > button {
+    display: block;
+    margin: 0 auto;
+}
+
+@media (max-width: 450px) {
+    .gallery-upload-row input[type="file"] {
+        font-size: 10px;
+    }
+}
 </style>
 </head>
 
