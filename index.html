@@ -4001,6 +4001,79 @@ html[lang="en"] .upper-section:not(.tree-view-active) .hero h1 {
         line-height: 1.6 !important;
     }
 }
+  /* COMPACT ICON NAVIGATION — EXPAND ON HOVER */
+.upper-section:not(.tree-view-active) .hero-buttons-left {
+    width: 64px !important;
+    left: 22px !important;
+    right: auto !important;
+    gap: 10px !important;
+    overflow: visible !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow {
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    max-height: 58px !important;
+    padding: 7px !important;
+    box-sizing: border-box !important;
+    justify-content: space-between !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    transition: width 0.3s ease, max-width 0.3s ease !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-icon {
+    width: 23px !important;
+    height: 23px !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .arrow-tip {
+    font-size: 21px !important;
+    margin-left: 0 !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow > span:not(.arrow-tip) {
+    opacity: 0 !important;
+    max-width: 0 !important;
+    overflow: hidden !important;
+    transition: opacity 0.2s ease, max-width 0.3s ease !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:hover,
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:focus-visible {
+    width: 235px !important;
+    max-width: 235px !important;
+    z-index: 50 !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:hover > span:not(.arrow-tip),
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:focus-visible > span:not(.arrow-tip) {
+    opacity: 1 !important;
+    max-width: 170px !important;
+    margin-left: 8px !important;
+}
+
+/* Keep labels readable on touch-screen phones */
+@media (max-width: 600px) {
+    .upper-section:not(.tree-view-active) .hero-buttons-left {
+        width: 190px !important;
+        left: 10px !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow {
+        width: 190px !important;
+        max-width: 190px !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow > span:not(.arrow-tip) {
+        opacity: 1 !important;
+        max-width: 150px !important;
+        margin-left: 8px !important;
+    }
+}
 </style>
 </head>
 
