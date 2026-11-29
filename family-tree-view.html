@@ -496,6 +496,9 @@ function printFamilyTree(orientation) {
   const root = treeCanvas.querySelector(".tree-root");
   if (!root) return;
 
+  const cards = [...root.querySelectorAll(".person-card")];
+  if (!cards.length) return;
+
   const old = {
     zoom: treeCanvas.style.zoom,
     width: treeCanvas.style.width,
@@ -515,10 +518,6 @@ function printFamilyTree(orientation) {
   root.style.position = "relative";
   root.style.width = "max-content";
 
-  const cards = [...root.querySelectorAll(".person-card")];
-
-  if (!cards.length) return;
-
   const rootRect = root.getBoundingClientRect();
   const rects = cards.map(card => card.getBoundingClientRect());
 
@@ -537,40 +536,43 @@ function printFamilyTree(orientation) {
   const availableHeight = (pageHeight - 20) * 96 / 25.4;
 
   const scale = Math.min(
-  availableWidth / width,
-  availableHeight / height
-);
+    availableWidth / width,
+    availableHeight / height
+  );
 
-const scaleY = Math.min(
-  scale * 1.30,
-  availableHeight / height
-);
+  const scaledWidth = width * scale;
+  const scaledHeight = height * scale;
 
-root.style.left = (10 - minX) + "px";
-root.style.top = (10 - minY) + "px";
-root.style.transform = "scale(" + scale + "," + scaleY + ")";
-root.style.transformOrigin = "top left";
+  const offsetX = (availableWidth - scaledWidth) / 2;
+  const offsetY = (availableHeight - scaledHeight) / 2;
 
-treeCanvas.style.width = (width * scale) + "px";
-treeCanvas.style.height = (height * scaleY) + "px";
-  document.body.classList.remove("print-portrait", "print-landscape");
-document.body.classList.add("print-" + orientation);
+  root.style.left = (offsetX / scale - minX + 10) + "px";
+  root.style.top = (offsetY / scale - minY + 10) + "px";
+  root.style.transform = "scale(" + scale + ")";
+  root.style.transformOrigin = "top left";
 
-window.addEventListener("afterprint", function() {
-  treeCanvas.style.zoom = old.zoom;
-  treeCanvas.style.width = old.width;
-  treeCanvas.style.height = old.height;
-  root.style.left = old.left;
-  root.style.top = old.top;
-  root.style.transform = old.transform;
-  root.style.transformOrigin = old.transformOrigin;
-  root.style.position = old.position;
-  root.style.width = old.rootWidth;
+  treeCanvas.style.width = availableWidth + "px";
+  treeCanvas.style.height = availableHeight + "px";
 
   document.body.classList.remove("print-portrait", "print-landscape");
-}, { once: true });
+  document.body.classList.add("print-" + orientation);
 
-window.print();
+  window.addEventListener("afterprint", function() {
+    treeCanvas.style.zoom = old.zoom;
+    treeCanvas.style.width = old.width;
+    treeCanvas.style.height = old.height;
+
+    root.style.left = old.left;
+    root.style.top = old.top;
+    root.style.transform = old.transform;
+    root.style.transformOrigin = old.transformOrigin;
+    root.style.position = old.position;
+    root.style.width = old.rootWidth;
+
+    document.body.classList.remove("print-portrait", "print-landscape");
+  }, { once: true });
+
+  window.print();
 }
 function say(message) {
   statusBox.textContent = message;
