@@ -4570,6 +4570,21 @@ html[lang="en"] .upper-section:not(.tree-view-active) .hero h1 {
         margin-top: 3px !important;
     }
 }
+  /* REDUCE SPACE BETWEEN TITLE AND DESCRIPTION */
+.upper-section:not(.tree-view-active) .hero h1 {
+    margin-bottom: 0 !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-description {
+    padding-top: 0 !important;
+    margin-top: -5px !important;
+}
+
+@media (max-width: 600px) {
+    .upper-section:not(.tree-view-active) .hero-description {
+        margin-top: -7px !important;
+    }
+}
 </style>
 </head>
 
