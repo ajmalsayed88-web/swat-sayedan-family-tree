@@ -4452,6 +4452,61 @@ html[lang="en"] .upper-section:not(.tree-view-active) .hero h1 {
         margin: 0 auto 15px !important;
     }
 }
+  /* MOBILE HEADER — SINGLE ROW */
+@media (max-width: 600px) {
+
+    .upper-section:not(.tree-view-active) .dashboard-toggle {
+        top: 10px !important;
+        left: 8px !important;
+        right: auto !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 32px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        z-index: 20 !important;
+    }
+
+    .upper-section:not(.tree-view-active) .dashboard-toggle::before {
+        content: "☰";
+        font-size: 19px;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons {
+        position: absolute !important;
+        top: 10px !important;
+        right: 8px !important;
+        left: auto !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 3px !important;
+        z-index: 20 !important;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons .top-nav-icon {
+        width: 27px !important;
+        min-width: 27px !important;
+        height: 30px !important;
+        padding: 5px !important;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons .top-nav-icon svg {
+        width: 15px !important;
+        height: 15px !important;
+    }
+
+    .upper-section:not(.tree-view-active) #languageToggle {
+        width: 38px !important;
+        min-width: 38px !important;
+        height: 30px !important;
+        padding: 0 4px !important;
+        font-size: 11px !important;
+    }
+}
 </style>
 </head>
 
