@@ -4773,6 +4773,27 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description {
         left: 18px !important;
     }
 }
+  /* ENABLE HOMEPAGE VERTICAL SCROLLBAR */
+html:has(.upper-section:not(.tree-view-active)),
+body:has(.upper-section:not(.tree-view-active)) {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+}
+
+.upper-section:not(.tree-view-active) {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+}
+
+.upper-section:not(.tree-view-active) .hero {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+}
 </style>
 </head>
 
