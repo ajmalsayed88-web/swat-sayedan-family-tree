@@ -3973,7 +3973,18 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .stat-card {
     box-sizing: border-box !important;
     flex: 0 0 118px !important;
 }
+/* HOMEPAGE TITLE — REFINED SPACING */
+html[lang="en"] .upper-section:not(.tree-view-active) .hero h1 {
+    font-size: clamp(32px, 4vw, 46px) !important;
+    line-height: 1.25 !important;
+    margin: 0 auto 8px !important;
+}
 
+@media (max-width: 600px) {
+    html[lang="en"] .upper-section:not(.tree-view-active) .hero h1 {
+        font-size: clamp(27px, 7vw, 34px) !important;
+    }
+}
 </style>
 </head>
 
