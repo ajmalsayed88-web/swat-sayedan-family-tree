@@ -536,22 +536,7 @@ function printFamilyTree(orientation) {
   const availableWidth = pageWidth * 96 / 25.4;
   const availableHeight = (pageHeight - 20) * 96 / 25.4;
 
-  const scale = Math.min(
-    availableWidth / width,
-    availableHeight / height
-  );
-
-  root.style.left = (10 - minX) + "px";
-  root.style.top = (10 - minY) + "px";
-  root.style.transform = "scale(" + scale + ")";
-  root.style.transformOrigin = "top left";
-
-  treeCanvas.style.width = (width * scale) + "px";
   treeCanvas.style.height = (height * scale) + "px";
-
-  document.body.classList.remove("print-portrait", "print-landscape");
-  document.body.classList.add("print-" + orientation);
-
   window.addEventListener("afterprint", function() {
     treeCanvas.style.zoom = old.zoom;
     treeCanvas.style.width = old.width;
