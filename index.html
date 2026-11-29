@@ -4168,6 +4168,91 @@ html[lang="en"] .upper-section:not(.tree-view-active) .hero h1 {
     }
 }
 
+/* ROYAL EMERALD & GOLD TOP NAVIGATION */
+.upper-section:not(.tree-view-active) .top-nav-icons {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.upper-section:not(.tree-view-active) .top-nav-icons .top-nav-icon {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    padding: 9px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background: linear-gradient(145deg, #075b40, #023b2c) !important;
+    color: #f5d98b !important;
+    border: 1px solid rgba(229,195,109,0.55) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.20) !important;
+
+    transition: background 0.25s ease,
+                box-shadow 0.25s ease,
+                transform 0.25s ease !important;
+}
+
+.upper-section:not(.tree-view-active) .top-nav-icons .top-nav-icon svg {
+    width: 19px !important;
+    height: 19px !important;
+    stroke: currentColor !important;
+}
+
+.upper-section:not(.tree-view-active) .top-nav-icons .top-nav-icon:hover {
+    background: linear-gradient(145deg, #d8b45e, #b58b35) !important;
+    color: #073b2b !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* LANGUAGE SWITCH */
+.upper-section:not(.tree-view-active) #languageToggle {
+    height: 40px !important;
+    min-width: 52px !important;
+    padding: 0 10px !important;
+    background: linear-gradient(145deg, #075b40, #023b2c) !important;
+    color: #f5d98b !important;
+    border: 1px solid rgba(229,195,109,0.55) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.20) !important;
+    transition: all 0.25s ease !important;
+}
+
+.upper-section:not(.tree-view-active) #languageToggle:hover {
+    background: linear-gradient(145deg, #d8b45e, #b58b35) !important;
+    color: #073b2b !important;
+}
+
+/* MOBILE NAVIGATION */
+@media (max-width: 600px) {
+    .upper-section:not(.tree-view-active) .top-nav-icons {
+        gap: 5px !important;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons .top-nav-icon {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        padding: 7px !important;
+        border-radius: 10px !important;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons .top-nav-icon svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .upper-section:not(.tree-view-active) #languageToggle {
+        height: 32px !important;
+        min-width: 43px !important;
+        padding: 0 7px !important;
+        border-radius: 10px !important;
+    }
+}
+
 </style>
 </head>
 
