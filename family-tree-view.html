@@ -553,6 +553,25 @@ root.style.transformOrigin = "top left";
 
 treeCanvas.style.width = (width * scale) + "px";
 treeCanvas.style.height = (height * scaleY) + "px";
+  document.body.classList.remove("print-portrait", "print-landscape");
+document.body.classList.add("print-" + orientation);
+
+window.addEventListener("afterprint", function() {
+  treeCanvas.style.zoom = old.zoom;
+  treeCanvas.style.width = old.width;
+  treeCanvas.style.height = old.height;
+  root.style.left = old.left;
+  root.style.top = old.top;
+  root.style.transform = old.transform;
+  root.style.transformOrigin = old.transformOrigin;
+  root.style.position = old.position;
+  root.style.width = old.rootWidth;
+
+  document.body.classList.remove("print-portrait", "print-landscape");
+}, { once: true });
+
+window.print();
+}
 function say(message) {
   statusBox.textContent = message;
 }
