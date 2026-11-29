@@ -4744,6 +4744,35 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description {
         line-height: 1.7 !important;
     }
 }
+  /* FIXED TOP NAVIGATION — DESKTOP */
+@media (min-width: 601px) {
+    .upper-section:not(.tree-view-active) .dashboard-toggle,
+    .upper-section:not(.tree-view-active) .top-nav-icons {
+        position: fixed !important;
+        top: 18px !important;
+        z-index: 9999 !important;
+    }
+
+    .upper-section:not(.tree-view-active) .dashboard-toggle {
+        left: 22px !important;
+        right: auto !important;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons {
+        right: 18px !important;
+        left: auto !important;
+    }
+
+    html[lang="ur"] .upper-section:not(.tree-view-active) .dashboard-toggle {
+        left: auto !important;
+        right: 22px !important;
+    }
+
+    html[lang="ur"] .upper-section:not(.tree-view-active) .top-nav-icons {
+        right: auto !important;
+        left: 18px !important;
+    }
+}
 </style>
 </head>
 
