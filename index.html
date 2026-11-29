@@ -4827,6 +4827,30 @@ body:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-track {
         margin-top: 25px !important;
     }
 }
+  /* DESKTOP: PLACE FOUR NAVIGATION BUTTONS BELOW STATISTICS */
+@media (min-width: 601px) {
+    .upper-section:not(.tree-view-active) .hero {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-content {
+        display: contents !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-logo { order: 1; }
+    .upper-section:not(.tree-view-active) .hero-label { order: 2; }
+    .upper-section:not(.tree-view-active) .hero h1 { order: 3; }
+    .upper-section:not(.tree-view-active) .hero-description { order: 4; }
+
+    .upper-section:not(.tree-view-active) .home-stats {
+        order: 5 !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-buttons-left {
+        order: 6 !important;
+    }
+}
 </style>
 </head>
 
