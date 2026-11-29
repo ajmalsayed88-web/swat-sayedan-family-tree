@@ -4797,6 +4797,36 @@ html:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-track,
 body:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-track {
     background: #eeeeee !important;
 }
+  /* EXPAND HOMEPAGE — ALLOW NATURAL PAGE HEIGHT */
+@media (min-width: 601px) {
+    html:has(.upper-section:not(.tree-view-active)),
+    body:has(.upper-section:not(.tree-view-active)) {
+        height: auto !important;
+        min-height: 100vh !important;
+        max-height: none !important;
+        overflow-x: hidden !important;
+        overflow-y: scroll !important;
+    }
+
+    .upper-section:not(.tree-view-active),
+    .upper-section:not(.tree-view-active) .hero {
+        height: auto !important;
+        min-height: 115vh !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero {
+        align-items: flex-start !important;
+        padding-top: 90px !important;
+        padding-bottom: 80px !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-content {
+        align-content: start !important;
+        margin-top: 25px !important;
+    }
+}
 </style>
 </head>
 
