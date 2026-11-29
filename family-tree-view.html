@@ -288,15 +288,15 @@ overflow-y: auto;
 }
   .children-row { gap:10px; }
 }
- @media print {
+@media print {
 
   @page portraitPage {
-    size: portrait;
+    size: A4 portrait;
     margin: 5mm;
   }
 
   @page landscapePage {
-    size: landscape;
+    size: A4 landscape;
     margin: 5mm;
   }
 
@@ -308,15 +308,18 @@ overflow-y: auto;
     page: landscapePage;
   }
 
+  html, body {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
   header,
   .search-panel,
   #treeTitle + div {
     display: none !important;
-  }
-
-  body {
-    background: white !important;
-    margin: 0 !important;
   }
 
   main {
@@ -328,24 +331,34 @@ overflow-y: auto;
 
   #treeTitle {
     display: block !important;
-    text-align: center;
-    margin: 0 0 8px !important;
-    font-size: 16px !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    margin: 0 0 5mm !important;
   }
 
   #treeArea {
+    display: block !important;
     width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
-    border: none !important;
     padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
   #treeArea .tree-root {
     justify-content: flex-start !important;
+    min-width: 0 !important;
+    break-inside: avoid !important;
+  }
+
+  .person-branch,
+  .person-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 }
 </style>
