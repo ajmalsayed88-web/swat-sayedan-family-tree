@@ -288,6 +288,7 @@ overflow-y: auto;
 }
   .children-row { gap:10px; }
 }
+
 @media print {
 
   @page portraitPage {
@@ -334,6 +335,8 @@ overflow-y: auto;
     text-align: center !important;
     font-size: 14px !important;
     margin: 0 0 5mm !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
 
   #treeArea {
@@ -345,14 +348,19 @@ overflow-y: auto;
     padding: 0 !important;
     margin: 0 !important;
     border: none !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
+    break-before: avoid !important;
+    page-break-before: avoid !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
   }
 
   #treeArea .tree-root {
+    display: flex !important;
     justify-content: flex-start !important;
+    width: max-content !important;
     min-width: 0 !important;
-    break-inside: avoid !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
   }
 
   .person-branch,
@@ -361,6 +369,7 @@ overflow-y: auto;
     page-break-inside: avoid !important;
   }
 }
+
 </style>
 </head>
 
