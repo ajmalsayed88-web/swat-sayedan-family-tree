@@ -486,6 +486,7 @@ window.addEventListener("mouseup", function() {
 let currentPath = [];
 let childCache = new Map();
 let expandedBranches = new Set();
+
 function printFamilyTree(orientation) {
   if (!treeCanvas) {
     alert("Please select a family member first.");
@@ -500,35 +501,53 @@ function printFamilyTree(orientation) {
     width: treeCanvas.style.width,
     height: treeCanvas.style.height,
     left: root.style.left,
+    top: root.style.top,
     transform: root.style.transform,
-    position: root.style.position
+    transformOrigin: root.style.transformOrigin,
+    position: root.style.position,
+    rootWidth: root.style.width
   };
 
   treeCanvas.style.zoom = "1";
   root.style.left = "0";
+  root.style.top = "0";
   root.style.transform = "none";
   root.style.position = "relative";
   root.style.width = "max-content";
 
-  const width = root.scrollWidth;
-  const height = root.scrollHeight;
+  const cards = [...root.querySelectorAll(".person-card")];
+
+  if (!cards.length) return;
+
+  const rootRect = root.getBoundingClientRect();
+  const rects = cards.map(card => card.getBoundingClientRect());
+
+  const minX = Math.min(...rects.map(r => r.left)) - rootRect.left;
+  const maxX = Math.max(...rects.map(r => r.right)) - rootRect.left;
+  const minY = Math.min(...rects.map(r => r.top)) - rootRect.top;
+  const maxY = Math.max(...rects.map(r => r.bottom)) - rootRect.top;
+
+  const width = maxX - minX + 20;
+  const height = maxY - minY + 20;
 
   const pageWidth = orientation === "landscape" ? 287 : 200;
   const pageHeight = orientation === "landscape" ? 200 : 287;
 
   const availableWidth = pageWidth * 96 / 25.4;
-  const availableHeight = (pageHeight - 15) * 96 / 25.4;
+  const availableHeight = (pageHeight - 20) * 96 / 25.4;
 
   const scale = Math.min(
     availableWidth / width,
     availableHeight / height
   );
 
+  root.style.left = (10 - minX) + "px";
+  root.style.top = (10 - minY) + "px";
   root.style.transform = "scale(" + scale + ")";
   root.style.transformOrigin = "top left";
 
-  treeCanvas.style.width = width * scale + "px";
-  treeCanvas.style.height = height * scale + "px";
+  treeCanvas.style.width = (width * scale) + "px";
+  treeCanvas.style.height = (height * scale) + "px";
 
   document.body.classList.remove("print-portrait", "print-landscape");
   document.body.classList.add("print-" + orientation);
@@ -538,14 +557,18 @@ function printFamilyTree(orientation) {
     treeCanvas.style.width = old.width;
     treeCanvas.style.height = old.height;
     root.style.left = old.left;
+    root.style.top = old.top;
     root.style.transform = old.transform;
+    root.style.transformOrigin = old.transformOrigin;
     root.style.position = old.position;
+    root.style.width = old.rootWidth;
 
     document.body.classList.remove("print-portrait", "print-landscape");
   }, { once: true });
 
   window.print();
 }
+
 function say(message) {
   statusBox.textContent = message;
 }
