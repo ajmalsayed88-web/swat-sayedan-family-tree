@@ -4773,26 +4773,29 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description {
         left: 18px !important;
     }
 }
-  /* ENABLE HOMEPAGE VERTICAL SCROLLBAR */
+  /* ALWAYS SHOW HOMEPAGE VERTICAL SCROLLBAR */
 html:has(.upper-section:not(.tree-view-active)),
 body:has(.upper-section:not(.tree-view-active)) {
-    height: auto !important;
-    min-height: 100% !important;
     overflow-x: hidden !important;
-    overflow-y: auto !important;
+    overflow-y: scroll !important;
     scrollbar-width: thin !important;
+    scrollbar-color: #999 #eeeeee !important;
 }
 
-.upper-section:not(.tree-view-active) {
-    height: auto !important;
-    min-height: 100vh !important;
-    overflow: visible !important;
+html:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar,
+body:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar {
+    width: 9px !important;
 }
 
-.upper-section:not(.tree-view-active) .hero {
-    height: auto !important;
-    min-height: 100vh !important;
-    overflow: visible !important;
+html:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-thumb,
+body:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-thumb {
+    background: #999 !important;
+    border-radius: 8px !important;
+}
+
+html:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-track,
+body:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-track {
+    background: #eeeeee !important;
 }
 </style>
 </head>
