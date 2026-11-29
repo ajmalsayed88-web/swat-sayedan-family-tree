@@ -4074,6 +4074,100 @@ html[lang="en"] .upper-section:not(.tree-view-active) .hero h1 {
         margin-left: 8px !important;
     }
 }
+  
+/* ROYAL EMERALD ICON NAVIGATION */
+.upper-section:not(.tree-view-active) .hero-buttons-left {
+    width: 62px !important;
+    left: 22px !important;
+    right: auto !important;
+    gap: 12px !important;
+    overflow: visible !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow {
+    width: 62px !important;
+    min-width: 62px !important;
+    max-width: 62px !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    max-height: 56px !important;
+    padding: 0 10px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+
+    background: linear-gradient(145deg, #075b40, #023b2c) !important;
+    border: 1px solid #c9a653 !important;
+    border-radius: 13px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22) !important;
+
+    transform: none !important;
+    transition: width 0.3s ease, max-width 0.3s ease,
+                background 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-icon {
+    width: 25px !important;
+    height: 25px !important;
+    flex-shrink: 0 !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .arrow-tip {
+    color: #e6c36d !important;
+    font-size: 22px !important;
+    margin: 0 !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow > span:not(.arrow-tip) {
+    opacity: 0 !important;
+    max-width: 0 !important;
+    overflow: hidden !important;
+    transition: opacity 0.2s ease, max-width 0.3s ease !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:hover,
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:focus-visible {
+    width: 235px !important;
+    max-width: 235px !important;
+    background: linear-gradient(145deg, #08734f, #034832) !important;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.28) !important;
+    border-color: #f0d58a !important;
+    transform: translateX(3px) !important;
+    z-index: 50 !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:hover > span:not(.arrow-tip),
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:focus-visible > span:not(.arrow-tip) {
+    opacity: 1 !important;
+    max-width: 170px !important;
+    margin-left: 9px !important;
+    color: #fff8e7 !important;
+}
+
+/* MOBILE: KEEP BUTTON LABELS VISIBLE */
+@media (max-width: 600px) {
+    .upper-section:not(.tree-view-active) .hero-buttons-left {
+        width: 190px !important;
+        left: 10px !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow {
+        width: 190px !important;
+        max-width: 190px !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow > span:not(.arrow-tip) {
+        opacity: 1 !important;
+        max-width: 150px !important;
+        margin-left: 8px !important;
+        color: #fff8e7 !important;
+    }
+}
+
 </style>
 </head>
 
