@@ -4971,6 +4971,27 @@ body:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-track {
         white-space: normal !important;
     }
 }
+  /* DESKTOP — MAKE HOMEPAGE STATISTICS CLEAR */
+@media (min-width: 601px) {
+    .upper-section:not(.tree-view-active) .stat-card {
+        background: #ffffff !important;
+        border: 1px solid #dedee3 !important;
+        color: #202123 !important;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.06) !important;
+    }
+
+    .upper-section:not(.tree-view-active) .stat-card strong,
+    .upper-section:not(.tree-view-active) .stat-card span {
+        color: #202123 !important;
+    }
+
+    .upper-section:not(.tree-view-active) .stat-icon,
+    .upper-section:not(.tree-view-active) .stat-icon path,
+    .upper-section:not(.tree-view-active) .stat-icon circle {
+        color: #565b63 !important;
+        stroke: #565b63 !important;
+    }
+}
 </style>
 </head>
 
