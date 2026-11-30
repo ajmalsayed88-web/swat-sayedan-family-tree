@@ -5170,20 +5170,24 @@ body:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-track {
         opacity: 1 !important;
         max-width: none !important;
         margin: 0 !important;
-        font-size: 13px !important;
-      background: #F3EAD8 !important;
-color: #343541 !important;
-border: 1px solid #B89A5A !important;
-box-shadow: 0 2px 6px rgba(0,0,0,0.08) !important;
-      .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow::before,
-.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow::after {
-    background: #F3EAD8 !important;
-    background-image: none !important;
-}
+                font-size: 13px !important;
     }
 
-    .upper-section:not(.tree-view-active) .hero-buttons-left .arrow-tip {
-        display: none !important;
+    /* FULL CREAM BUTTON */
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow,
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:hover,
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:focus-visible {
+        background: #F3EAD8 !important;
+        background-image: none !important;
+        color: #343541 !important;
+        border: 1px solid #B89A5A !important;
+        box-shadow: 0 3px 7px rgba(0,0,0,0.12) !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow::before,
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow::after {
+        background: #F3EAD8 !important;
+        background-image: none !important;
     }
 }
 </style>
