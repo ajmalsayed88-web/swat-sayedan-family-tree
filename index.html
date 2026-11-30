@@ -5082,6 +5082,43 @@ body:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-track {
         height: 19px !important;
     }
 }
+  /* BEIGE TOP BAR — REMOVE ICON BOXES */
+@media (min-width: 601px) {
+
+    .upper-section:not(.tree-view-active) .top-nav-icons::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 76px;
+        background: #f3ead8;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons .top-nav-icon,
+    .upper-section:not(.tree-view-active) #languageToggle {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons .top-nav-icon {
+        color: #343541 !important;
+    }
+
+    .upper-section:not(.tree-view-active) #languageToggle {
+        color: #343541 !important;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons .top-nav-icon:hover,
+    .upper-section:not(.tree-view-active) #languageToggle:hover {
+        background: rgba(0,0,0,0.06) !important;
+        transform: none !important;
+    }
+}
 </style>
 </head>
 
