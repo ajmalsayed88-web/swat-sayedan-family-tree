@@ -5131,6 +5131,52 @@ body:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-track {
         z-index: 10001 !important;
     }
 }
+  /* DESKTOP: FOUR FULLY EXPANDED BUTTONS IN TWO ROWS */
+@media (min-width: 601px) {
+    .upper-section:not(.tree-view-active) .hero-buttons-left {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: min(520px, 100%) !important;
+        max-width: 520px !important;
+        margin: 18px auto !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        justify-content: center !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 60px !important;
+        min-height: 60px !important;
+        max-height: 60px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        padding: 10px 14px !important;
+        clip-path: none !important;
+        overflow: visible !important;
+        transform: none !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow > span:not(.arrow-tip) {
+        display: inline !important;
+        opacity: 1 !important;
+        max-width: none !important;
+        margin: 0 !important;
+        font-size: 13px !important;
+    }
+
+    .upper-section:not(.tree-view-active) .hero-buttons-left .arrow-tip {
+        display: none !important;
+    }
+}
 </style>
 </head>
 
