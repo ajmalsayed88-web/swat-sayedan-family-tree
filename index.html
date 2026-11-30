@@ -5191,7 +5191,23 @@ max-height: 72px !important;
         background-image: none !important;
     }
 }
-  /* STOP ARROW MOVEMENT — FOUR HOMEPAGE BUTTONS ONLY */
+ /* KEEP FOUR HOMEPAGE BUTTONS FIXED */
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow,
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:hover,
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:focus,
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:focus-visible,
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:active {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+.upper-section:not(.tree-view-active) .hero-buttons-left .premium-icon,
 .upper-section:not(.tree-view-active) .hero-buttons-left .arrow-tip {
     transform: none !important;
     transition: none !important;
