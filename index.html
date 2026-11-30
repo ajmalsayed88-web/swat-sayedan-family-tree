@@ -5018,6 +5018,40 @@ body:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-track {
         box-shadow: 0 2px 6px rgba(0,0,0,0.06) !important;
     }
 }
+  /* FIX LANGUAGE AND HOME ON LEFT — KEEP OTHER ICONS RIGHT */
+@media (min-width: 601px) {
+    .upper-section:not(.tree-view-active) .top-nav-icons {
+        position: fixed !important;
+        top: 18px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+        padding: 0 18px !important;
+        pointer-events: none !important;
+        z-index: 9999 !important;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons > * {
+        pointer-events: auto !important;
+    }
+
+    .upper-section:not(.tree-view-active) #languageToggle {
+        position: absolute !important;
+        left: 220px !important;
+        right: auto !important;
+        top: 0 !important;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons > .top-nav-icon[title="Home"] {
+        position: absolute !important;
+        left: 274px !important;
+        right: auto !important;
+        top: 0 !important;
+    }
+}
 </style>
 </head>
 
