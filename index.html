@@ -5052,6 +5052,34 @@ body:has(.upper-section:not(.tree-view-active))::-webkit-scrollbar-track {
         top: 0 !important;
     }
 }
+  /* COMPACT LANGUAGE AND HOME BUTTONS */
+@media (min-width: 601px) {
+    .upper-section:not(.tree-view-active) .top-nav-icons #languageToggle {
+        width: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+        height: 40px !important;
+        padding: 0 !important;
+        font-size: 13px !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+        border-radius: 10px !important;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons > .top-nav-icon[title="Home"] {
+        width: 40px !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
+        height: 40px !important;
+        padding: 9px !important;
+        box-sizing: border-box !important;
+    }
+
+    .upper-section:not(.tree-view-active) .top-nav-icons > .top-nav-icon[title="Home"] svg {
+        width: 19px !important;
+        height: 19px !important;
+    }
+}
 </style>
 </head>
 
