@@ -830,6 +830,24 @@ box-shadow:none;
  background:#eaf4ee;
 }
 
+.pending-article-badge {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-width:22px;
+ height:22px;
+ margin-left:8px;
+ padding:0 6px;
+ border-radius:999px;
+ background:#c62828;
+ color:#fff;
+ font-size:12px;
+ font-weight:700;
+ line-height:1;
+ vertical-align:middle;
+}
+.pending-article-badge.hidden { display:none !important; }
+
 .dashboard-divider{
  height:1px;
  background:#ddd;
@@ -5545,7 +5563,9 @@ onclick="window.location.href='ancestor-history.html'">
  <p class="dashboard-section-title">Administration</p>
 
  <button id="dashboardLogin" class="dashboard-item" type="button"
-  onclick="closeDashboard(); document.getElementById('loginModal').classList.remove('hidden');">Admin Login</button>
+  onclick="openArticleApprovals()">
+  Admin Login <span id="pendingArticleBadge" class="pending-article-badge hidden" aria-label="Pending articles">0</span>
+ </button>
 
  <button id="dashboardAdminPanel" class="dashboard-item hidden"
   onclick="dashboardGo('admin')">Administrator Panel</button>
@@ -8122,6 +8142,17 @@ async function submitCommunityArticle(event) {
   status.textContent = currentLanguage === "ur" ? "شکریہ۔ آپ کا مضمون ایڈمن کی منظوری کے لیے بھیج دیا گیا ہے۔" : "Thank you. Your article has been submitted for admin approval.";
 }
 
+function openArticleApprovals() {
+  closeDashboard();
+  if (!isAdmin) {
+    document.getElementById("loginModal").classList.remove("hidden");
+    return;
+  }
+  document.getElementById("communityArticleAdminPanel").style.display = "block";
+  document.getElementById("communityArticleAdminPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  loadCommunityModeration();
+}
+
 async function loadCommunityModeration() {
   const articlesBox = document.getElementById("communityPendingArticles");
   const commentsBox = document.getElementById("communityPendingComments");
@@ -8129,6 +8160,12 @@ async function loadCommunityModeration() {
     db.from("articles").select("*").eq("status", "pending").order("created_at", { ascending: true }),
     db.from("article_comments").select("*").eq("status", "pending").order("created_at", { ascending: true })
   ]);
+  const pendingBadge = document.getElementById("pendingArticleBadge");
+  if (pendingBadge && !articlesResult.error) {
+    const pendingCount = articlesResult.data?.length || 0;
+    pendingBadge.textContent = String(pendingCount);
+    pendingBadge.classList.toggle("hidden", pendingCount === 0);
+  }
   articlesBox.replaceChildren(communityNode("h4", "", "Pending Articles"));
   if (articlesResult.error) articlesBox.appendChild(communityNode("p", "", articlesResult.error.message));
   else if (!articlesResult.data?.length) articlesBox.appendChild(communityNode("p", "", "No pending articles."));
