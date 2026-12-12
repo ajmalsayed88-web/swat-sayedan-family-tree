@@ -5574,7 +5574,7 @@ onclick="window.location.href='ancestor-history.html'">
 <div id="loginBox">
 <input id="email" type="email" placeholder="Administrator email">
 <input id="password" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
+<button type="button" onclick="login()">Login</button>
 <button class="secondary" onclick="forgotPassword()">Forgot Password?</button>
 </div>
  <div id="resetPasswordBox" class="hidden">
@@ -6352,21 +6352,27 @@ async function login(){
   return;
  }
 
- const {error}=await db.auth.signInWithPassword({email,password});
+ status("Signing in...");
+ try {
+  const {error}=await db.auth.signInWithPassword({email,password});
 
- if(error){
-  status("Login failed: "+error.message);
-  return;
- }
+  if(error){
+   status("Login failed: "+error.message);
+   return;
+  }
 
- await checkAdmin();
+  await checkAdmin();
 
- if(isAdmin){
-   document.getElementById("loginModal").classList.add("hidden");
-   status("Administrator login successful.");
-   await loadMembers();
- }else{
-  status("This account is not an administrator.");
+  if(isAdmin){
+    document.getElementById("loginModal").classList.add("hidden");
+    status("Administrator login successful.");
+    await loadMembers();
+  }else{
+   status("This account is not an administrator.");
+  }
+ } catch(error) {
+  status("Login error: "+(error?.message || "Please try again."));
+  console.error("Administrator login error:", error);
  }
 }
 async function forgotPassword(){
