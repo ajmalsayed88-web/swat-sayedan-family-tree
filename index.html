@@ -5190,6 +5190,31 @@ max-height: 72px !important;
 
 
 
+
+/* COMMUNITY ARTICLES */
+.community-articles-section{width:min(1100px,calc(100% - 28px));margin:28px auto 36px;padding:26px;background:#fbfaf5;border:1px solid #e4d8b9;border-radius:16px;box-shadow:0 6px 22px rgba(16,61,50,.08);box-sizing:border-box;color:#193b2c}
+.community-articles-section h2{margin:0 0 8px;color:#103d32}
+.community-articles-intro{margin:0 0 20px;color:#52645a}
+.community-article-form,.community-comment-form{display:grid;gap:10px;margin:18px 0;padding:16px;background:#fff;border:1px solid #e7dfca;border-radius:12px}
+.community-article-form input,.community-article-form textarea,.community-article-form select,.community-comment-form input,.community-comment-form textarea,.community-search{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cfc8b8;border-radius:8px;font:inherit;background:#fff;color:#222}
+.community-article-form textarea{min-height:130px;resize:vertical}
+.community-article-form button,.community-comment-form button,.community-article-actions button,.community-admin-actions button{border:0;border-radius:8px;padding:9px 14px;background:#145c3b;color:#fff;font-weight:700;cursor:pointer}
+.community-article-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.community-article-toolbar>*{flex:1;min-width:180px}
+.community-article-card{background:#fff;border:1px solid #e7dfca;border-radius:12px;padding:18px;margin:14px 0;color:#222}
+.community-article-card h3{color:#103d32;margin:0 0 8px}
+.community-article-meta,.community-comment-meta{font-size:12px;color:#68756d}
+.community-article-body{white-space:pre-wrap;line-height:1.7;margin:12px 0}
+.community-comments{border-top:1px solid #eee7d8;margin-top:16px;padding-top:12px}
+.community-comment{background:#f7f6f1;padding:10px;border-radius:8px;margin:8px 0}
+.community-comment-reply{margin-left:22px}
+.community-article-actions,.community-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.community-article-actions button.secondary,.community-admin-actions button.secondary{background:#65736b}
+.community-admin-panel{margin-top:26px;padding:18px;background:#f2eee3;border:1px solid #d9cfb8;border-radius:12px}
+.community-admin-item{padding:12px;background:#fff;border-radius:9px;margin:10px 0}
+.community-status{font-size:13px;min-height:18px;color:#145c3b}
+@media(max-width:600px){.community-articles-section{padding:16px;width:calc(100% - 16px)}.community-article-card{padding:13px}}
+
 </style>
 </head>
 
@@ -5413,7 +5438,38 @@ onclick="window.location.href='ancestor-history.html'">
 <!-- END FAMILY NEWS & ANNOUNCEMENTS -->
   </header>
 </div>
- 
+
+
+<section id="communityArticlesSection" class="community-articles-section">
+  <h2><span class="lang-en">Community Articles</span><span class="lang-ur">کمیونٹی مضامین</span></h2>
+  <p class="community-articles-intro"><span class="lang-en">Share family stories, history and knowledge. Articles are reviewed by an administrator before publication.</span><span class="lang-ur">خاندانی کہانیاں، تاریخ اور معلومات شیئر کریں۔ مضامین شائع ہونے سے پہلے ایڈمن کی منظوری سے گزریں گے۔</span></p>
+  <form class="community-article-form" onsubmit="submitCommunityArticle(event)">
+    <h3><span class="lang-en">Submit an Article</span><span class="lang-ur">مضمون بھیجیں</span></h3>
+    <input id="communityAuthorName" maxlength="80" required placeholder="Your name">
+    <input id="communityAuthorEmail" type="email" maxlength="254" required placeholder="Your email (kept private)">
+    <input id="communityArticleTitleEn" maxlength="180" required placeholder="Article title (English)">
+    <input id="communityArticleTitleUr" maxlength="180" placeholder="عنوان (اردو)" dir="rtl">
+    <select id="communityArticleCategory">
+      <option value="Family History">Family History</option><option value="Culture">Culture</option><option value="Memories">Memories</option><option value="Community">Community</option><option value="Other">Other</option>
+    </select>
+    <textarea id="communityArticleContentEn" maxlength="20000" required placeholder="Write your article in English..."></textarea>
+    <textarea id="communityArticleContentUr" maxlength="20000" placeholder="اپنا مضمون اردو میں لکھیں..." dir="rtl"></textarea>
+    <button type="submit">Submit for Approval</button>
+    <p id="communityArticleSubmitStatus" class="community-status" aria-live="polite"></p>
+  </form>
+  <div class="community-article-toolbar">
+    <input id="communityArticleSearch" class="community-search" type="search" placeholder="Search articles..." oninput="filterCommunityArticles()">
+    <select id="communityArticleFilter" onchange="filterCommunityArticles()"><option value="">All categories</option><option>Family History</option><option>Culture</option><option>Memories</option><option>Community</option><option>Other</option></select>
+  </div>
+  <div id="communityArticlesList"><p>Loading articles...</p></div>
+  <div id="communityArticleAdminPanel" class="community-admin-panel" style="display:none">
+    <h3>Article & Comment Moderation</h3>
+    <p>Review submissions and comments before they become public.</p>
+    <div id="communityPendingArticles"><p>Loading pending articles...</p></div>
+    <div id="communityPendingComments"><p>Loading pending comments...</p></div>
+  </div>
+</section>
+
 <div id="infoModal" class="login-modal hidden" onclick="closeInfoModal(event)">
  <section class="card login-card info-card">
   <button class="close-login" onclick="closeInfoModal()">×</button>
@@ -6335,6 +6391,7 @@ async function logout(){
  cancelEditing();
  status("Logged out.");
  await loadMembers();
+ await loadCommunityArticles();
 }
 
 async function inviteAdmin(){
@@ -7869,6 +7926,233 @@ async function deleteFamilyAnnouncement(id) {
 
     await loadFamilyAnnouncements();
 }
+
+
+/* COMMUNITY ARTICLES AND MODERATED COMMENTS */
+let communityArticleCache = [];
+
+function communityNode(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+async function loadCommunityArticles() {
+  const list = document.getElementById("communityArticlesList");
+  const adminPanel = document.getElementById("communityArticleAdminPanel");
+  if (!list || !adminPanel) return;
+  adminPanel.style.display = isAdmin ? "block" : "none";
+
+  const { data, error } = await db.from("published_articles")
+    .select("*").order("created_at", { ascending: false });
+  if (error) {
+    list.textContent = "Unable to load articles: " + error.message;
+    return;
+  }
+  communityArticleCache = data || [];
+  renderCommunityArticles(communityArticleCache);
+  if (isAdmin) await loadCommunityModeration();
+}
+
+function filterCommunityArticles() {
+  const query = (document.getElementById("communityArticleSearch")?.value || "").toLowerCase();
+  const category = document.getElementById("communityArticleFilter")?.value || "";
+  const filtered = communityArticleCache.filter(a =>
+    (!category || a.category === category) &&
+    [a.title_en, a.title_ur, a.content_en, a.content_ur, a.author_name]
+      .some(v => (v || "").toLowerCase().includes(query))
+  );
+  renderCommunityArticles(filtered);
+}
+
+async function renderCommunityArticles(items) {
+  const list = document.getElementById("communityArticlesList");
+  if (!list) return;
+  list.replaceChildren();
+  if (!items.length) {
+    list.appendChild(communityNode("p", "", "No published articles yet. Be the first to contribute."));
+    return;
+  }
+  for (const article of items) {
+    const card = communityNode("article", "community-article-card");
+    card.appendChild(communityNode("h3", "", article.title_en));
+    if (article.title_ur) card.appendChild(communityNode("h4", "", article.title_ur));
+    card.appendChild(communityNode("div", "community-article-meta",
+      "By " + article.author_name + " • " + new Date(article.created_at).toLocaleDateString() +
+      (article.category ? " • " + article.category : "")));
+    card.appendChild(communityNode("p", "community-article-body", article.content_en));
+    if (article.content_ur) card.appendChild(communityNode("p", "community-article-body", article.content_ur));
+    const commentsBox = communityNode("div", "community-comments");
+    commentsBox.appendChild(communityNode("strong", "", "Comments"));
+    const { data: comments, error } = await db.from("approved_article_comments")
+      .select("*").eq("article_id", article.id).order("created_at", { ascending: true });
+    if (error) {
+      commentsBox.appendChild(communityNode("p", "", "Comments are temporarily unavailable."));
+    } else {
+      const roots = (comments || []).filter(c => !c.parent_comment_id);
+      for (const comment of roots) {
+        commentsBox.appendChild(renderCommunityComment(comment, comments || []));
+      }
+    }
+    const commentForm = createCommunityCommentForm(article.id, null);
+    commentsBox.appendChild(commentForm);
+    card.appendChild(commentsBox);
+    list.appendChild(card);
+  }
+}
+
+function renderCommunityComment(comment, allComments) {
+  const wrap = communityNode("div", "community-comment" + (comment.parent_comment_id ? " community-comment-reply" : ""));
+  wrap.appendChild(communityNode("strong", "", comment.author_name));
+  wrap.appendChild(communityNode("div", "community-comment-meta", new Date(comment.created_at).toLocaleString()));
+  wrap.appendChild(communityNode("p", "", comment.comment_text));
+  const replies = allComments.filter(c => c.parent_comment_id === comment.id);
+  replies.forEach(reply => wrap.appendChild(renderCommunityComment(reply, allComments)));
+  if (!comment.parent_comment_id) {
+    const replyButton = communityNode("button", "secondary", "Reply");
+    replyButton.type = "button";
+    replyButton.onclick = () => {
+      if (wrap.querySelector(".community-reply-form")) return;
+      wrap.appendChild(createCommunityCommentForm(comment.article_id, comment.id, true));
+    };
+    wrap.appendChild(replyButton);
+  }
+  return wrap;
+}
+
+function createCommunityCommentForm(articleId, parentId, isReply = false) {
+  const form = communityNode("form", "community-comment-form" + (isReply ? " community-reply-form" : ""));
+  const name = document.createElement("input"); name.required = true; name.maxLength = 80; name.placeholder = "Your name";
+  const email = document.createElement("input"); email.required = true; email.type = "email"; email.maxLength = 254; email.placeholder = "Your email (private)";
+  const message = document.createElement("textarea"); message.required = true; message.maxLength = 3000; message.placeholder = isReply ? "Write a reply..." : "Write a comment...";
+  const button = communityNode("button", "", isReply ? "Send Reply" : "Post Comment"); button.type = "submit";
+  const status = communityNode("p", "community-status", "");
+  form.append(name, email, message, button, status);
+  form.onsubmit = async event => {
+    event.preventDefault();
+    button.disabled = true; status.textContent = "Submitting...";
+    const { error } = await db.from("article_comments").insert({
+      article_id: articleId, parent_comment_id: parentId,
+      author_name: name.value.trim(), author_email: email.value.trim(),
+      comment_text: message.value.trim()
+    });
+    button.disabled = false;
+    if (error) { status.textContent = "Could not submit: " + error.message; return; }
+    form.reset(); status.textContent = "Submitted. Your comment will appear after admin approval.";
+  };
+  return form;
+}
+
+async function submitCommunityArticle(event) {
+  event.preventDefault();
+  const status = document.getElementById("communityArticleSubmitStatus");
+  const button = event.submitter;
+  if (button) button.disabled = true;
+  status.textContent = "Submitting...";
+  const payload = {
+    author_name: document.getElementById("communityAuthorName").value.trim(),
+    author_email: document.getElementById("communityAuthorEmail").value.trim(),
+    title_en: document.getElementById("communityArticleTitleEn").value.trim(),
+    title_ur: document.getElementById("communityArticleTitleUr").value.trim() || null,
+    content_en: document.getElementById("communityArticleContentEn").value.trim(),
+    content_ur: document.getElementById("communityArticleContentUr").value.trim() || null,
+    category: document.getElementById("communityArticleCategory").value
+  };
+  const { error } = await db.from("articles").insert(payload);
+  if (button) button.disabled = false;
+  if (error) { status.textContent = "Submission failed: " + error.message; return; }
+  event.target.reset();
+  status.textContent = "Thank you. Your article has been submitted for admin approval.";
+}
+
+async function loadCommunityModeration() {
+  const articlesBox = document.getElementById("communityPendingArticles");
+  const commentsBox = document.getElementById("communityPendingComments");
+  const [articlesResult, commentsResult] = await Promise.all([
+    db.from("articles").select("*").eq("status", "pending").order("created_at", { ascending: true }),
+    db.from("article_comments").select("*").eq("status", "pending").order("created_at", { ascending: true })
+  ]);
+  articlesBox.replaceChildren(communityNode("h4", "", "Pending Articles"));
+  if (articlesResult.error) articlesBox.appendChild(communityNode("p", "", articlesResult.error.message));
+  else if (!articlesResult.data?.length) articlesBox.appendChild(communityNode("p", "", "No pending articles."));
+  else articlesResult.data.forEach(a => {
+    const item = communityNode("div", "community-admin-item");
+    item.appendChild(communityNode("strong", "", a.title_en));
+    item.appendChild(communityNode("p", "", "By " + a.author_name + " • " + a.author_email));
+    item.appendChild(communityNode("p", "", a.content_en));
+    const actions = communityNode("div", "community-admin-actions");
+    actions.append(
+      communityAdminButton("Approve", () => moderateCommunityArticle(a.id, "published")),
+      communityAdminButton("Reject", () => moderateCommunityArticle(a.id, "rejected")),
+      communityAdminButton("Edit", () => editCommunityArticle(a)),
+      communityAdminButton("Delete", () => deleteCommunityArticle(a.id), true)
+    );
+    item.appendChild(actions); articlesBox.appendChild(item);
+  });
+  commentsBox.replaceChildren(communityNode("h4", "", "Pending Comments & Replies"));
+  if (commentsResult.error) commentsBox.appendChild(communityNode("p", "", commentsResult.error.message));
+  else if (!commentsResult.data?.length) commentsBox.appendChild(communityNode("p", "", "No pending comments."));
+  else commentsResult.data.forEach(c => {
+    const item = communityNode("div", "community-admin-item");
+    item.appendChild(communityNode("strong", "", c.author_name + " • " + c.author_email));
+    item.appendChild(communityNode("p", "", c.comment_text));
+    const actions = communityNode("div", "community-admin-actions");
+    actions.append(
+      communityAdminButton("Approve", () => moderateCommunityComment(c.id, "approved")),
+      communityAdminButton("Reject", () => moderateCommunityComment(c.id, "rejected")),
+      communityAdminButton("Delete", () => deleteCommunityComment(c.id), true)
+    );
+    item.appendChild(actions); commentsBox.appendChild(item);
+  });
+}
+
+function communityAdminButton(label, action, danger = false) {
+  const button = communityNode("button", danger ? "secondary" : "", label);
+  button.type = "button"; button.onclick = action; return button;
+}
+
+async function moderateCommunityArticle(id, status) {
+  if (!isAdmin) return;
+  const { error } = await db.from("articles").update({ status, updated_at: new Date().toISOString() }).eq("id", id);
+  if (error) { alert("Update failed: " + error.message); return; }
+  await loadCommunityArticles();
+}
+
+async function editCommunityArticle(article) {
+  if (!isAdmin) return;
+  const title = prompt("Edit article title (English):", article.title_en);
+  if (title === null) return;
+  const content = prompt("Edit article content (English):", article.content_en);
+  if (content === null) return;
+  const { error } = await db.from("articles").update({
+    title_en: title.trim(), content_en: content.trim(), updated_at: new Date().toISOString()
+  }).eq("id", article.id);
+  if (error) { alert("Edit failed: " + error.message); return; }
+  await loadCommunityArticles();
+}
+
+async function deleteCommunityArticle(id) {
+  if (!isAdmin || !confirm("Delete this article and its comments permanently?")) return;
+  const { error } = await db.from("articles").delete().eq("id", id);
+  if (error) { alert("Delete failed: " + error.message); return; }
+  await loadCommunityArticles();
+}
+
+async function moderateCommunityComment(id, status) {
+  if (!isAdmin) return;
+  const { error } = await db.from("article_comments").update({ status }).eq("id", id);
+  if (error) { alert("Update failed: " + error.message); return; }
+  await loadCommunityArticles();
+}
+
+async function deleteCommunityComment(id) {
+  if (!isAdmin || !confirm("Delete this comment permanently?")) return;
+  const { error } = await db.from("article_comments").delete().eq("id", id);
+  if (error) { alert("Delete failed: " + error.message); return; }
+  await loadCommunityArticles();
+}
+/* END COMMUNITY ARTICLES */
 
 // END FAMILY NEWS & ANNOUNCEMENTS
 // END FAMILY PHOTO GALLERY
