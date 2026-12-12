@@ -8189,7 +8189,7 @@ function createCommunityCommentForm(articleId, parentId, isReply = false) {
   authButton.onclick = async () => {
     const userEmail = email.value.trim().toLowerCase();
     const userPassword = password.value;
-    if (!/^\\S+@\\S+\\.\\S+$/.test(userEmail)) {
+    if (!/^\S+@\S+\.\S+$/.test(userEmail)) {
       authStatus.textContent = "Please enter a valid email address.";
       return;
     }
