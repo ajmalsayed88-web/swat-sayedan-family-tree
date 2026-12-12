@@ -6075,6 +6075,13 @@ function translatePage() {
     document.documentElement.dir = isUrdu ? "rtl" : "ltr";
     document.body.dir = isUrdu ? "rtl" : "ltr";
 
+    // Clear automatic alignment from the previous language selection.
+    document.querySelectorAll('[data-auto-language-direction="true"]').forEach(el => {
+        el.removeAttribute("dir");
+        el.style.removeProperty("text-align");
+        el.removeAttribute("data-auto-language-direction");
+    });
+
     if (!isUrdu) return;
 
     // Translate visible website text without changing family data.
@@ -6095,6 +6102,21 @@ function translatePage() {
             );
         }
     }
+
+    // Keep English-only text blocks left-to-right on the Urdu page.
+    const englishTextBlocks = document.querySelectorAll(
+        "p, h1, h2, h3, h4, h5, li, label, button, a, small, td, th, blockquote, .hero-label, .hero-description, .stat-card, .community-article-body, .community-article-meta"
+    );
+    englishTextBlocks.forEach(el => {
+        const text = (el.innerText || el.textContent || "").trim();
+        const hasEnglish = /[A-Za-z]/.test(text);
+        const hasUrdu = /[\\u0600-\\u06FF]/.test(text);
+        if (hasEnglish && !hasUrdu) {
+            el.setAttribute("dir", "ltr");
+            el.style.setProperty("text-align", "left", "important");
+            el.setAttribute("data-auto-language-direction", "true");
+        }
+    });
 
     // Translate common input placeholders and tooltips.
     const placeholders = {
