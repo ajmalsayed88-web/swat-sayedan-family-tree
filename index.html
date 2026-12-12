@@ -5231,6 +5231,9 @@ max-height: 72px !important;
 .community-comment-reply{margin-left:22px}
 .community-article-actions,.community-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .community-reaction-bar{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin:7px 0 3px}
+.article-reaction-picker{align-items:center;min-height:30px}
+.article-reaction-picker .article-reaction-trigger{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;min-width:30px;padding:0;margin:0;border:1px solid #dce7df;border-radius:50%;background:#fff;color:#39483f;font-size:16px;line-height:1;cursor:pointer}
+.article-reaction-picker .article-reaction-trigger:hover{background:#f3f7f3}
 .community-comment-actions{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:5px}
 .community-comment-actions .community-reply-button{display:inline-block;width:auto;min-width:0;padding:3px 8px!important;margin:0;font-size:11px!important;line-height:1.2;border-radius:10px!important}
 .community-reaction-button{display:inline-flex;align-items:center;gap:3px;padding:4px 7px!important;min-width:0;border:1px solid #dce7df!important;border-radius:14px!important;background:#fff!important;color:#39483f!important;font-size:12px!important;font-weight:500!important;line-height:1.2;cursor:pointer}
@@ -7927,8 +7930,20 @@ function getCommunityVisitorId() {
 }
 
 function createCommunityReactionBar(targetType, targetId) {
-  const bar = communityNode("div", "community-reaction-bar");
+  const isArticleReaction = targetType === "article";
+  const bar = communityNode("div", "community-reaction-bar" + (isArticleReaction ? " article-reaction-picker" : ""));
   bar.setAttribute("aria-label", "Reactions");
+  let selectedEmoji = null;
+  if (isArticleReaction) {
+    const trigger = communityNode("button", "article-reaction-trigger", "😊");
+    trigger.type = "button";
+    trigger.setAttribute("aria-label", "Choose an article reaction");
+    trigger.onclick = () => {
+      bar.classList.toggle("is-open");
+      trigger.setAttribute("aria-expanded", String(bar.classList.contains("is-open")));
+    };
+    bar.appendChild(trigger);
+  }
   ["👍", "❤️", "😂", "😮"].forEach(emoji => {
     const button = communityNode("button", "community-reaction-button");
     button.type = "button";
@@ -7948,6 +7963,7 @@ function createCommunityReactionBar(targetType, targetId) {
         status.textContent = "Reactions unavailable. Please try again later.";
         return;
       }
+      if (isArticleReaction) bar.classList.remove("is-open");
       await refreshCommunityReactionBar(bar, targetType, targetId);
     };
     bar.appendChild(button);
@@ -7972,11 +7988,22 @@ async function refreshCommunityReactionBar(bar, targetType, targetId) {
   const counts = {};
   (data || []).forEach(item => { counts[item.emoji] = (counts[item.emoji] || 0) + 1; });
   const mine = (data || []).find(item => item.visitor_id === getCommunityVisitorId());
+  const isArticleReaction = bar.classList.contains("article-reaction-picker");
+  const trigger = bar.querySelector(".article-reaction-trigger");
+  if (isArticleReaction && trigger) {
+    trigger.textContent = mine ? mine.emoji : "😊";
+    trigger.setAttribute("aria-label", mine ? "Your article reaction: " + mine.emoji : "Choose an article reaction");
+    trigger.style.display = mine ? "none" : "inline-flex";
+    if (mine) bar.classList.remove("is-open");
+  }
   bar.querySelectorAll(".community-reaction-button").forEach(button => {
     const emoji = button.dataset.emoji;
     button.querySelector(".reaction-count").textContent = String(counts[emoji] || 0);
     button.classList.toggle("is-selected", !!mine && mine.emoji === emoji);
     button.setAttribute("aria-pressed", String(!!mine && mine.emoji === emoji));
+    if (isArticleReaction) {
+      button.style.display = mine ? (mine.emoji === emoji ? "inline-flex" : "none") : (bar.classList.contains("is-open") ? "inline-flex" : "none");
+    }
   });
 }
 
