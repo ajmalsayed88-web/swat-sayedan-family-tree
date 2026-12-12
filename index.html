@@ -8133,24 +8133,138 @@ function renderCommunityComment(comment, allComments) {
 
 function createCommunityCommentForm(articleId, parentId, isReply = false) {
   const form = communityNode("form", "community-comment-form" + (isReply ? " community-reply-form" : ""));
-  const name = document.createElement("input"); name.required = true; name.maxLength = 80; name.placeholder = "Your name";
-  const email = document.createElement("input"); email.required = true; email.type = "email"; email.maxLength = 254; email.placeholder = "Your email (private)";
-  const message = document.createElement("textarea"); message.required = true; message.maxLength = 3000; message.placeholder = isReply ? "Write a reply..." : "Write a comment...";
-  const button = communityNode("button", "", isReply ? "Send Reply" : "Post Comment"); button.type = "submit";
+  form.dataset.articleId = articleId;
+  form.dataset.parentId = parentId || "";
+  form.dataset.isReply = String(isReply);
+
+  const authBox = communityNode("div", "community-comment-auth");
+  const heading = communityNode("strong", "", "Community account");
+  const name = document.createElement("input");
+  name.type = "text"; name.maxLength = 80; name.autocomplete = "name";
+  name.placeholder = "Your name";
+  const email = document.createElement("input");
+  email.type = "email"; email.maxLength = 254; email.autocomplete = "email";
+  email.placeholder = "Email address";
+  const password = document.createElement("input");
+  password.type = "password"; password.minLength = 8; password.autocomplete = "new-password";
+  password.placeholder = "Password (at least 8 characters)";
+  const authButton = communityNode("button", "", "Create Account");
+  authButton.type = "button";
+  const modeButton = communityNode("button", "secondary", "Already have an account? Log in");
+  modeButton.type = "button";
+  const authStatus = communityNode("p", "community-status", "");
+  authBox.append(heading, name, email, password, authButton, modeButton, authStatus);
+
+  const composer = communityNode("div", "community-comment-composer");
+  const signedIn = communityNode("p", "community-signed-in", "");
+  const message = document.createElement("textarea");
+  message.required = true; message.maxLength = 3000;
+  message.placeholder = isReply ? "Write a reply..." : "Write a comment...";
+  const button = communityNode("button", "", isReply ? "Send Reply" : "Post Comment");
+  button.type = "button";
+  const logoutButton = communityNode("button", "secondary", "Log out");
+  logoutButton.type = "button";
   const status = communityNode("p", "community-status", "");
-  form.append(name, email, message, button, status);
-  form.onsubmit = async event => {
-    event.preventDefault();
-    button.disabled = true; status.textContent = "Submitting...";
+  composer.append(signedIn, message, button, logoutButton, status);
+  form.append(authBox, composer);
+
+  let loginMode = false;
+  const refreshAuth = async () => {
+    const { data: { session } } = await db.auth.getSession();
+    authBox.classList.toggle("hidden", !!session);
+    composer.classList.toggle("hidden", !session);
+    if (session) {
+      signedIn.textContent = "Logged in as " + (session.user.user_metadata?.full_name || session.user.email || "Community member");
+    }
+  };
+  modeButton.onclick = () => {
+    loginMode = !loginMode;
+    name.classList.toggle("hidden", loginMode);
+    name.required = !loginMode;
+    password.autocomplete = loginMode ? "current-password" : "new-password";
+    authButton.textContent = loginMode ? "Log In" : "Create Account";
+    modeButton.textContent = loginMode ? "New here? Create an account" : "Already have an account? Log in";
+    authStatus.textContent = "";
+  };
+  authButton.onclick = async () => {
+    const userEmail = email.value.trim().toLowerCase();
+    const userPassword = password.value;
+    if (!/^\\S+@\\S+\\.\\S+$/.test(userEmail)) {
+      authStatus.textContent = "Please enter a valid email address.";
+      return;
+    }
+    if (userPassword.length < 8) {
+      authStatus.textContent = "Password must be at least 8 characters.";
+      return;
+    }
+    if (!loginMode && !name.value.trim()) {
+      authStatus.textContent = "Please enter your name.";
+      return;
+    }
+    authButton.disabled = true;
+    authStatus.textContent = loginMode ? "Logging in..." : "Creating your account...";
+    let result;
+    if (loginMode) {
+      result = await db.auth.signInWithPassword({ email: userEmail, password: userPassword });
+    } else {
+      result = await db.auth.signUp({
+        email: userEmail,
+        password: userPassword,
+        options: { data: { full_name: name.value.trim() } }
+      });
+    }
+    authButton.disabled = false;
+    if (result.error) {
+      authStatus.textContent = "Account error: " + result.error.message;
+      return;
+    }
+    if (!loginMode && !result.data.session) {
+      authStatus.textContent = "Account created. Please confirm your email, then log in.";
+      return;
+    }
+    authStatus.textContent = "You are logged in.";
+    await refreshAuth();
+  };
+
+  logoutButton.onclick = async () => {
+    await db.auth.signOut();
+    message.value = "";
+    status.textContent = "You have logged out.";
+    await refreshAuth();
+  };
+
+  button.onclick = async () => {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) {
+      status.textContent = "Please log in to comment.";
+      await refreshAuth();
+      return;
+    }
+    const commentText = message.value.trim();
+    if (!commentText) {
+      status.textContent = "Please write a comment first.";
+      return;
+    }
+    button.disabled = true;
+    status.textContent = "Submitting...";
+    const authorName = session.user.user_metadata?.full_name || session.user.email.split("@")[0];
     const { error } = await db.from("article_comments").insert({
-      article_id: articleId, parent_comment_id: parentId,
-      author_name: name.value.trim(), author_email: email.value.trim(),
-      comment_text: message.value.trim()
+      article_id: articleId,
+      parent_comment_id: parentId,
+      author_name: authorName,
+      author_email: session.user.email,
+      comment_text: commentText
     });
     button.disabled = false;
-    if (error) { status.textContent = "Could not submit: " + error.message; return; }
-    form.reset(); status.textContent = "Submitted. Your comment will appear after admin approval.";
+    if (error) {
+      status.textContent = "Could not submit: " + error.message;
+      return;
+    }
+    message.value = "";
+    status.textContent = "Submitted. Your comment will appear after admin approval.";
   };
+
+  refreshAuth();
   return form;
 }
 
