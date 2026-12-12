@@ -5209,45 +5209,40 @@ max-height: 72px !important;
 
 
 
-/* COMMUNITY ARTICLES */
-.community-articles-section{width:min(1100px,calc(100% - 28px));margin:28px auto 36px;padding:26px;background:#fbfaf5;border:1px solid #e4d8b9;border-radius:16px;box-shadow:0 6px 22px rgba(16,61,50,.08);box-sizing:border-box;color:#193b2c}
-@media (min-width: 601px) {
-  .community-articles-section {
-    width: min(1100px, calc(100% - 298px));
-    max-width: none;
-    margin: 28px 14px 36px 284px;
-  }
-}
-.community-articles-section h2{margin:0 0 8px;color:#103d32}
-.community-articles-intro{margin:0 0 20px;color:#52645a}
-.community-article-form,.community-comment-form{display:grid;gap:10px;margin:18px 0;padding:16px;background:#fff;border:1px solid #e7dfca;border-radius:12px}
-.community-article-form input,.community-article-form textarea,.community-article-form select,.community-comment-form input,.community-comment-form textarea,.community-search{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cfc8b8;border-radius:8px;font:inherit;background:#fff;color:#222}
+/* COMMUNITY ARTICLES — clean layout matching the administrator login card */
+.community-articles-section{width:min(1100px,calc(100% - 28px));margin:28px auto 36px;padding:26px;background:#fff;border:1px solid #e0e9e1;border-radius:12px;box-shadow:0 4px 16px #123b2810;box-sizing:border-box;color:#193b2c}
+@media (min-width:601px){.community-articles-section{width:min(1100px,calc(100% - 298px));max-width:none;margin:28px 14px 36px 284px}}
+.community-articles-section h2{margin:0 0 10px;padding-bottom:14px;text-align:center;color:#145c3b;font-size:26px;font-weight:800;border-bottom:2px solid #c9a44c}
+.community-articles-intro{margin:0 0 22px;text-align:center;color:#617267;line-height:1.6}
+.community-article-form{display:grid;gap:10px;width:min(100%,720px);box-sizing:border-box;margin:22px auto;padding:22px;background:#fff;border:1px solid #e0e9e1;border-radius:12px;box-shadow:0 4px 16px #123b2808}
+.community-article-form h3{margin:0 0 4px;text-align:center;color:#145c3b}
+.community-article-form input,.community-article-form textarea,.community-article-form select,.community-comment-form input,.community-comment-form textarea,.community-search{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #c5d8ca;border-radius:10px;font:inherit;background:#fff;color:#193b2c;outline:none}
+.community-article-form input:focus,.community-article-form textarea:focus,.community-article-form select:focus,.community-comment-form input:focus,.community-comment-form textarea:focus,.community-search:focus{border-color:#176344;box-shadow:0 0 0 3px #17634420}
 .community-article-form textarea{min-height:130px;resize:vertical}
-.community-article-form button,.community-comment-form button,.community-article-actions button,.community-admin-actions button{border:0;border-radius:8px;padding:9px 14px;background:#145c3b;color:#fff;font-weight:700;cursor:pointer}
-.community-article-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.community-article-form button,.community-comment-form button,.community-article-actions button,.community-admin-actions button{width:auto;border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(135deg,#145c3b,#176344);color:#fff;font-weight:700;cursor:pointer}
+.community-article-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
 .community-article-toolbar>*{flex:1;min-width:180px}
-.community-article-card{background:#fff;border:1px solid #e7dfca;border-radius:12px;padding:18px;margin:14px 0;color:#222}
-.community-article-card h3{color:#103d32;margin:0 0 8px}
-.community-article-meta,.community-comment-meta{font-size:12px;color:#68756d}
-.community-article-body{white-space:pre-wrap;line-height:1.7;margin:12px 0}
-.community-comments{border-top:1px solid #eee7d8;margin-top:16px;padding-top:12px}
-.community-comment{background:#f7f6f1;padding:10px;border-radius:8px;margin:8px 0}
+.community-article-card{background:#fff;border:1px solid #e0e9e1;border-radius:12px;padding:22px;margin:16px 0;color:#193b2c;box-shadow:0 4px 16px #123b2808}
+.community-article-card h3{color:#145c3b;margin:0 0 8px;font-size:21px}
+.community-article-meta,.community-comment-meta{font-size:12px;color:#617267}
+.community-article-body{white-space:pre-wrap;line-height:1.8;margin:14px 0;color:#343541}
+.community-comments{border-top:1px solid #e0e9e1;margin-top:18px;padding-top:14px}
+.community-comment{background:#f7faf7;border:1px solid #e5eee7;padding:12px;border-radius:10px;margin:9px 0}
 .community-comment-reply{margin-left:22px}
-.community-article-actions,.community-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.community-article-actions,.community-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .community-reaction-bar{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin:7px 0 3px}
 .community-comment-actions{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:5px}
-.community-comment-actions .community-reply-button{display:inline-block;width:auto;min-width:0;padding:2px 7px!important;margin:0;font-size:10px!important;line-height:1.2;border-radius:10px!important}
-.community-reaction-button{display:inline-flex;align-items:center;gap:3px;padding:3px 6px!important;min-width:0;border:1px solid #e3ddcf!important;border-radius:14px!important;background:#fff!important;color:#39483f!important;font-size:12px!important;font-weight:500!important;line-height:1.2;cursor:pointer}
-.community-reaction-button:hover{background:#f3f0e7!important}
+.community-comment-actions .community-reply-button{display:inline-block;width:auto;min-width:0;padding:3px 8px!important;margin:0;font-size:11px!important;line-height:1.2;border-radius:10px!important}
+.community-reaction-button{display:inline-flex;align-items:center;gap:3px;padding:4px 7px!important;min-width:0;border:1px solid #dce7df!important;border-radius:14px!important;background:#fff!important;color:#39483f!important;font-size:12px!important;font-weight:500!important;line-height:1.2;cursor:pointer}
+.community-reaction-button:hover{background:#f3f7f3!important}
 .community-reaction-button.is-selected{border-color:#b99b58!important;background:#f8f1df!important}
 .community-reaction-button .reaction-count{font-size:11px;color:#58645c}
 .community-reaction-status{font-size:11px;color:#8a5a36;margin-left:3px}
-
-.community-article-actions button.secondary,.community-admin-actions button.secondary{background:#65736b}
-.community-admin-panel{margin-top:26px;padding:18px;background:#f2eee3;border:1px solid #d9cfb8;border-radius:12px}
-.community-admin-item{padding:12px;background:#fff;border-radius:9px;margin:10px 0}
+.community-article-actions button.secondary,.community-admin-actions button.secondary{background:#65766b}
+.community-admin-panel{margin-top:24px;padding:20px;background:#fff;border:1px solid #e0e9e1;border-radius:12px;box-shadow:0 4px 16px #123b2808}
+.community-admin-item{padding:14px;background:#f7faf7;border:1px solid #e5eee7;border-radius:10px;margin:10px 0}
 .community-status{font-size:13px;min-height:18px;color:#145c3b}
-@media(max-width:600px){.community-articles-section{padding:16px;width:calc(100% - 16px)}.community-article-card{padding:13px}}
+@media(max-width:600px){.community-articles-section{padding:16px;width:calc(100% - 16px)}.community-article-form{padding:16px}.community-article-card{padding:15px}.community-article-card h3{font-size:19px}.community-comment-reply{margin-left:12px}}
 
 
 /* In Urdu mode, align each text block according to its own language.
