@@ -7929,15 +7929,16 @@ function getCommunityVisitorId() {
   return communityVisitorId;
 }
 
-function createCommunityReactionBar(targetType, targetId) {
+function createCommunityReactionBar(targetType, targetId, isReplyReaction = false) {
   const isArticleReaction = targetType === "article";
-  const bar = communityNode("div", "community-reaction-bar" + (isArticleReaction ? " article-reaction-picker" : ""));
+  const useReactionPicker = isArticleReaction || isReplyReaction;
+  const bar = communityNode("div", "community-reaction-bar" + (useReactionPicker ? " article-reaction-picker" : ""));
   bar.setAttribute("aria-label", "Reactions");
   let selectedEmoji = null;
-  if (isArticleReaction) {
+  if (useReactionPicker) {
     const trigger = communityNode("button", "article-reaction-trigger", "😊");
     trigger.type = "button";
-    trigger.setAttribute("aria-label", "Choose an article reaction");
+    trigger.setAttribute("aria-label", isReplyReaction ? "Choose a reply reaction" : "Choose an article reaction");
     trigger.onclick = () => {
       const open = !bar.classList.contains("is-open");
       bar.classList.toggle("is-open", open);
@@ -7996,7 +7997,7 @@ async function refreshCommunityReactionBar(bar, targetType, targetId) {
   const trigger = bar.querySelector(".article-reaction-trigger");
   if (isArticleReaction && trigger) {
     trigger.textContent = mine ? mine.emoji : "😊";
-    trigger.setAttribute("aria-label", mine ? "Your article reaction: " + mine.emoji : "Choose an article reaction");
+    trigger.setAttribute("aria-label", mine ? "Your reaction: " + mine.emoji : "Choose a reaction");
     trigger.style.display = "inline-flex";
   }
   bar.querySelectorAll(".community-reaction-button").forEach(button => {
@@ -8004,7 +8005,7 @@ async function refreshCommunityReactionBar(bar, targetType, targetId) {
     button.querySelector(".reaction-count").textContent = String(counts[emoji] || 0);
     button.classList.toggle("is-selected", !!mine && mine.emoji === emoji);
     button.setAttribute("aria-pressed", String(!!mine && mine.emoji === emoji));
-    if (isArticleReaction) {
+    if (isArticleReaction || bar.classList.contains("article-reaction-picker")) {
       button.style.display = bar.classList.contains("is-open") ? "inline-flex" : "none";
     }
   });
@@ -8114,7 +8115,7 @@ function renderCommunityComment(comment, allComments) {
   wrap.appendChild(communityNode("div", "community-comment-meta", new Date(comment.created_at).toLocaleString()));
   wrap.appendChild(communityNode("p", "", comment.comment_text));
   const actions = communityNode("div", "community-comment-actions");
-  actions.appendChild(createCommunityReactionBar("comment", comment.id));
+  actions.appendChild(createCommunityReactionBar("comment", comment.id, !!comment.parent_comment_id));
   if (!comment.parent_comment_id) {
     const replyButton = communityNode("button", "secondary community-reply-button", "Reply");
     replyButton.type = "button";
