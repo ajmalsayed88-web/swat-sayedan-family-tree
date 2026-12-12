@@ -5523,7 +5523,7 @@ onclick="window.location.href='ancestor-history.html'">
     <p id="communityArticleSubmitStatus" class="community-status" aria-live="polite"></p>
   </form>
   <div class="community-article-toolbar">
-    <input id="communityArticleSearch" class="community-search" type="search" autocomplete="off" name="community-article-search" placeholder="Search articles..." oninput="filterCommunityArticles()">
+    <input id="communityArticleSearch" class="community-search" type="search" name="article-search-query" autocomplete="new-password" value="" readonly onfocus="this.removeAttribute('readonly')" placeholder="Search articles..." oninput="filterCommunityArticles()">
     <select id="communityArticleFilter" onchange="filterCommunityArticles()"><option value="">All categories</option><option>Family History</option><option>Culture</option><option>Memories</option><option>Community</option><option>Other</option></select>
   </div>
   <div id="communityArticlesList"><p>Loading articles...</p></div>
