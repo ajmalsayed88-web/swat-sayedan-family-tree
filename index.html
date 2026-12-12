@@ -5193,6 +5193,13 @@ max-height: 72px !important;
 
 /* COMMUNITY ARTICLES */
 .community-articles-section{width:min(1100px,calc(100% - 28px));margin:28px auto 36px;padding:26px;background:#fbfaf5;border:1px solid #e4d8b9;border-radius:16px;box-shadow:0 6px 22px rgba(16,61,50,.08);box-sizing:border-box;color:#193b2c}
+@media (min-width: 601px) {
+  .community-articles-section {
+    width: min(1100px, calc(100% - 298px));
+    max-width: none;
+    margin: 28px 14px 36px 284px;
+  }
+}
 .community-articles-section h2{margin:0 0 8px;color:#103d32}
 .community-articles-intro{margin:0 0 20px;color:#52645a}
 .community-article-form,.community-comment-form{display:grid;gap:10px;margin:18px 0;padding:16px;background:#fff;border:1px solid #e7dfca;border-radius:12px}
