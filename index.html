@@ -5603,7 +5603,7 @@ onclick="window.location.href='ancestor-history.html'">
 <div id="loginBox">
 <input id="email" type="email" placeholder="Administrator email">
 <input id="password" type="password" placeholder="Password">
-<button type="button" onclick="login()">Login</button>
+<button id="adminLoginSubmit" type="button" onclick="window.login()">Login</button>
 <button class="secondary" onclick="forgotPassword()">Forgot Password?</button>
 </div>
  <div id="resetPasswordBox" class="hidden">
@@ -6404,6 +6404,8 @@ async function login(){
   console.error("Administrator login error:", error);
  }
 }
+window.login = login;
+
 async function forgotPassword(){
  const email=document.getElementById("email").value.trim();
 
