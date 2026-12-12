@@ -8115,7 +8115,7 @@ function renderCommunityComment(comment, allComments) {
   wrap.appendChild(communityNode("div", "community-comment-meta", new Date(comment.created_at).toLocaleString()));
   wrap.appendChild(communityNode("p", "", comment.comment_text));
   const actions = communityNode("div", "community-comment-actions");
-  actions.appendChild(createCommunityReactionBar("comment", comment.id, !!comment.parent_comment_id));
+  actions.appendChild(createCommunityReactionBar("comment", comment.id, true));
   if (!comment.parent_comment_id) {
     const replyButton = communityNode("button", "secondary community-reply-button", "Reply");
     replyButton.type = "button";
