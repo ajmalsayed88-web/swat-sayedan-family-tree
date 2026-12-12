@@ -5447,13 +5447,17 @@ onclick="window.location.href='ancestor-history.html'">
     <h3><span class="lang-en">Submit an Article</span><span class="lang-ur">مضمون بھیجیں</span></h3>
     <input id="communityAuthorName" maxlength="80" required placeholder="Your name">
     <input id="communityAuthorEmail" type="email" maxlength="254" required placeholder="Your email (kept private)">
-    <input id="communityArticleTitleEn" maxlength="180" required placeholder="Article title (English)">
-    <input id="communityArticleTitleUr" maxlength="180" placeholder="عنوان (اردو)" dir="rtl">
+    <div class="lang-en">
+      <input id="communityArticleTitleEn" maxlength="180" placeholder="Article title (English)">
+      <textarea id="communityArticleContentEn" maxlength="20000" placeholder="Write your article in English..."></textarea>
+    </div>
+    <div class="lang-ur" dir="rtl">
+      <input id="communityArticleTitleUr" maxlength="180" placeholder="عنوان (اردو)" dir="rtl">
+      <textarea id="communityArticleContentUr" maxlength="20000" placeholder="اپنا مضمون اردو میں لکھیں..." dir="rtl"></textarea>
+    </div>
     <select id="communityArticleCategory">
       <option value="Family History">Family History</option><option value="Culture">Culture</option><option value="Memories">Memories</option><option value="Community">Community</option><option value="Other">Other</option>
-    </select>
-    <textarea id="communityArticleContentEn" maxlength="20000" required placeholder="Write your article in English..."></textarea>
-    <textarea id="communityArticleContentUr" maxlength="20000" placeholder="اپنا مضمون اردو میں لکھیں..." dir="rtl"></textarea>
+    </select></textarea>
     <button type="submit">Submit for Approval</button>
     <p id="communityArticleSubmitStatus" class="community-status" aria-live="polite"></p>
   </form>
@@ -6231,6 +6235,7 @@ function toggleLanguage() {
     loadFatherOptions();
     renderRecentlyAddedMembers();
     renderFamilyBranches();
+    await loadCommunityArticles();
 
     // Translate newly rendered content as well.
     translatePage();
@@ -7945,7 +7950,7 @@ async function loadCommunityArticles() {
   adminPanel.style.display = isAdmin ? "block" : "none";
 
   const { data, error } = await db.from("published_articles")
-    .select("*").order("created_at", { ascending: false });
+    .select("*").eq("language", currentLanguage).order("created_at", { ascending: false });
   if (error) {
     list.textContent = "Unable to load articles: " + error.message;
     return;
@@ -7960,7 +7965,8 @@ function filterCommunityArticles() {
   const category = document.getElementById("communityArticleFilter")?.value || "";
   const filtered = communityArticleCache.filter(a =>
     (!category || a.category === category) &&
-    [a.title_en, a.title_ur, a.content_en, a.content_ur, a.author_name]
+    [currentLanguage === "ur" ? a.title_ur : a.title_en,
+     currentLanguage === "ur" ? a.content_ur : a.content_en, a.author_name]
       .some(v => (v || "").toLowerCase().includes(query))
   );
   renderCommunityArticles(filtered);
@@ -7976,13 +7982,11 @@ async function renderCommunityArticles(items) {
   }
   for (const article of items) {
     const card = communityNode("article", "community-article-card");
-    card.appendChild(communityNode("h3", "", article.title_en));
-    if (article.title_ur) card.appendChild(communityNode("h4", "", article.title_ur));
+    card.appendChild(communityNode("h3", "", currentLanguage === "ur" ? article.title_ur : article.title_en));
     card.appendChild(communityNode("div", "community-article-meta",
       "By " + article.author_name + " • " + new Date(article.created_at).toLocaleDateString() +
       (article.category ? " • " + article.category : "")));
-    card.appendChild(communityNode("p", "community-article-body", article.content_en));
-    if (article.content_ur) card.appendChild(communityNode("p", "community-article-body", article.content_ur));
+    card.appendChild(communityNode("p", "community-article-body", currentLanguage === "ur" ? article.content_ur : article.content_en));
     const commentsBox = communityNode("div", "community-comments");
     commentsBox.appendChild(communityNode("strong", "", "Comments"));
     const { data: comments, error } = await db.from("approved_article_comments")
@@ -8050,20 +8054,29 @@ async function submitCommunityArticle(event) {
   const button = event.submitter;
   if (button) button.disabled = true;
   status.textContent = "Submitting...";
+  const isUrduArticle = currentLanguage === "ur";
+  const title = document.getElementById(isUrduArticle ? "communityArticleTitleUr" : "communityArticleTitleEn").value.trim();
+  const content = document.getElementById(isUrduArticle ? "communityArticleContentUr" : "communityArticleContentEn").value.trim();
+  if (!title || !content) {
+    status.textContent = isUrduArticle ? "براہِ کرم مضمون کا عنوان اور متن درج کریں۔" : "Please enter an article title and article text.";
+    if (button) button.disabled = false;
+    return;
+  }
   const payload = {
+    language: currentLanguage,
     author_name: document.getElementById("communityAuthorName").value.trim(),
     author_email: document.getElementById("communityAuthorEmail").value.trim(),
-    title_en: document.getElementById("communityArticleTitleEn").value.trim(),
-    title_ur: document.getElementById("communityArticleTitleUr").value.trim() || null,
-    content_en: document.getElementById("communityArticleContentEn").value.trim(),
-    content_ur: document.getElementById("communityArticleContentUr").value.trim() || null,
+    title_en: isUrduArticle ? null : title,
+    title_ur: isUrduArticle ? title : null,
+    content_en: isUrduArticle ? null : content,
+    content_ur: isUrduArticle ? content : null,
     category: document.getElementById("communityArticleCategory").value
   };
   const { error } = await db.from("articles").insert(payload);
   if (button) button.disabled = false;
   if (error) { status.textContent = "Submission failed: " + error.message; return; }
   event.target.reset();
-  status.textContent = "Thank you. Your article has been submitted for admin approval.";
+  status.textContent = currentLanguage === "ur" ? "شکریہ۔ آپ کا مضمون ایڈمن کی منظوری کے لیے بھیج دیا گیا ہے۔" : "Thank you. Your article has been submitted for admin approval.";
 }
 
 async function loadCommunityModeration() {
@@ -8078,9 +8091,10 @@ async function loadCommunityModeration() {
   else if (!articlesResult.data?.length) articlesBox.appendChild(communityNode("p", "", "No pending articles."));
   else articlesResult.data.forEach(a => {
     const item = communityNode("div", "community-admin-item");
-    item.appendChild(communityNode("strong", "", a.title_en));
+    item.appendChild(communityNode("strong", "", a.language === "ur" ? (a.title_ur || "اردو مضمون") : (a.title_en || "English article")));
+    item.appendChild(communityNode("p", "", "Language: " + (a.language || "en").toUpperCase()));
     item.appendChild(communityNode("p", "", "By " + a.author_name + " • " + a.author_email));
-    item.appendChild(communityNode("p", "", a.content_en));
+    item.appendChild(communityNode("p", "", a.language === "ur" ? (a.content_ur || "") : (a.content_en || "")));
     const actions = communityNode("div", "community-admin-actions");
     actions.append(
       communityAdminButton("Approve", () => moderateCommunityArticle(a.id, "published")),
@@ -8121,12 +8135,15 @@ async function moderateCommunityArticle(id, status) {
 
 async function editCommunityArticle(article) {
   if (!isAdmin) return;
-  const title = prompt("Edit article title (English):", article.title_en);
+  const isUrduArticle = article.language === "ur";
+  const titleField = isUrduArticle ? "title_ur" : "title_en";
+  const contentField = isUrduArticle ? "content_ur" : "content_en";
+  const title = prompt(isUrduArticle ? "اردو مضمون کا عنوان تبدیل کریں:" : "Edit article title (English):", article[titleField] || "");
   if (title === null) return;
-  const content = prompt("Edit article content (English):", article.content_en);
+  const content = prompt(isUrduArticle ? "اردو مضمون کا متن تبدیل کریں:" : "Edit article content (English):", article[contentField] || "");
   if (content === null) return;
   const { error } = await db.from("articles").update({
-    title_en: title.trim(), content_en: content.trim(), updated_at: new Date().toISOString()
+    [titleField]: title.trim(), [contentField]: content.trim(), updated_at: new Date().toISOString()
   }).eq("id", article.id);
   if (error) { alert("Edit failed: " + error.message); return; }
   await loadCommunityArticles();
