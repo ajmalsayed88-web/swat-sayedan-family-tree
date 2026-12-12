@@ -8164,6 +8164,7 @@ async function deleteCommunityComment(id) {
 
  await checkAdmin();
  await loadMembers();
+ await loadCommunityArticles();
 }
 if (new URLSearchParams(window.location.search).get("openAdmin") === "1") {
     document.getElementById("loginModal").classList.remove("hidden");
