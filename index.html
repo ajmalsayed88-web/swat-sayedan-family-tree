@@ -7993,8 +7993,7 @@ async function refreshCommunityReactionBar(bar, targetType, targetId) {
   if (isArticleReaction && trigger) {
     trigger.textContent = mine ? mine.emoji : "😊";
     trigger.setAttribute("aria-label", mine ? "Your article reaction: " + mine.emoji : "Choose an article reaction");
-    trigger.style.display = mine ? "none" : "inline-flex";
-    if (mine) bar.classList.remove("is-open");
+    trigger.style.display = "inline-flex";
   }
   bar.querySelectorAll(".community-reaction-button").forEach(button => {
     const emoji = button.dataset.emoji;
@@ -8002,7 +8001,7 @@ async function refreshCommunityReactionBar(bar, targetType, targetId) {
     button.classList.toggle("is-selected", !!mine && mine.emoji === emoji);
     button.setAttribute("aria-pressed", String(!!mine && mine.emoji === emoji));
     if (isArticleReaction) {
-      button.style.display = mine ? (mine.emoji === emoji ? "inline-flex" : "none") : (bar.classList.contains("is-open") ? "inline-flex" : "none");
+      button.style.display = bar.classList.contains("is-open") ? "inline-flex" : "none";
     }
   });
 }
