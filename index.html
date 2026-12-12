@@ -5544,8 +5544,8 @@ onclick="window.location.href='ancestor-history.html'">
 
  <p class="dashboard-section-title">Administration</p>
 
- <button id="dashboardLogin" class="dashboard-item"
-  onclick="dashboardGo('login')">Admin Login</button>
+ <button id="dashboardLogin" class="dashboard-item" type="button"
+  onclick="closeDashboard(); document.getElementById('loginModal').classList.remove('hidden');">Admin Login</button>
 
  <button id="dashboardAdminPanel" class="dashboard-item hidden"
   onclick="dashboardGo('admin')">Administrator Panel</button>
