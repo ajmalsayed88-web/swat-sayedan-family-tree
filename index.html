@@ -6226,7 +6226,7 @@ function displayMemberName(member) {
 }
 
 
-function toggleLanguage() {
+async function toggleLanguage() {
     currentLanguage = currentLanguage === "en" ? "ur" : "en";
 
     localStorage.setItem("manglorLanguage", currentLanguage);
