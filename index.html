@@ -8093,8 +8093,12 @@ async function loadCommunityArticles() {
   adminPanel.style.display = isAdmin ? "block" : "none";
 
   try {
-    const { data, error } = await db.from("published_articles")
+    const articleRequest = db.from("published_articles")
       .select("*").eq("language", currentLanguage).order("created_at", { ascending: false });
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("Supabase did not respond within 15 seconds. Please check your connection and Supabase project.")), 15000)
+    );
+    const { data, error } = await Promise.race([articleRequest, timeout]);
     if (error) {
       list.textContent = "Unable to load articles: " + error.message;
       return;
@@ -8146,18 +8150,29 @@ async function renderCommunityArticles(items) {
     // Show the article immediately; comments load separately below it.
     list.appendChild(card);
 
+    loadCommunityArticleComments(article.id, commentsBox, commentForm);
+  }
+}
+
+async function loadCommunityArticleComments(articleId, commentsBox, commentForm) {
+  try {
     const { data: comments, error } = await db.from("approved_article_comments")
-      .select("*").eq("article_id", article.id).order("created_at", { ascending: true });
-    const commentsLoading = commentsBox.querySelector(".community-comments-loading");
-    if (commentsLoading) commentsLoading.remove();
+      .select("*").eq("article_id", articleId).order("created_at", { ascending: true });
+    const loading = commentsBox.querySelector(".community-comments-loading");
+    if (loading) loading.remove();
     if (error) {
       commentsBox.appendChild(communityNode("p", "", "Comments are temporarily unavailable."));
-    } else {
-      const roots = (comments || []).filter(c => !c.parent_comment_id);
-      for (const comment of roots) {
-        commentsBox.insertBefore(renderCommunityComment(comment, comments || []), commentForm);
-      }
+      return;
     }
+    const allComments = comments || [];
+    const roots = allComments.filter(c => !c.parent_comment_id);
+    for (const comment of roots) {
+      commentsBox.insertBefore(renderCommunityComment(comment, allComments), commentForm);
+    }
+  } catch (error) {
+    const loading = commentsBox.querySelector(".community-comments-loading");
+    if (loading) loading.textContent = "Comments could not be loaded.";
+    console.error("Article comments loading error:", error);
   }
 }
 
