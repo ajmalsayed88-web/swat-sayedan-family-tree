@@ -5146,6 +5146,22 @@ max-height: 72px !important;
     }
 }
 
+
+/* DESKTOP: PREVENT HOMEPAGE BUTTON HOVER JITTER */
+@media (min-width: 601px) {
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow,
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:hover,
+    .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow:focus-visible {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        transform: none !important;
+        transition: background-color 0.18s ease,
+                    border-color 0.18s ease,
+                    box-shadow 0.18s ease !important;
+    }
+}
+
 </style>
 </head>
 
