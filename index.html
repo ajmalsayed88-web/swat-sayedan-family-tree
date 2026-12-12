@@ -5163,11 +5163,21 @@ max-height: 72px !important;
 }
 
 
-/* KEEP HERITAGE DASHBOARD BUTTON IN THE SAME POSITION IN URDU */
+/* KEEP HERITAGE DASHBOARD BUTTON IN THE SAME PHYSICAL POSITION IN BOTH LANGUAGES */
 @media (min-width: 601px) {
+    html[lang="en"] .upper-section:not(.tree-view-active) .dashboard-toggle,
     html[lang="ur"] .upper-section:not(.tree-view-active) .dashboard-toggle {
         left: 22px !important;
         right: auto !important;
+    }
+}
+
+@media (max-width: 600px) {
+    html[lang="en"] .upper-section:not(.tree-view-active) .dashboard-toggle,
+    html[lang="ur"] .upper-section:not(.tree-view-active) .dashboard-toggle {
+        left: 8px !important;
+        right: auto !important;
+        top: 10px !important;
     }
 }
 
