@@ -5222,6 +5222,14 @@ max-height: 72px !important;
 .community-status{font-size:13px;min-height:18px;color:#145c3b}
 @media(max-width:600px){.community-articles-section{padding:16px;width:calc(100% - 16px)}.community-article-card{padding:13px}}
 
+
+/* In Urdu mode, align each text block according to its own language.
+   Urdu stays right-to-left; remaining English text stays left-to-right. */
+html[lang="ur"] :is(p, h1, h2, h3, h4, h5, li, label, button, a, small, td, th, blockquote, .community-article-body, .community-article-meta) {
+    unicode-bidi: plaintext;
+    text-align: start;
+}
+
 </style>
 </head>
 
