@@ -8089,17 +8089,23 @@ async function loadCommunityArticles() {
   const list = document.getElementById("communityArticlesList");
   const adminPanel = document.getElementById("communityArticleAdminPanel");
   if (!list || !adminPanel) return;
+  list.textContent = "Loading articles...";
   adminPanel.style.display = isAdmin ? "block" : "none";
 
-  const { data, error } = await db.from("published_articles")
-    .select("*").eq("language", currentLanguage).order("created_at", { ascending: false });
-  if (error) {
-    list.textContent = "Unable to load articles: " + error.message;
-    return;
+  try {
+    const { data, error } = await db.from("published_articles")
+      .select("*").eq("language", currentLanguage).order("created_at", { ascending: false });
+    if (error) {
+      list.textContent = "Unable to load articles: " + error.message;
+      return;
+    }
+    communityArticleCache = data || [];
+    await renderCommunityArticles(communityArticleCache);
+    if (isAdmin) await loadCommunityModeration();
+  } catch (error) {
+    list.textContent = "Article loading failed: " + (error?.message || "Please refresh and try again.");
+    console.error("Community articles loading error:", error);
   }
-  communityArticleCache = data || [];
-  renderCommunityArticles(communityArticleCache);
-  if (isAdmin) await loadCommunityModeration();
 }
 
 function filterCommunityArticles() {
@@ -8367,9 +8373,9 @@ body:has(.upper-section:not(.tree-view-active)) {
   return;
  }
 
- await checkAdmin();
- // Start article loading immediately so slower gallery/news requests cannot block it.
+ // Start article loading first; it must not wait for admin or family-data checks.
  const articlesLoading = loadCommunityArticles();
+ await checkAdmin();
  await loadMembers();
  await articlesLoading;
 }
