@@ -1981,16 +1981,20 @@ html[lang="ur"] .hero-buttons-left .premium-arrow {
         right: 10px !important;
     }
 }
+/* Keep the Heritage Dashboard panel on the LEFT in both languages.
+   Urdu changes text direction only, not the panel's physical position. */
 html[lang="ur"] .dashboard-panel {
-    left: auto;
-    right: 0;
-    transform: translateX(110%);
+    left: 0 !important;
+    right: auto !important;
+    transform: translateX(-110%) !important;
     text-align: right;
     direction: rtl;
 }
 
 html[lang="ur"] .dashboard-panel.open {
-    transform: translateX(0);
+    left: 0 !important;
+    right: auto !important;
+    transform: translateX(0) !important;
 }
 
 html[lang="ur"] .dashboard-heading,
