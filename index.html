@@ -5601,6 +5601,8 @@ onclick="window.location.href='ancestor-history.html'">
  onclick="dashboardGo('branches')">🌳 Manage Family Branches</button>
  <button id="dashboardAddMember" class="dashboard-item hidden"
   onclick="dashboardGo('add')">Add Family Member</button>
+ <button id="dashboardRecovery" class="dashboard-item hidden"
+  onclick="dashboardGo('recovery')">Restore Deleted Members</button>
 
  <button id="dashboardManageAdmins" class="dashboard-item hidden"
   onclick="dashboardGo('manage')">Manage Administrators</button>
@@ -5706,12 +5708,15 @@ onclick="window.location.href='ancestor-history.html'">
 </section>
 </div>
 
-<section class="card hidden" id="recoverySection">
-  <h2>Deleted Family Members</h2>
-  <p>Restore family members who were accidentally deleted.</p>
-  <div id="recoveryList">Loading...</div>
-  <p id="recoveryStatus" aria-live="polite"></p>
-</section>
+<div id="recoverySection" class="login-modal hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+  <section class="card login-card">
+    <button type="button" class="close-login" onclick="document.getElementById('recoverySection').classList.add('hidden')">×</button>
+    <h2>Deleted Family Members</h2>
+    <p>Restore family members who were accidentally deleted.</p>
+    <div id="recoveryList">Loading...</div>
+    <p id="recoveryStatus" aria-live="polite"></p>
+  </section>
+</div>
 
 <section class="card hidden" id="familyTreeSection">
     
@@ -6364,10 +6369,11 @@ function showAdmin(value,owner=false){
   document.getElementById("loginBox").classList.toggle("hidden",value);
   document.getElementById("adminBox").classList.toggle("hidden",!value);
   document.getElementById("addBox").classList.add("hidden");
-  document.getElementById("recoverySection").classList.toggle("hidden",!value);
+  document.getElementById("recoverySection").classList.add("hidden");
   document.getElementById("dashboardAdminPanel").classList.toggle("hidden",!value);
     document.getElementById("dashboardBranchManagement").classList.toggle("hidden",!value);
   document.getElementById("dashboardAddMember").classList.toggle("hidden",!value);
+  document.getElementById("dashboardRecovery").classList.toggle("hidden",!value);
   document.getElementById("dashboardManageAdmins").classList.toggle("hidden",!(value&&owner));
 }
 
@@ -7654,6 +7660,11 @@ async function restoreMember(id){
  if(page==="add"){
   document.getElementById("addBox").classList.remove("hidden");
   document.getElementById("addBox").scrollIntoView({behavior:"smooth"});
+ }
+
+ if(page==="recovery"){
+  document.getElementById("recoverySection").classList.remove("hidden");
+  loadDeletedMembers();
  }
 }
   function toggleDashboard(){
