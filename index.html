@@ -5235,6 +5235,7 @@ max-height: 72px !important;
 .community-comment-reply{margin-left:22px}
 .community-article-actions,.community-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .community-reaction-bar{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin:7px 0 3px}
+.community-comment-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
 .community-reaction-button{display:inline-flex;align-items:center;gap:3px;padding:3px 6px!important;min-width:0;border:1px solid #e3ddcf!important;border-radius:14px!important;background:#fff!important;color:#39483f!important;font-size:12px!important;font-weight:500!important;line-height:1.2;cursor:pointer}
 .community-reaction-button:hover{background:#f3f0e7!important}
 .community-reaction-button.is-selected{border-color:#b99b58!important;background:#f8f1df!important}
@@ -8152,9 +8153,8 @@ function renderCommunityComment(comment, allComments) {
   wrap.appendChild(communityNode("strong", "", comment.author_name));
   wrap.appendChild(communityNode("div", "community-comment-meta", new Date(comment.created_at).toLocaleString()));
   wrap.appendChild(communityNode("p", "", comment.comment_text));
-  wrap.appendChild(createCommunityReactionBar("comment", comment.id));
-  const replies = allComments.filter(c => c.parent_comment_id === comment.id);
-  replies.forEach(reply => wrap.appendChild(renderCommunityComment(reply, allComments)));
+  const actions = communityNode("div", "community-comment-actions");
+  actions.appendChild(createCommunityReactionBar("comment", comment.id));
   if (!comment.parent_comment_id) {
     const replyButton = communityNode("button", "secondary", "Reply");
     replyButton.type = "button";
@@ -8162,8 +8162,11 @@ function renderCommunityComment(comment, allComments) {
       if (wrap.querySelector(".community-reply-form")) return;
       wrap.appendChild(createCommunityCommentForm(comment.article_id, comment.id, true));
     };
-    wrap.appendChild(replyButton);
+    actions.appendChild(replyButton);
   }
+  wrap.appendChild(actions);
+  const replies = allComments.filter(c => c.parent_comment_id === comment.id);
+  replies.forEach(reply => wrap.appendChild(renderCommunityComment(reply, allComments)));
   return wrap;
 }
 
