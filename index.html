@@ -5234,6 +5234,13 @@ max-height: 72px !important;
 .community-comment{background:#f7f6f1;padding:10px;border-radius:8px;margin:8px 0}
 .community-comment-reply{margin-left:22px}
 .community-article-actions,.community-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.community-reaction-bar{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin:7px 0 3px}
+.community-reaction-button{display:inline-flex;align-items:center;gap:3px;padding:3px 6px!important;min-width:0;border:1px solid #e3ddcf!important;border-radius:14px!important;background:#fff!important;color:#39483f!important;font-size:12px!important;font-weight:500!important;line-height:1.2;cursor:pointer}
+.community-reaction-button:hover{background:#f3f0e7!important}
+.community-reaction-button.is-selected{border-color:#b99b58!important;background:#f8f1df!important}
+.community-reaction-button .reaction-count{font-size:11px;color:#58645c}
+.community-reaction-status{font-size:11px;color:#8a5a36;margin-left:3px}
+
 .community-article-actions button.secondary,.community-admin-actions button.secondary{background:#65736b}
 .community-admin-panel{margin-top:26px;padding:18px;background:#f2eee3;border:1px solid #d9cfb8;border-radius:12px}
 .community-admin-item{padding:12px;background:#fff;border-radius:9px;margin:10px 0}
@@ -7998,6 +8005,76 @@ async function deleteFamilyAnnouncement(id) {
 
 /* COMMUNITY ARTICLES AND MODERATED COMMENTS */
 let communityArticleCache = [];
+let communityVisitorId = null;
+
+function getCommunityVisitorId() {
+  if (communityVisitorId) return communityVisitorId;
+  try {
+    communityVisitorId = localStorage.getItem("communityReactionVisitorId");
+    if (!communityVisitorId) {
+      communityVisitorId = (crypto && crypto.randomUUID) ? crypto.randomUUID() :
+        "visitor-" + Date.now().toString(36) + Math.random().toString(36).slice(2);
+      localStorage.setItem("communityReactionVisitorId", communityVisitorId);
+    }
+  } catch (_) {
+    communityVisitorId = "visitor-" + Date.now().toString(36) + Math.random().toString(36).slice(2);
+  }
+  return communityVisitorId;
+}
+
+function createCommunityReactionBar(targetType, targetId) {
+  const bar = communityNode("div", "community-reaction-bar");
+  bar.setAttribute("aria-label", "Reactions");
+  ["👍", "❤️", "😂", "😮"].forEach(emoji => {
+    const button = communityNode("button", "community-reaction-button");
+    button.type = "button";
+    button.dataset.emoji = emoji;
+    button.setAttribute("aria-label", emoji + " reaction");
+    button.append(communityNode("span", "reaction-emoji", emoji), communityNode("span", "reaction-count", "0"));
+    button.onclick = async () => {
+      button.disabled = true;
+      const { error } = await db.from("community_reactions").upsert({
+        target_type: targetType,
+        target_id: targetId,
+        visitor_id: getCommunityVisitorId(),
+        emoji
+      }, { onConflict: "target_type,target_id,visitor_id" });
+      button.disabled = false;
+      if (error) {
+        status.textContent = "Reactions unavailable. Please try again later.";
+        return;
+      }
+      await refreshCommunityReactionBar(bar, targetType, targetId);
+    };
+    bar.appendChild(button);
+  });
+  const status = communityNode("span", "community-reaction-status", "");
+  bar.appendChild(status);
+  refreshCommunityReactionBar(bar, targetType, targetId);
+  return bar;
+}
+
+async function refreshCommunityReactionBar(bar, targetType, targetId) {
+  const { data, error } = await db.from("community_reactions")
+    .select("emoji,visitor_id")
+    .eq("target_type", targetType)
+    .eq("target_id", targetId);
+  const status = bar.querySelector(".community-reaction-status");
+  if (error) {
+    if (status) status.textContent = "Reactions not enabled yet";
+    return;
+  }
+  if (status) status.textContent = "";
+  const counts = {};
+  (data || []).forEach(item => { counts[item.emoji] = (counts[item.emoji] || 0) + 1; });
+  const mine = (data || []).find(item => item.visitor_id === getCommunityVisitorId());
+  bar.querySelectorAll(".community-reaction-button").forEach(button => {
+    const emoji = button.dataset.emoji;
+    button.querySelector(".reaction-count").textContent = String(counts[emoji] || 0);
+    button.classList.toggle("is-selected", !!mine && mine.emoji === emoji);
+    button.setAttribute("aria-pressed", String(!!mine && mine.emoji === emoji));
+  });
+}
 
 function communityNode(tag, className, text) {
   const node = document.createElement(tag);
@@ -8050,6 +8127,7 @@ async function renderCommunityArticles(items) {
       "By " + article.author_name + " • " + new Date(article.created_at).toLocaleDateString() +
       (article.category ? " • " + article.category : "")));
     card.appendChild(communityNode("p", "community-article-body", currentLanguage === "ur" ? article.content_ur : article.content_en));
+    card.appendChild(createCommunityReactionBar("article", article.id));
     const commentsBox = communityNode("div", "community-comments");
     commentsBox.appendChild(communityNode("strong", "", "Comments"));
     const { data: comments, error } = await db.from("approved_article_comments")
@@ -8074,6 +8152,7 @@ function renderCommunityComment(comment, allComments) {
   wrap.appendChild(communityNode("strong", "", comment.author_name));
   wrap.appendChild(communityNode("div", "community-comment-meta", new Date(comment.created_at).toLocaleString()));
   wrap.appendChild(communityNode("p", "", comment.comment_text));
+  wrap.appendChild(createCommunityReactionBar("comment", comment.id));
   const replies = allComments.filter(c => c.parent_comment_id === comment.id);
   replies.forEach(reply => wrap.appendChild(renderCommunityComment(reply, allComments)));
   if (!comment.parent_comment_id) {
