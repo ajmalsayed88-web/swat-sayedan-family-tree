@@ -7746,8 +7746,8 @@ function closeDashboard(){
  document.getElementById("dashboardPanel").classList.remove("open");
  document.getElementById("dashboardBackdrop").classList.add("hidden");
 
- document.querySelector(".dashboard-toggle")
-  .setAttribute("aria-expanded","false");
+ const toggle = document.querySelector(".dashboard-toggle");
+ if (toggle) toggle.setAttribute("aria-expanded","false");
 }
   // FAMILY PHOTO GALLERY
 function toggleFamilyGallery() {
