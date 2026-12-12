@@ -5257,6 +5257,25 @@ html[lang="ur"] :is(p, h1, h2, h3, h4, h5, li, label, button, a, small, td, th, 
     text-align: start;
 }
 
+/* Keep the homepage and article section in the normal page scroll flow. */
+html:has(.upper-section:not(.tree-view-active)),
+body:has(.upper-section:not(.tree-view-active)) {
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+#communityArticlesSection {
+    position: relative !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    transform: none !important;
+}
+
+
 </style>
 </head>
 
@@ -8362,25 +8381,6 @@ async function deleteCommunityComment(id) {
   await loadCommunityArticles();
 }
 
-/* Keep the homepage and article section in the normal page scroll flow. */
-html:has(.upper-section:not(.tree-view-active)),
-body:has(.upper-section:not(.tree-view-active)) {
-    height: auto !important;
-    min-height: 100vh !important;
-    max-height: none !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-}
-#communityArticlesSection {
-    position: relative !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    overflow: visible !important;
-    transform: none !important;
-}
-
-/* END COMMUNITY ARTICLES */
 
 // END FAMILY NEWS & ANNOUNCEMENTS
 // END FAMILY PHOTO GALLERY
