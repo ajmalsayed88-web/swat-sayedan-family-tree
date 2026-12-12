@@ -5162,6 +5162,15 @@ max-height: 72px !important;
     }
 }
 
+
+/* KEEP HERITAGE DASHBOARD BUTTON IN THE SAME POSITION IN URDU */
+@media (min-width: 601px) {
+    html[lang="ur"] .upper-section:not(.tree-view-active) .dashboard-toggle {
+        left: 22px !important;
+        right: auto !important;
+    }
+}
+
 </style>
 </head>
 
@@ -7866,12 +7875,3 @@ start();
 </footer>
 </body>
 </html>
-
-
-/* KEEP HERITAGE DASHBOARD BUTTON IN THE SAME POSITION IN URDU */
-@media (min-width: 601px) {
-    html[lang="ur"] .upper-section:not(.tree-view-active) .dashboard-toggle {
-        left: 22px !important;
-        right: auto !important;
-    }
-}
