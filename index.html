@@ -5668,7 +5668,7 @@ html[lang="ur"] .heritage-discover-copy strong,html[lang="ur"] .heritage-discove
   }
 }
 
-/* FINAL SPACING FIX — PLACE THE HERO CONTENT CLOSE TO THE MOVING TITLE */
+/* FINAL SPACING FIX — REMOVE THE VERTICAL CENTERING THAT CREATED THE GAP */
 .moving-title-card{
   margin-bottom:0 !important;
 }
@@ -5679,15 +5679,24 @@ html[lang="ur"] .heritage-discover-copy strong,html[lang="ur"] .heritage-discove
 }
 .upper-section:not(.tree-view-active) > header.hero,
 .upper-section:not(.tree-view-active) header.hero{
-  justify-content:flex-start !important;
-  align-items:center !important;
-  padding-top:22px !important;
+  display:flex !important;
+  flex-direction:row !important;
+  justify-content:center !important;
+  align-items:flex-start !important;
+  padding-top:8px !important;
   margin-top:0 !important;
+}
+.upper-section:not(.tree-view-active) .hero-content{
+  margin:0 auto !important;
+  align-content:start !important;
 }
 @media(max-width:760px){
   .upper-section:not(.tree-view-active) > header.hero,
   .upper-section:not(.tree-view-active) header.hero{
-    padding-top:18px !important;
+    padding-top:6px !important;
+  }
+  .upper-section:not(.tree-view-active) .hero-content{
+    margin:0 auto !important;
   }
 }
 
