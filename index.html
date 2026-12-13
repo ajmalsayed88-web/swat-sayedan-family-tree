@@ -6073,8 +6073,10 @@ html[lang="ur"] .moving-title-track .moving-title-description{
   will-change:left,transform;
 }
 @keyframes heritage-message-walk{
-  0%{left:0;transform:translate(-100%,-50%)}
-  100%{left:100%;transform:translate(0,-50%)}
+  /* Start visibly at the left edge so the box is never blank on page load. */
+  0%{left:0;transform:translate(0,-50%)}
+  /* Travel fully past the right edge, then re-enter from the left. */
+  100%{left:100%;transform:translate(100%,-50%)}
 }
 @media(max-width:760px){
   .moving-title-track .moving-title-content{
