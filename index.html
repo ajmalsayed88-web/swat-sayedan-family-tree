@@ -5506,6 +5506,29 @@ html[lang="ur"] .heritage-discover-copy strong,html[lang="ur"] .heritage-discove
   .heritage-showcase .stat-card{transition:none !important}
 }
 
+
+
+/* ===== ALWAYS-VISIBLE RIGHT-SIDE SPONSOR PANEL ===== */
+@media (min-width:1101px){
+  .heritage-showcase-wrap{width:calc(100% - 550px) !important;max-width:none !important;margin-left:284px !important;margin-right:14px !important}
+  .upper-section:not(.tree-view-active){width:calc(100% - 540px) !important;max-width:calc(100% - 540px) !important;margin-left:270px !important;margin-right:0 !important}
+  .community-articles-section{width:calc(100% - 550px) !important;max-width:none !important;margin-left:284px !important;margin-right:14px !important}
+  .sponsor-sidebar{position:fixed;top:118px;right:18px;width:228px;max-height:calc(100vh - 145px);overflow:auto;z-index:8000}
+}
+.sponsor-sidebar{box-sizing:border-box;padding:18px;border:1px solid #c9a44c;border-radius:18px;background:linear-gradient(155deg,#123b2c 0%,#09271e 100%);color:#f8f1df;box-shadow:0 12px 34px rgba(12,38,27,.18);font-family:Inter,"Segoe UI",Arial,sans-serif}
+.sponsor-eyebrow{display:flex;align-items:center;gap:7px;margin:0 0 9px;color:#e4c77f;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.sponsor-sidebar h2{margin:0 0 8px;color:#fff7e5;font:600 23px/1.15 Georgia,"Times New Roman",serif}
+.sponsor-intro{margin:0 0 15px;color:#d6dfd4;font-size:11px;line-height:1.65}
+.sponsor-slot{position:relative;margin:10px 0;padding:13px 12px;border:1px solid rgba(226,202,139,.38);border-radius:12px;background:rgba(255,255,255,.055)}
+.sponsor-slot-label{display:block;margin:0 0 6px;color:#e4c77f;font-size:8px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.sponsor-slot strong{display:block;margin:0 0 5px;color:#fff7e5;font-size:12px;line-height:1.35}
+.sponsor-slot p{margin:0;color:#d2dbd1;font-size:10px;line-height:1.55}
+.sponsor-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin-top:13px;padding:11px 12px;border:1px solid #f0d99c;border-radius:999px;background:linear-gradient(135deg,#f2dda7,#c6a45b);color:#17382a;font-size:11px;font-weight:800;text-decoration:none;text-align:center;transition:transform .2s,box-shadow .2s}
+.sponsor-cta:hover{transform:translateY(-2px);box-shadow:0 7px 18px #0004}
+.sponsor-note{margin:10px 0 0;color:#bfcdbf;font-size:9px;line-height:1.5;text-align:center}
+@media(max-width:1100px){.sponsor-sidebar{position:relative;width:calc(100% - 28px);max-width:680px;margin:24px auto 36px;max-height:none;overflow:visible}}
+@media(max-width:600px){.sponsor-sidebar{width:calc(100% - 24px);padding:16px;margin:20px auto 30px}.sponsor-sidebar h2{font-size:22px}.sponsor-slot{padding:12px}}
+@media(prefers-reduced-motion:reduce){.sponsor-cta{transition:none}}
 </style>
 </head>
 
@@ -5799,6 +5822,18 @@ onclick="window.location.href='ancestor-history.html'">
   </div>
 </section>
 
+
+
+<!-- ALWAYS-VISIBLE ADVERTISING PANEL -->
+<aside class="sponsor-sidebar" aria-label="Advertising and sponsorship opportunities">
+  <p class="sponsor-eyebrow"><i class="fa-solid fa-star" aria-hidden="true"></i> <span class="lang-en">SPONSORED SPACE</span><span class="lang-ur">اشتہارات کی جگہ</span></p>
+  <h2><span class="lang-en">Advertise With Us</span><span class="lang-ur">ہمارے ساتھ تشہیر کریں</span></h2>
+  <p class="sponsor-intro"><span class="lang-en">Reach visitors exploring the Manglor Sayedan family heritage. Your business or service can be featured here.</span><span class="lang-ur">منگلور سادات کی خاندانی تاریخ دیکھنے والوں تک اپنے کاروبار یا خدمات کا تعارف پہنچائیں۔</span></p>
+  <div class="sponsor-slot"><span class="sponsor-slot-label"><span class="lang-en">Featured sponsor</span><span class="lang-ur">نمایاں اسپانسر</span></span><strong><span class="lang-en">Your Business Here</span><span class="lang-ur">آپ کا کاروبار یہاں</span></strong><p><span class="lang-en">A dedicated space to introduce your brand, shop or service.</span><span class="lang-ur">اپنے برانڈ، دکان یا خدمات کا تعارف یہاں پیش کریں۔</span></p></div>
+  <div class="sponsor-slot"><span class="sponsor-slot-label"><span class="lang-en">Community partner</span><span class="lang-ur">کمیونٹی پارٹنر</span></span><strong><span class="lang-en">Support Our Community</span><span class="lang-ur">ہماری کمیونٹی کا ساتھ دیں</span></strong><p><span class="lang-en">Promote a local project, service or community initiative.</span><span class="lang-ur">مقامی منصوبے، خدمات یا کمیونٹی سرگرمی کی تشہیر کریں۔</span></p></div>
+  <a class="sponsor-cta" href="https://wa.me/923435646768?text=I%20would%20like%20to%20advertise%20on%20the%20Manglor%20Sayedan%20website" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="lang-en">Advertise Here</span><span class="lang-ur">اشتہار دیں</span></a>
+  <p class="sponsor-note"><span class="lang-en">For advertising enquiries and sponsorship details.</span><span class="lang-ur">اشتہار اور اسپانسرشپ کی معلومات کے لیے رابطہ کریں۔</span></p>
+</aside>
 <div id="infoModal" class="login-modal hidden" onclick="closeInfoModal(event)">
  <section class="card login-card info-card">
   <button class="close-login" onclick="closeInfoModal()">×</button>
