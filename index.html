@@ -5651,6 +5651,23 @@ html[lang="ur"] .heritage-discover-copy strong,html[lang="ur"] .heritage-discove
   .upper-section{margin-top:0 !important;padding-top:0 !important}
 }
 
+/* REMOVE THE EXCESS SPACE ABOVE THE CONTENT IN THE SECTION BELOW THE MOVING TITLE */
+.upper-section{
+  padding-top:0 !important;
+  margin-top:0 !important;
+}
+.upper-section > header.hero,
+.upper-section header.hero{
+  margin-top:0 !important;
+  padding-top:28px !important;
+}
+@media(max-width:760px){
+  .upper-section > header.hero,
+  .upper-section header.hero{
+    padding-top:24px !important;
+  }
+}
+
 </style>
 </head>
 
