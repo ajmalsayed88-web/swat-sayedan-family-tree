@@ -6051,6 +6051,26 @@ html[lang="ur"] .moving-title-track .moving-title-description{
   }
 }
 
+/* FORCE BOTH THE NAME AND HERITAGE SENTENCE TO WALK ACROSS THE BOX */
+.moving-title-track .moving-title-content{
+  position:absolute !important;
+  top:50% !important;
+  left:0 !important;
+  width:max-content !important;
+  max-width:none !important;
+  animation:heritage-message-walk 30s linear infinite !important;
+  will-change:transform !important;
+}
+@keyframes heritage-message-walk{
+  from{transform:translate3d(-100%,-50%,0)}
+  to{transform:translate3d(100vw,-50%,0)}
+}
+@media(max-width:760px){
+  .moving-title-track .moving-title-content{
+    animation-duration:34s !important;
+  }
+}
+
 </style>
 </head>
 
