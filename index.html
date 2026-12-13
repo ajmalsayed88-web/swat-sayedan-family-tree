@@ -5516,6 +5516,29 @@ html[lang="ur"] .heritage-discover-copy strong,html[lang="ur"] .heritage-discove
 
 .heritage-title-line{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin:0 0 18px}.heritage-title-line h2{margin:0}.heritage-title-line .heritage-kicker{margin:0;white-space:nowrap}.heritage-title-line .heritage-kicker:before{display:none}@media(max-width:600px){.heritage-title-line{gap:8px 14px;margin-bottom:14px}.heritage-title-line .heritage-kicker{font-size:8px;letter-spacing:1.5px;white-space:normal}}html[lang="ur"] .heritage-title-line{flex-direction:row-reverse;justify-content:flex-end}
 @media(prefers-reduced-motion:reduce){.hero h1{animation:none}}
+
+/* MAIN HOMEPAGE TITLE — CLEAR WALKING MOTION */
+header.hero .hero-content h1{
+  position:relative !important;
+  margin-top:-28px !important;
+  margin-bottom:18px !important;
+  display:inline-block;
+  animation:main-title-walk 1.35s ease-in-out infinite !important;
+  will-change:transform;
+}
+@keyframes main-title-walk{
+  0%,100%{transform:translate3d(-7px,0,0) rotate(-1deg)}
+  25%{transform:translate3d(-2px,-5px,0) rotate(.5deg)}
+  50%{transform:translate3d(7px,0,0) rotate(1deg)}
+  75%{transform:translate3d(2px,-5px,0) rotate(-.5deg)}
+}
+@media(max-width:600px){
+  header.hero .hero-content h1{margin-top:-16px !important}
+}
+@media(prefers-reduced-motion:reduce){
+  header.hero .hero-content h1{animation:none !important}
+}
+
 </style>
 </head>
 
