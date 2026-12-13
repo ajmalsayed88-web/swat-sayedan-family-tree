@@ -5354,6 +5354,41 @@ html[lang="ur"] .hero-buttons-left{direction:rtl!important}
 
 
 
+
+/* ===== CINEMATIC HERITAGE SHOWCASE ===== */
+.heritage-showcase-wrap{width:min(1460px,calc(100% - 44px));margin:24px auto 30px}
+.heritage-showcase{position:relative;isolation:isolate;overflow:hidden;min-height:440px;border:1px solid #c8b477;border-radius:22px;background:#102c24;box-shadow:0 18px 48px rgba(22,42,32,.16);color:#f8f4e8}
+.heritage-showcase:before{content:"";position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85") center 48%/cover no-repeat;transform:scale(1.025);animation:heritage-image-drift 24s ease-in-out infinite alternate}
+.heritage-showcase:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,28,22,.96) 0%,rgba(9,35,27,.87) 48%,rgba(9,35,27,.50) 100%),linear-gradient(0deg,rgba(5,22,17,.78),transparent 62%)}
+.heritage-showcase-inner{max-width:1180px;margin:auto;padding:54px 48px 34px}
+.heritage-kicker{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:#e2c982;font:700 10px/1.4 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:3.5px;text-transform:uppercase}
+.heritage-kicker:before{content:"";width:34px;height:1px;background:#d6b96d}
+.heritage-showcase h2{max-width:760px;margin:0;color:#fff9e9;font:500 clamp(32px,4.4vw,58px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.8px;text-shadow:0 3px 22px #0008}
+.heritage-showcase-lead{max-width:620px;margin:18px 0 25px;color:#e8e7dc;font:400 15px/1.85 Inter,"Segoe UI",Arial,sans-serif}
+.heritage-main-link{display:inline-flex;align-items:center;gap:12px;width:auto;margin:0;padding:13px 21px;border:1px solid #f0d99c;border-radius:999px;background:linear-gradient(135deg,#f2dda7,#c6a45b);color:#18372b;font:700 13px/1.2 Inter,"Segoe UI",Arial,sans-serif;text-decoration:none;box-shadow:0 8px 22px #0003;transition:transform .2s,box-shadow .2s}
+.heritage-main-link:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0005}
+.heritage-main-link i{font-size:14px}
+.heritage-showcase-rule{height:1px;margin:36px 0 20px;background:linear-gradient(90deg,#d8bd79aa,transparent)}
+.heritage-discover-label{margin:0 0 13px;color:#e4d4a9;font:700 10px/1.4 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase}
+.heritage-discover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.heritage-discover-card{display:flex;align-items:center;gap:14px;min-height:82px;padding:15px 16px;border:1px solid rgba(229,211,159,.30);border-radius:13px;background:rgba(8,31,24,.58);color:#fff8e8;text-decoration:none;backdrop-filter:blur(8px);transition:transform .22s,border-color .22s,background .22s}
+.heritage-discover-card:hover{transform:translateY(-4px);border-color:#e4c77f;background:rgba(12,48,36,.86)}
+.heritage-discover-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #d9bd78;border-radius:12px;color:#e8cf91;font-size:17px}
+.heritage-discover-copy{min-width:0}
+.heritage-discover-copy strong{display:block;margin-bottom:4px;color:#fff7e5;font:600 14px/1.3 Inter,"Segoe UI",Arial,sans-serif}
+.heritage-discover-copy span{display:block;color:#d6ddd3;font:400 11px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+.heritage-discover-arrow{margin-left:auto;color:#d8bd79;font-size:13px}
+.heritage-footnote{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 0;color:#e0d7bf;font:500 10px/1.5 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:1.6px;text-align:center}
+.heritage-footnote:before,.heritage-footnote:after{content:"";width:28px;height:1px;background:#d8bd79a8}
+@keyframes heritage-image-drift{from{transform:scale(1.025) translateX(-.3%)}to{transform:scale(1.09) translateX(.3%)}}
+@media(max-width:760px){.heritage-showcase-wrap{width:calc(100% - 24px);margin:16px auto 22px}.heritage-showcase{min-height:0;border-radius:17px}.heritage-showcase:after{background:linear-gradient(90deg,rgba(7,28,22,.94),rgba(9,35,27,.76)),linear-gradient(0deg,rgba(5,22,17,.72),transparent 65%)}.heritage-showcase-inner{padding:38px 20px 24px}.heritage-kicker{font-size:9px;letter-spacing:2.2px}.heritage-showcase h2{font-size:clamp(31px,8vw,43px)}.heritage-showcase-lead{font-size:13px;line-height:1.8}.heritage-showcase-rule{margin:28px 0 17px}.heritage-discover-grid{grid-template-columns:1fr;gap:8px}.heritage-discover-card{min-height:70px;padding:12px}.heritage-footnote{font-size:9px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){.heritage-showcase:before{animation:none}.heritage-discover-card,.heritage-main-link{transition:none}}
+html[lang="ur"] .heritage-showcase-inner{text-align:right}
+html[lang="ur"] .heritage-kicker{font-family:"Noto Nastaliq Urdu",serif;letter-spacing:0;font-size:14px}
+html[lang="ur"] .heritage-showcase h2{font-family:"Noto Nastaliq Urdu",serif;line-height:1.9;letter-spacing:0}
+html[lang="ur"] .heritage-showcase-lead{font-family:"Noto Nastaliq Urdu",serif;line-height:2.2}
+html[lang="ur"] .heritage-discover-copy strong,html[lang="ur"] .heritage-discover-copy span{font-family:"Noto Nastaliq Urdu",serif;line-height:2}
+
 </style>
 </head>
 
@@ -5578,6 +5613,39 @@ onclick="window.location.href='ancestor-history.html'">
   </header>
 </div>
 
+
+
+<!-- CINEMATIC HERITAGE SHOWCASE: positioned between the hero buttons and Community Articles -->
+<section class="heritage-showcase-wrap" aria-label="Explore Manglor Sayedan heritage">
+  <div class="heritage-showcase">
+    <div class="heritage-showcase-inner">
+      <p class="heritage-kicker"><span class="lang-en">A LEGACY WORTH DISCOVERING</span><span class="lang-ur">ایک قابلِ فخر ورثہ</span></p>
+      <h2><span class="lang-en">Our Roots. Our Stories. Our Forever.</span><span class="lang-ur">ہماری جڑیں، ہماری کہانیاں، ہمارا永永 ورثہ</span></h2>
+      <p class="heritage-showcase-lead"><span class="lang-en">More than names on a family tree — a living story of the people, places and memories that connect generations of Manglor Sayedan.</span><span class="lang-ur">خاندانی شجرے کے ناموں سے بڑھ کر — یہ ان لوگوں، مقامات اور یادوں کی زندہ داستان ہے جو منگلور سادات کی نسلوں کو آپس میں جوڑتی ہے۔</span></p>
+      <a class="heritage-main-link" href="ancestor-history.html"><span class="lang-en">STEP INTO OUR HISTORY</span><span class="lang-ur">اپنی تاریخ دریافت کریں</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <div class="heritage-showcase-rule"></div>
+      <p class="heritage-discover-label"><span class="lang-en">THERE IS MORE TO OUR STORY</span><span class="lang-ur">ہماری داستان کے مزید پہلو</span></p>
+      <div class="heritage-discover-grid">
+        <a class="heritage-discover-card" href="ancestor-history.html">
+          <span class="heritage-discover-icon"><i class="fa-solid fa-landmark" aria-hidden="true"></i></span>
+          <span class="heritage-discover-copy"><strong><span class="lang-en">Ancestors & Their Stories</span><span class="lang-ur">آباؤ اجداد کی کہانیاں</span></strong><span><span class="lang-en">Remember the people who came before us.</span><span class="lang-ur">اپنے بزرگوں کی یادوں کو زندہ رکھیں۔</span></span></span>
+          <i class="fa-solid fa-arrow-up-right-from-square heritage-discover-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="heritage-discover-card" href="family-tree-view.html">
+          <span class="heritage-discover-icon"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></span>
+          <span class="heritage-discover-copy"><strong><span class="lang-en">Generations Connected</span><span class="lang-ur">نسلوں کا باہمی تعلق</span></strong><span><span class="lang-en">See how every branch belongs.</span><span class="lang-ur">دیکھیں کہ ہر شاخ کیسے جڑی ہے۔</span></span></span>
+          <i class="fa-solid fa-arrow-up-right-from-square heritage-discover-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="heritage-discover-card" href="javascript:void(0)" onclick="toggleFamilyGallery();return false;">
+          <span class="heritage-discover-icon"><i class="fa-solid fa-images" aria-hidden="true"></i></span>
+          <span class="heritage-discover-copy"><strong><span class="lang-en">Memories We Preserve</span><span class="lang-ur">یادیں جو ہم سنبھالتے ہیں</span></strong><span><span class="lang-en">Explore photographs shared by family.</span><span class="lang-ur">خاندان کی شیئر کردہ تصاویر دیکھیں۔</span></span></span>
+          <i class="fa-solid fa-arrow-up-right-from-square heritage-discover-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
+      <p class="heritage-footnote"><span class="lang-en">HONOURING OUR PAST · CONNECTING OUR PRESENT · INSPIRING OUR FUTURE</span><span class="lang-ur">ماضی کا احترام · حال کا رشتہ · مستقبل کی پہچان</span></p>
+    </div>
+  </div>
+</section>
 
 <section id="communityArticlesSection" class="community-articles-section">
   <h2><span class="lang-en">Community Articles</span><span class="lang-ur">کمیونٹی مضامین</span></h2>
