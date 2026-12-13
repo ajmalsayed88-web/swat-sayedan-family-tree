@@ -7950,7 +7950,7 @@ function createCommunityReactionBar(targetType, targetId, isReplyReaction = fals
   bar.setAttribute("aria-label", "Reactions");
   let selectedEmoji = null;
   if (useReactionPicker) {
-    const trigger = communityNode("button", "article-reaction-trigger", isArticleReaction ? "👍 Like" : "😊");
+    const trigger = communityNode("button", "article-reaction-trigger", isArticleReaction ? "👍" : "😊");
     trigger.type = "button";
     trigger.setAttribute("aria-label", isReplyReaction ? "Choose a reply reaction" : "Choose an article reaction");
     trigger.onclick = () => {
@@ -8010,7 +8010,7 @@ async function refreshCommunityReactionBar(bar, targetType, targetId) {
   const isArticleReaction = bar.classList.contains("article-reaction-picker");
   const trigger = bar.querySelector(".article-reaction-trigger");
   if (isArticleReaction && trigger) {
-    trigger.textContent = mine ? mine.emoji + " Liked" : "👍 Like";
+    trigger.textContent = mine ? mine.emoji : "👍";
     trigger.setAttribute("aria-label", mine ? "Your reaction: " + mine.emoji : "Choose a reaction");
     trigger.style.display = "inline-flex";
   }
@@ -8088,8 +8088,10 @@ async function renderCommunityArticles(items) {
     card.appendChild(communityNode("p", "community-article-body", currentLanguage === "ur" ? article.content_ur : article.content_en));
     const postActions = communityNode("div", "community-post-action-row");
     postActions.appendChild(createCommunityReactionBar("article", article.id));
-    const commentAction = communityNode("button", "community-post-action-button", "💬 Comment");
+    const commentAction = communityNode("button", "community-post-action-button", "💬");
     commentAction.type = "button";
+    commentAction.setAttribute("aria-label", "Comment");
+    commentAction.title = "Comment";
     commentAction.onclick = () => {
       const commentBox = commentsBox.querySelector("textarea");
       if (commentBox) {
@@ -8097,8 +8099,10 @@ async function renderCommunityArticles(items) {
         commentBox.focus({ preventScroll: true });
       }
     };
-    const shareAction = communityNode("button", "community-post-action-button", "↗ Share");
+    const shareAction = communityNode("button", "community-post-action-button", "↗");
     shareAction.type = "button";
+    shareAction.setAttribute("aria-label", "Share");
+    shareAction.title = "Share";
     shareAction.onclick = async () => {
       const shareUrl = window.location.origin + window.location.pathname + "#community-article-" + article.id;
       const shareData = { title: currentLanguage === "ur" ? article.title_ur : article.title_en, text: "Manglor Sayedan community article", url: shareUrl };
@@ -8107,12 +8111,14 @@ async function renderCommunityArticles(items) {
           await navigator.share(shareData);
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(shareUrl);
-          shareAction.textContent = "✓ Link copied";
+          shareAction.textContent = "✓";
+          shareAction.title = "Link copied";
         } else {
           window.prompt("Copy this article link:", shareUrl);
         }
       } catch (error) {
-        if (error.name !== "AbortError") shareAction.textContent = "Share unavailable";
+        if (error.name !== "AbortError") shareAction.textContent = "!";
+        shareAction.title = "Share unavailable";
       }
     };
     postActions.append(commentAction, shareAction);
