@@ -5517,24 +5517,74 @@ html[lang="ur"] .heritage-discover-copy strong,html[lang="ur"] .heritage-discove
 .heritage-title-line{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin:0 0 18px}.heritage-title-line h2{margin:0}.heritage-title-line .heritage-kicker{margin:0;white-space:nowrap}.heritage-title-line .heritage-kicker:before{display:none}@media(max-width:600px){.heritage-title-line{gap:8px 14px;margin-bottom:14px}.heritage-title-line .heritage-kicker{font-size:8px;letter-spacing:1.5px;white-space:normal}}html[lang="ur"] .heritage-title-line{flex-direction:row-reverse;justify-content:flex-end}
 @media(prefers-reduced-motion:reduce){.hero h1{animation:none}}
 
-/* MAIN HOMEPAGE TITLE — CROSSES SCREEN, DISAPPEARS, RE-ENTERS FROM LEFT */
-header.hero .hero-content h1{
-  position:relative !important;
-  margin-top:-28px !important;
-  margin-bottom:18px !important;
-  display:inline-block;
-  animation:main-title-walk 18s linear infinite !important;
-  will-change:transform;
+/* PREMIUM TITLE BOX AFTER THE HERITAGE SHOWCASE */
+.moving-title-card{
+  width:min(1120px,calc(100% - 40px));
+  height:112px;
+  margin:26px auto 30px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  border:1px solid rgba(224,190,112,.7);
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(218,178,92,.19),transparent 62%),
+    linear-gradient(115deg,#071d18 0%,#123b2e 48%,#071d18 100%);
+  box-shadow:0 14px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12);
 }
-@keyframes main-title-walk{
-  0%{transform:translateX(calc(-50vw - 100%))}
-  100%{transform:translateX(calc(50vw + 100%))}
+.moving-title-card:before,
+.moving-title-card:after{
+  content:"";
+  position:absolute;
+  top:13px;
+  bottom:13px;
+  width:1px;
+  background:linear-gradient(transparent,rgba(235,202,135,.8),transparent);
+  z-index:2;
+}
+.moving-title-card:before{left:14px}
+.moving-title-card:after{right:14px}
+.moving-title-track{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+.moving-title-track h1{
+  position:absolute;
+  top:50%;
+  left:0;
+  margin:0 !important;
+  padding:0 12px;
+  white-space:nowrap;
+  color:#fff !important;
+  font-size:clamp(30px,4.2vw,48px) !important;
+  font-weight:800 !important;
+  letter-spacing:1.4px;
+  line-height:1.2;
+  text-shadow:0 3px 14px rgba(0,0,0,.48);
+  transform:translate(-100%,-50%);
+  animation:boxed-title-walk 18s linear infinite;
+  will-change:left,transform;
+}
+@keyframes boxed-title-walk{
+  from{left:0;transform:translate(-100%,-50%)}
+  to{left:100%;transform:translate(0,-50%)}
 }
 @media(max-width:600px){
-  header.hero .hero-content h1{margin-top:-16px !important}
+  .moving-title-card{
+    width:calc(100% - 28px);
+    height:82px;
+    margin:18px auto 22px;
+    border-radius:14px;
+  }
+  .moving-title-track h1{
+    font-size:30px !important;
+    letter-spacing:.5px;
+  }
 }
 @media(prefers-reduced-motion:reduce){
-  header.hero .hero-content h1{animation:none !important}
+  .moving-title-track h1{animation:none !important;left:50%;transform:translate(-50%,-50%)}
 }
 
 </style>
@@ -5607,6 +5657,12 @@ header.hero .hero-content h1{
   </div>
 </section>
 
+<section class="moving-title-card" aria-label="Manglor Sayedan">
+  <div class="moving-title-track">
+    <h1><span class="lang-en">Manglor Sayedan</span><span class="lang-ur">منگلور سادات</span></h1>
+  </div>
+</section>
+
 <div class="upper-section">
 <header class="hero">
 
@@ -5666,7 +5722,6 @@ title="Download Family Tree">
  src="decc4d6d-60b2-4efb-9ec2-e3eba2320502.jfif"
  alt="Manglor Sayedan Logo"
 class="hero-logo">
-  <h1>Manglor Sayedan </h1>
   <p class="hero-description">
   Discover our roots, honour our ancestors, and preserve the proud heritage of Manglor Sayedan for future generations.
   </p>
