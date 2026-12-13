@@ -5980,6 +5980,19 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-buttons-left .hero-b
     margin-right:auto !important;
   }
 }
+
+/* LEFT-ANCHOR THE BUTTON GROUP TO THE HERO PANEL, NOT THE CENTERED CONTENT COLUMN */
+@media(min-width:601px){
+  .upper-section:not(.tree-view-active) .hero-content{
+    width:100% !important;
+    max-width:none !important;
+  }
+  .upper-section:not(.tree-view-active) .hero-buttons-left{
+    margin-left:0 !important;
+    margin-right:auto !important;
+    justify-self:start !important;
+  }
+}
 </style>
 </head>
 
