@@ -8092,13 +8092,7 @@ async function renderCommunityArticles(items) {
     commentAction.type = "button";
     commentAction.setAttribute("aria-label", "Comment");
     commentAction.title = "Comment";
-    commentAction.onclick = () => {
-      const commentBox = commentsBox.querySelector("textarea");
-      if (commentBox) {
-        commentBox.scrollIntoView({ behavior: "smooth", block: "center" });
-        commentBox.focus({ preventScroll: true });
-      }
-    };
+    commentAction.onclick = () => {};
     const shareAction = communityNode("button", "community-post-action-button", "↗");
     shareAction.type = "button";
     shareAction.setAttribute("aria-label", "Share");
@@ -8124,17 +8118,8 @@ async function renderCommunityArticles(items) {
     postActions.append(commentAction, shareAction);
     card.id = "community-article-" + article.id;
     card.appendChild(postActions);
-    const commentsBox = communityNode("div", "community-comments");
-    commentsBox.appendChild(communityNode("strong", "", "Comments"));
-    commentsBox.appendChild(communityNode("p", "community-comments-loading", "Loading comments..."));
-    const commentForm = createCommunityCommentForm(article.id, null);
-    commentsBox.appendChild(commentForm);
-    card.appendChild(commentsBox);
-
-    // Show the article immediately; comments load separately below it.
+    // Show the article without the comments and replies section for now.
     list.appendChild(card);
-
-    loadCommunityArticleComments(article.id, commentsBox, commentForm);
   }
 }
 
