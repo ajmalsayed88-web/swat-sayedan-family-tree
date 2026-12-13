@@ -5668,29 +5668,26 @@ html[lang="ur"] .heritage-discover-copy strong,html[lang="ur"] .heritage-discove
   }
 }
 
-/* STRONGER GAP REDUCTION BELOW THE MOVING TITLE */
+/* FINAL SPACING FIX — PLACE THE HERO CONTENT CLOSE TO THE MOVING TITLE */
 .moving-title-card{
   margin-bottom:0 !important;
 }
-.upper-section{
-  display:flow-root !important;
-  padding-top:0 !important;
-  margin-top:-310px !important;
-}
-.upper-section > header.hero,
-.upper-section header.hero{
+.upper-section:not(.tree-view-active){
+  display:block !important;
   margin-top:0 !important;
   padding-top:0 !important;
 }
+.upper-section:not(.tree-view-active) > header.hero,
+.upper-section:not(.tree-view-active) header.hero{
+  justify-content:flex-start !important;
+  align-items:center !important;
+  padding-top:22px !important;
+  margin-top:0 !important;
+}
 @media(max-width:760px){
-  .upper-section{
-    margin-top:-284px !important;
-    padding-top:0 !important;
-  }
-  .upper-section > header.hero,
-  .upper-section header.hero{
-    margin-top:0 !important;
-    padding-top:0 !important;
+  .upper-section:not(.tree-view-active) > header.hero,
+  .upper-section:not(.tree-view-active) header.hero{
+    padding-top:18px !important;
   }
 }
 
