@@ -5588,18 +5588,24 @@ html[lang="ur"] .heritage-discover-copy strong,html[lang="ur"] .heritage-discove
 }
 
 
-/* REFINED COMPACT TITLE BOX — ALIGNED WITH CONTENT, CLEAR OF DASHBOARD */
+/* TITLE BOX — USE THE SAME SAFE CONTENT COLUMN AS THE SHOWCASE */
 .moving-title-card{
-  width:calc(100% - 310px) !important;
-  max-width:none !important;
-  height:88px !important;
-  margin:22px 20px 26px 290px !important;
   box-sizing:border-box !important;
+  width:calc(100% - 24px) !important;
+  max-width:none !important;
+  height:82px !important;
+  margin:18px auto 22px !important;
   border:1px solid #d8c79f !important;
   border-left:4px solid #b99a5b !important;
   border-radius:12px !important;
   background:linear-gradient(105deg,#fffefa 0%,#f3efe5 100%) !important;
   box-shadow:0 5px 18px rgba(37,48,40,.08) !important;
+}
+@media(min-width:761px){
+  .moving-title-card{
+    width:min(1100px,calc(100% - 298px)) !important;
+    margin:24px 14px 30px 284px !important;
+  }
 }
 .moving-title-card:before,
 .moving-title-card:after{display:none !important}
@@ -5611,11 +5617,11 @@ html[lang="ur"] .heritage-discover-copy strong,html[lang="ur"] .heritage-discove
   letter-spacing:.5px !important;
   text-shadow:none !important;
 }
-@media(max-width:600px){
+@media(max-width:760px){
   .moving-title-card{
-    width:calc(100% - 28px) !important;
+    width:calc(100% - 24px) !important;
     height:76px !important;
-    margin:16px 14px 20px !important;
+    margin:16px auto 20px !important;
   }
   .moving-title-track h1{font-size:28px !important}
 }
