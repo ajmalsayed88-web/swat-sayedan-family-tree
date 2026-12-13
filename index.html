@@ -6007,6 +6007,50 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-buttons-left .hero-b
     justify-content:start !important;
   }
 }
+
+/* MOVING HERITAGE BOX: animate the title and its description together */
+.moving-title-card{
+  height:112px !important;
+}
+.moving-title-track .moving-title-content{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:5px !important;
+  width:max-content !important;
+  white-space:nowrap !important;
+  text-align:center !important;
+  line-height:1.15 !important;
+}
+.moving-title-track .moving-title-heading{
+  display:block !important;
+  font-size:clamp(25px,3vw,38px) !important;
+  line-height:1.1 !important;
+}
+.moving-title-track .moving-title-description{
+  display:block !important;
+  font-family:Arial,sans-serif !important;
+  font-size:clamp(11px,1.15vw,14px) !important;
+  font-weight:500 !important;
+  letter-spacing:0 !important;
+  line-height:1.35 !important;
+}
+html[lang="ur"] .moving-title-track .moving-title-description{
+  font-family:"Noto Nastaliq Urdu",serif !important;
+  font-size:13px !important;
+}
+@media(max-width:760px){
+  .moving-title-card{height:94px !important}
+  .moving-title-track .moving-title-heading{font-size:25px !important}
+  .moving-title-track .moving-title-description{
+    font-size:10px !important;
+  }
+  html[lang="ur"] .moving-title-track .moving-title-description{
+    font-size:10px !important;
+  }
+}
+
 </style>
 </head>
 
@@ -6079,7 +6123,7 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-buttons-left .hero-b
 
 <section class="moving-title-card" aria-label="Manglor Sayedan">
   <div class="moving-title-track">
-    <h1><span class="lang-en">Manglor Sayedan</span><span class="lang-ur">منگلور سادات</span></h1>
+    <h1 class="moving-title-content"><span class="moving-title-heading"><span class="lang-en">Manglor Sayedan</span><span class="lang-ur">منگلور سادات</span></span><span class="moving-title-description"><span class="lang-en">Discover our roots, honour our ancestors, and preserve the proud heritage of Manglor Sayedan for future generations.</span><span class="lang-ur">اپنی جڑوں کو جانیں، اپنے آباؤ اجداد کو خراجِ عقیدت پیش کریں، اور منگلور سادات کے ورثے کو آنے والی نسلوں کے لیے محفوظ رکھیں۔</span></span></h1>
   </div>
 </section>
 
