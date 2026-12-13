@@ -8235,16 +8235,13 @@ function createCommunityCommentForm(articleId, parentId, isReply = false) {
   authBox.append(heading, name, email, password, authButton, modeButton, authStatus);
 
   const composer = communityNode("div", "community-comment-composer");
-  const signedIn = communityNode("p", "community-signed-in", "");
   const message = document.createElement("textarea");
   message.required = true; message.maxLength = 3000;
   message.placeholder = isReply ? "Write a reply..." : "Write a comment...";
-  const button = communityNode("button", "", isReply ? "Send Reply" : "Post Comment");
+  const button = communityNode("button", "", "Send");
   button.type = "button";
-  const logoutButton = communityNode("button", "secondary", "Log out");
-  logoutButton.type = "button";
   const status = communityNode("p", "community-status", "");
-  composer.append(signedIn, message, button, logoutButton, status);
+  composer.append(message, button, status);
   form.append(authBox, composer);
 
   let loginMode = false;
@@ -8252,9 +8249,8 @@ function createCommunityCommentForm(articleId, parentId, isReply = false) {
     const { data: { session } } = await db.auth.getSession();
     authBox.classList.toggle("hidden", !!session);
     composer.classList.toggle("hidden", !session);
-    if (session) {
-      signedIn.textContent = "Logged in as " + (session.user.user_metadata?.full_name || session.user.email || "Community member");
-    }
+    message.disabled = !session;
+    button.disabled = !session;
   };
   modeButton.onclick = () => {
     loginMode = !loginMode;
@@ -8302,13 +8298,6 @@ function createCommunityCommentForm(articleId, parentId, isReply = false) {
       return;
     }
     authStatus.textContent = "You are logged in.";
-    await refreshAuth();
-  };
-
-  logoutButton.onclick = async () => {
-    await db.auth.signOut();
-    message.value = "";
-    status.textContent = "You have logged out.";
     await refreshAuth();
   };
 
