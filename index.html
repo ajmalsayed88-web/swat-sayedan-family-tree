@@ -5981,16 +5981,28 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-buttons-left .hero-b
   }
 }
 
-/* LEFT-ANCHOR THE BUTTON GROUP TO THE HERO PANEL, NOT THE CENTERED CONTENT COLUMN */
+/* DESKTOP FIX: RESTORE A REAL FULL-WIDTH HERO CONTENT COLUMN.
+   The previous display:contents rule removed the containing column,
+   so button margins could not anchor to its left edge. */
 @media(min-width:601px){
   .upper-section:not(.tree-view-active) .hero-content{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
     width:100% !important;
     max-width:none !important;
+    margin:0 !important;
   }
   .upper-section:not(.tree-view-active) .hero-buttons-left{
-    margin-left:0 !important;
-    margin-right:auto !important;
-    justify-self:start !important;
+    align-self:flex-start !important;
+    justify-self:auto !important;
+    width:min(640px,100%) !important;
+    max-width:640px !important;
+    margin:18px 0 0 0 !important;
+    position:relative !important;
+    left:0 !important;
+    right:auto !important;
+    transform:none !important;
   }
 }
 </style>
