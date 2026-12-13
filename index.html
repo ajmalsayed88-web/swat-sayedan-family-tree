@@ -5424,6 +5424,88 @@ html[lang="ur"] .heritage-showcase h2{font-family:"Noto Nastaliq Urdu",serif;lin
 html[lang="ur"] .heritage-showcase-lead{font-family:"Noto Nastaliq Urdu",serif;line-height:2.2}
 html[lang="ur"] .heritage-discover-copy strong,html[lang="ur"] .heritage-discover-copy span{font-family:"Noto Nastaliq Urdu",serif;line-height:2}
 
+
+/* DISTINCT HERITAGE SHOWCASE STATISTICS — MATCH THE DISCOVERY CARDS */
+.heritage-showcase .home-stats{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:12px !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:22px 0 0 !important;
+  padding:0 !important;
+}
+.heritage-showcase .stat-card{
+  position:relative !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:14px !important;
+  min-width:0 !important;
+  min-height:82px !important;
+  padding:15px 16px !important;
+  overflow:hidden !important;
+  border:1px solid rgba(229,211,159,.38) !important;
+  border-radius:13px !important;
+  background:linear-gradient(135deg,rgba(8,31,24,.82),rgba(16,54,41,.62)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 22px rgba(0,0,0,.18) !important;
+  backdrop-filter:blur(9px) !important;
+  -webkit-backdrop-filter:blur(9px) !important;
+  text-align:left !important;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease !important;
+}
+.heritage-showcase .stat-card:before{
+  content:"" !important;
+  position:absolute !important;
+  inset:0 auto 0 0 !important;
+  width:3px !important;
+  background:linear-gradient(180deg,#f0d99c,#b9954f) !important;
+  opacity:.9 !important;
+}
+.heritage-showcase .stat-card:hover{
+  transform:translateY(-4px) !important;
+  border-color:#e4c77f !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 13px 28px rgba(0,0,0,.28) !important;
+}
+.heritage-showcase .stat-card .stat-icon{
+  display:grid !important;
+  place-items:center !important;
+  flex:0 0 42px !important;
+  width:42px !important;
+  height:42px !important;
+  margin:0 !important;
+  padding:10px !important;
+  border:1px solid #d9bd78 !important;
+  border-radius:12px !important;
+  background:rgba(217,189,120,.09) !important;
+  color:#e8cf91 !important;
+}
+.heritage-showcase .stat-card .stat-icon path,
+.heritage-showcase .stat-card .stat-icon circle{stroke:#e8cf91 !important}
+.heritage-showcase .stat-card strong{
+  display:block !important;
+  margin:0 0 3px !important;
+  color:#f5d98b !important;
+  font:800 25px/1 Inter,"Segoe UI",Arial,sans-serif !important;
+  text-shadow:0 2px 10px rgba(0,0,0,.28) !important;
+}
+.heritage-showcase .stat-card span{
+  display:block !important;
+  margin:0 !important;
+  color:#d6ddd3 !important;
+  font:500 11px/1.45 Inter,"Segoe UI",Arial,sans-serif !important;
+  letter-spacing:.35px !important;
+}
+@media(max-width:760px){
+  .heritage-showcase .home-stats{grid-template-columns:1fr !important;gap:8px !important;margin-top:18px !important}
+  .heritage-showcase .stat-card{min-height:70px !important;padding:12px !important}
+  .heritage-showcase .stat-card strong{font-size:23px !important}
+}
+@media(prefers-reduced-motion:reduce){
+  .heritage-showcase .stat-card{transition:none !important}
+}
+
 </style>
 </head>
 
