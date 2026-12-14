@@ -773,11 +773,28 @@ box-shadow:none;
  margin:12px 0 18px;
 }
 
-.dashboard-recent strong{
- display:block;
+.dashboard-recent-toggle{
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:2px 0;
+ border:0;
+ background:transparent;
  color:#145c3b;
  font-size:14px;
- margin-bottom:9px;
+ font-weight:700;
+ text-align:left;
+ cursor:pointer;
+}
+.dashboard-recent-toggle .recent-toggle-icon{
+ font-size:19px;
+ line-height:1;
+ transition:transform .2s ease;
+}
+.dashboard-recent-toggle[aria-expanded="true"] .recent-toggle-icon{
+ transform:rotate(45deg);
 }
 
 .recent-members-list p{
@@ -6412,8 +6429,13 @@ onclick="window.location.href='ancestor-history.html'">
 
  <p class="dashboard-caption">Family Heritage Dashboard</p>
 <div class="dashboard-recent">
- <strong>Recently Added Family Members</strong>
- <div id="recentMembersList" class="recent-members-list">
+ <button type="button" class="dashboard-recent-toggle"
+  aria-expanded="false" aria-controls="recentMembersList"
+  onclick="toggleRecentlyAddedMembers()">
+  <span>Recently Added Family Members</span>
+  <span class="recent-toggle-icon" aria-hidden="true">+</span>
+ </button>
+ <div id="recentMembersList" class="recent-members-list" hidden>
   <p>Loading family members...</p>
  </div>
 </div>
@@ -6673,6 +6695,15 @@ function updateHomeStats(){
  countDepth(root,1,new Set());
  generations.textContent=maxDepth;
 }
+    function toggleRecentlyAddedMembers(){
+ const list=document.getElementById("recentMembersList");
+ const button=document.querySelector(".dashboard-recent-toggle");
+ if(!list||!button)return;
+ const willOpen=list.hidden;
+ list.hidden=!willOpen;
+ button.setAttribute("aria-expanded",String(willOpen));
+}
+
     function renderRecentlyAddedMembers(){
  const list=document.getElementById("recentMembersList");
  if(!list)return;
