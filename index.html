@@ -8821,10 +8821,8 @@ function openCommunityContributions(){
  }
 
  if(page==="search"){
-  showFamilyTree();
-  setTimeout(()=>{
-   document.getElementById("searchInput").focus();
-  },400);
+  window.location.href="family-member-search.html";
+  return;
  }
 
  if(page==="login" || page==="admin" || page==="manage"){
