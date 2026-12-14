@@ -84,7 +84,12 @@ async function loadIndex(){
    if(error)throw error;
    (data||[]).forEach(item=>{
     const title=item.name||item.ancestor_name||item.title||item.title_en||item.caption||job.type;
-    addRecord(job.type,title,recordText(item),job.url);
+    // Family-member matches must come from that person's own searchable fields.
+    // Do not match a person because unrelated metadata mentions the search words.
+    const body=job.table==="family_members"
+     ? [item.name,item.urdu_name,item.branch].filter(Boolean).join(" ")
+     : recordText(item);
+    addRecord(job.type,title,body,job.url);
    });
    return {type:job.type,count:(data||[]).length};
   }catch(error){console.warn("Search source unavailable:",job.table,error.message);return {type:job.type,error:true};}
