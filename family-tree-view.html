@@ -119,6 +119,34 @@ overflow-y: auto;
   background: #e1ebe3;
   border-radius: 10px;
 }
+
+/* Keep the horizontal tree scrollbar fixed to the browser viewport. */
+#treeArea { overflow-x:hidden; }
+#treeHorizontalBar {
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  height:18px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  z-index:9999;
+  background:#e1ebe3;
+  border-top:1px solid #cbd9ce;
+  display:none;
+}
+#treeHorizontalBar::-webkit-scrollbar { height:14px; }
+#treeHorizontalBar::-webkit-scrollbar-thumb {
+  background:#145c3b;
+  border-radius:10px;
+}
+#treeHorizontalBar::-webkit-scrollbar-track {
+  background:#e1ebe3;
+  border-radius:10px;
+}
+#treeHorizontalBarInner { height:1px; }
+body { padding-bottom:20px; }
+
 #treeArea:empty::before {
   content:"Search for a family member to explore the family tree.";
   display:block;
@@ -407,7 +435,7 @@ overflow-y: auto;
     🖨 Print Landscape
   </button>
 </div>
-  <section id="treeArea"></section>
+  <section id="treeArea"></section>\n<div id="treeHorizontalBar" aria-label="Scroll family tree horizontally"><div id="treeHorizontalBarInner"></div></div>
 </main>
 
 <script>
@@ -418,6 +446,35 @@ const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const statusBox = document.getElementById("status");
 const resultsBox = document.getElementById("results");
 const treeArea = document.getElementById("treeArea");
+const horizontalBar = document.getElementById("treeHorizontalBar");
+const horizontalBarInner = document.getElementById("treeHorizontalBarInner");
+let syncingHorizontalScroll = false;
+
+horizontalBar.addEventListener("scroll", function() {
+  if (syncingHorizontalScroll) return;
+  syncingHorizontalScroll = true;
+  treeArea.scrollLeft = horizontalBar.scrollLeft;
+  syncingHorizontalScroll = false;
+});
+treeArea.addEventListener("scroll", function() {
+  if (syncingHorizontalScroll) return;
+  syncingHorizontalScroll = true;
+  horizontalBar.scrollLeft = treeArea.scrollLeft;
+  syncingHorizontalScroll = false;
+});
+
+function updateFixedHorizontalBar() {
+  if (!treeCanvas) {
+    horizontalBar.style.display = "none";
+    return;
+  }
+  const fullWidth = Math.ceil(treeCanvas.scrollWidth * currentZoom);
+  horizontalBarInner.style.width = Math.max(fullWidth, treeArea.clientWidth) + "px";
+  horizontalBar.style.display = fullWidth > treeArea.clientWidth ? "block" : "none";
+  horizontalBar.scrollLeft = treeArea.scrollLeft;
+}
+window.addEventListener("resize", updateFixedHorizontalBar);
+
   let treeCanvas = null;
 let currentZoom = 1;
   treeArea.addEventListener("wheel", function(e) {
@@ -769,22 +826,19 @@ canvas.appendChild(root);
 
 await renderPerson(currentPath[0],root,0);
 
-// Measure the full diagram and scale it to the available width.
+// Preserve the natural tree size; the fixed bottom scrollbar
+// provides horizontal navigation across the complete family tree.
 root.style.position = "relative";
 root.style.left = "0";
 root.style.width = "max-content";
-canvas.style.width = root.scrollWidth + "px";
+canvas.style.width = Math.max(root.scrollWidth, root.offsetWidth) + "px";
 canvas.style.maxWidth = "none";
 canvas.style.margin = "0 auto";
-
-const naturalTreeWidth = Math.max(root.scrollWidth, root.offsetWidth);
-const availableTreeWidth = Math.max(280, treeArea.clientWidth - 40);
-currentZoom = Math.min(1, availableTreeWidth / naturalTreeWidth);
-canvas.style.zoom = currentZoom;
-
-// Start with the complete fitted tree visible, not scrolled to one side.
+currentZoom = 1;
+canvas.style.zoom = "1";
 treeArea.scrollLeft = 0;
 treeArea.scrollTop = 0;
+requestAnimationFrame(updateFixedHorizontalBar);
       } catch (error) {
     console.error(error);
     say("Unable to build the family tree. Please try again.");
