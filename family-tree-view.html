@@ -124,6 +124,25 @@ overflow-y: auto;
   background: #e1ebe3;
   border-radius: 10px;
 }
+#pageHorizontalBar {
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  height:18px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  background:#e1ebe3;
+  border-top:1px solid #cbd9ce;
+  z-index:9999;
+}
+#pageHorizontalBarInner {
+  height:1px;
+}
+@media print {
+  #pageHorizontalBar { display:none !important; }
+}
+
 #treeArea:empty::before {
   content:"Search for a family member to explore the family tree.";
   display:block;
@@ -408,6 +427,7 @@ overflow-y: auto;
   </button>
 </div>
   <section id="treeArea"></section>
+  <div id="pageHorizontalBar" aria-label="Family tree horizontal scrollbar"><div id="pageHorizontalBarInner"></div></div>
 </main>
 
 <script>
@@ -418,6 +438,22 @@ const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const statusBox = document.getElementById("status");
 const resultsBox = document.getElementById("results");
 const treeArea = document.getElementById("treeArea");
+const pageHorizontalBar = document.getElementById("pageHorizontalBar");
+const pageHorizontalBarInner = document.getElementById("pageHorizontalBarInner");
+function syncPageHorizontalBarSize() {
+  pageHorizontalBarInner.style.width = Math.max(treeArea.scrollWidth, treeArea.clientWidth) + "px";
+  pageHorizontalBar.scrollLeft = treeArea.scrollLeft;
+}
+pageHorizontalBar.addEventListener("scroll", function() {
+  treeArea.scrollLeft = pageHorizontalBar.scrollLeft;
+});
+treeArea.addEventListener("scroll", function() {
+  pageHorizontalBar.scrollLeft = treeArea.scrollLeft;
+});
+new ResizeObserver(syncPageHorizontalBarSize).observe(treeArea);
+new MutationObserver(syncPageHorizontalBarSize).observe(treeArea, {childList:true,subtree:true,attributes:true});
+window.addEventListener("resize", syncPageHorizontalBarSize);
+syncPageHorizontalBarSize();
   let treeCanvas = null;
 let currentZoom = 1;
   treeArea.addEventListener("wheel", function(e) {
