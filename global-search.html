@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search the Website | Manglor Sayedan</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ef;color:#292929;font-family:Arial,sans-serif}
+header{padding:28px 18px;text-align:center;background:linear-gradient(135deg,#292929,#494337);color:#f4e7c7;border-bottom:3px solid #b99b60}
+header h1{margin:0 0 8px;font-size:clamp(25px,4vw,36px)}
+header p{margin:0;color:#eee5d3}
+main{width:min(100% - 28px,980px);margin:28px auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+a.back{color:#806533;text-decoration:none;font-weight:bold}
+.search-panel{background:#fff;border:1px solid #e4dccb;border-radius:16px;padding:22px;box-shadow:0 8px 28px #342a160d}
+.search-row{display:flex;gap:10px}
+input{flex:1;min-width:0;padding:15px 16px;border:1px solid #cfc5b1;border-radius:10px;font-size:16px;outline:none}
+input:focus{border-color:#a88b51;box-shadow:0 0 0 3px #b99b6026}
+button{padding:14px 20px;border:0;border-radius:10px;background:#34322d;color:#fff;font-weight:bold;cursor:pointer}
+button:hover{background:#806533}
+.hint{font-size:13px;color:#777;margin:12px 2px 0;line-height:1.6}
+#status{margin:20px 2px;color:#6d6048}
+.group{margin:22px 0}
+.group h2{font-size:17px;color:#715b32;border-bottom:1px solid #e6ddca;padding-bottom:9px}
+.result{background:#fff;border:1px solid #e8e1d3;border-radius:12px;padding:15px 17px;margin:10px 0}
+.result h3{margin:0 0 7px;font-size:16px;color:#292929}
+.result p{margin:0;color:#666;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.result a{display:inline-block;margin-top:10px;color:#856a37;font-weight:bold;text-decoration:none;font-size:13px}
+.result a:hover{text-decoration:underline}
+mark{background:#f6e8b8;color:#292929;padding:0 2px}
+.empty{background:#fff;border:1px dashed #cfc5b1;border-radius:12px;padding:25px;text-align:center;color:#777}
+@media(max-width:560px){main{width:calc(100% - 20px);margin:16px auto}.search-panel{padding:15px}.search-row{flex-direction:column}.search-row button{width:100%}}
+</style>
+</head>
+<body>
+<header><h1>Manglor Sayedan</h1><p>Search across our family heritage website</p></header>
+<main>
+ <div class="top"><a class="back" href="index.html">← Back to Home</a><span>Global Website Search</span></div>
+ <section class="search-panel">
+  <form id="searchForm" class="search-row">
+   <input id="query" type="search" autocomplete="off" placeholder="Search names, history, articles, photos, announcements and more..." aria-label="Search the whole website">
+   <button type="submit">Search Website</button>
+  </form>
+  <p class="hint">Searches approved family members, published articles, ancestor histories, gallery captions, announcements and text from the website's main pages. English and Urdu content are included where available.</p>
+ </section>
+ <div id="status" role="status" aria-live="polite">Enter a word or phrase to search the website.</div>
+ <div id="results"></div>
+</main>
+<script>
+const SUPABASE_URL="https://mkpgibnfftqihoztpnhy.supabase.co";
+const SUPABASE_KEY="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let index=[];
+const pages=[
+ {file:"index.html",label:"Home page",url:"index.html"},
+ {file:"family-tree.html",label:"Family tree page",url:"family-tree.html"},
+ {file:"family-tree-view.html",label:"Family tree viewer",url:"family-tree-view.html"},
+ {file:"family-print.html",label:"Family search and print",url:"family-print.html"},
+ {file:"ancestor-history.html",label:"Ancestors history page",url:"ancestor-history.html"},
+ {file:"heritage-dashboard.html",label:"Heritage dashboard",url:"heritage-dashboard.html"}
+];
+function plain(value){return String(value??"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim()}
+function recordText(record){return Object.entries(record||{}).filter(([k,v])=>!/(password|email|phone|token|secret|visitor_id)/i.test(k)&&typeof v!=="object").map(([k,v])=>String(v??"")).join(" ")}
+function addRecord(type,title,body,url){const text=plain(body);if(text)index.push({type,title:plain(title)||type,body:text,url});}
+async function loadIndex(){
+ const jobs=[
+  {table:"family_members",type:"Family Members",url:"family-tree.html",filter:q=>q.eq("approved",true).is("deleted_at",null)},
+  {table:"published_articles",type:"Published Articles",url:"index.html#communityArticlesSection",filter:q=>q},
+  {table:"ancestor_histories",type:"Ancestor Histories",url:"ancestor-history.html",filter:q=>q.eq("published",true)},
+  {table:"family_gallery",type:"Heritage Gallery",url:"index.html#familyGallerySection",filter:q=>q},
+  {table:"family_announcements",type:"Announcements",url:"index.html#familyAnnouncementsSection",filter:q=>q}
+ ];
+ const settled=await Promise.all(jobs.map(async job=>{
+  try{
+   let request=db.from(job.table).select("*");
+   request=job.filter(request);
+   const {data,error}=await request;
+   if(error)throw error;
+   (data||[]).forEach(item=>{
+    const title=item.name||item.ancestor_name||item.title||item.title_en||item.caption||job.type;
+    addRecord(job.type,title,recordText(item),job.url);
+   });
+   return {type:job.type,count:(data||[]).length};
+  }catch(error){console.warn("Search source unavailable:",job.table,error.message);return {type:job.type,error:true};}
+ }));
+ const pageResults=await Promise.all(pages.map(async page=>{
+  try{
+   const response=await fetch(page.file,{cache:"no-store"});
+   if(!response.ok)throw new Error("Page unavailable");
+   const html=await response.text();
+   const doc=new DOMParser().parseFromString(html,"text/html");
+   doc.querySelectorAll("script,style,noscript,nav,footer").forEach(el=>el.remove());
+   const body=plain(doc.body?.innerText||doc.body?.textContent||"");
+   addRecord("Website Pages",page.label,body,page.url);
+   return true;
+  }catch(error){console.warn("Could not index page:",page.file,error.message);return false;}
+ }));
+ return {settled,pageCount:pageResults.filter(Boolean).length};
+}
+function snippet(text,term){
+ const lower=text.toLocaleLowerCase();
+ const at=lower.indexOf(term.toLocaleLowerCase());
+ if(at<0)return text.slice(0,230)+(text.length>230?"…":"");
+ const start=Math.max(0,at-90),end=Math.min(text.length,at+term.length+140);
+ return (start?"…":"")+text.slice(start,end)+(end<text.length?"…":"");
+}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderResults(term){
+ const matches=index.filter(item=>(item.title+" "+item.body).toLocaleLowerCase().includes(term.toLocaleLowerCase()));
+ const results=$("results");results.replaceChildren();
+ if(!matches.length){results.innerHTML='<div class="empty">No matching content was found. Try another word or spelling.</div>';return;}
+ const groups=new Map();
+ matches.forEach(item=>{if(!groups.has(item.type))groups.set(item.type,[]);groups.get(item.type).push(item)});
+ for(const [type,items] of groups){
+  const section=document.createElement("section");section.className="group";
+  const heading=document.createElement("h2");heading.textContent=type+" · "+items.length;section.appendChild(heading);
+  items.slice(0,40).forEach(item=>{
+   const card=document.createElement("article");card.className="result";
+   const h=document.createElement("h3");h.textContent=item.title;
+   const p=document.createElement("p");p.textContent=snippet(item.body,term);
+   const a=document.createElement("a");a.href=item.url;a.textContent="Open related section →";
+   card.append(h,p,a);section.appendChild(card);
+  });
+  results.appendChild(section);
+ }
+ $("status").textContent=matches.length+" matching item(s) found across "+groups.size+" section(s).";
+}
+$("searchForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const term=$("query").value.trim();
+ if(term.length<2){$("status").textContent="Please enter at least 2 characters.";return;}
+ $("status").textContent="Searching family records and website pages…";
+ $("results").replaceChildren();
+ const state=await loadIndex();
+ renderResults(term);
+ if(state.settled.every(x=>x.error))$("status").textContent+=" Some live database sources could not be reached; page text was still searched.";
+});
+$("query").addEventListener("keydown",event=>{if(event.key==="Escape"){$("query").value="";$("results").replaceChildren();$("status").textContent="Enter a word or phrase to search the website."}});
+</script>
+</body>
+</html>
