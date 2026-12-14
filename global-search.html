@@ -66,6 +66,7 @@ function plain(value){return String(value??"").replace(/<[^>]*>/g," ").replace(/
 function recordText(record){return Object.entries(record||{}).filter(([k,v])=>!/(password|email|phone|token|secret|visitor_id)/i.test(k)&&typeof v!=="object").map(([k,v])=>String(v??"")).join(" ")}
 function addRecord(type,title,body,url){const text=plain(body);if(text)index.push({type,title:plain(title)||type,body:text,url});}
 async function loadIndex(){
+ index=[];
  const jobs=[
   {table:"family_members",type:"Family Members",url:"family-tree.html",filter:q=>q.eq("approved",true).is("deleted_at",null)},
   {table:"published_articles",type:"Published Articles",url:"index.html#communityArticlesSection",filter:q=>q},
@@ -100,16 +101,25 @@ async function loadIndex(){
  }));
  return {settled,pageCount:pageResults.filter(Boolean).length};
 }
+function normalizeSearch(value){
+ return String(value??"").toLocaleLowerCase()
+  .normalize("NFKC").replace(/[\u064B-\u065F\u0670]/g,"")
+  .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[آأإ]/g,"ا").trim();
+}
 function snippet(text,term){
- const lower=text.toLocaleLowerCase();
- const at=lower.indexOf(term.toLocaleLowerCase());
+ const lower=normalizeSearch(text);
+ const at=lower.indexOf(normalizeSearch(term).split(/\\s+/)[0]);
  if(at<0)return text.slice(0,230)+(text.length>230?"…":"");
  const start=Math.max(0,at-90),end=Math.min(text.length,at+term.length+140);
  return (start?"…":"")+text.slice(start,end)+(end<text.length?"…":"");
 }
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderResults(term){
- const matches=index.filter(item=>(item.title+" "+item.body).toLocaleLowerCase().includes(term.toLocaleLowerCase()));
+ const words=normalizeSearch(term).split(/\\s+/).filter(Boolean);
+ const matches=index.filter(item=>{
+  const haystack=normalizeSearch(item.title+" "+item.body);
+  return words.every(word=>haystack.includes(word));
+ });
  const results=$("results");results.replaceChildren();
  if(!matches.length){results.innerHTML='<div class="empty">No matching content was found. Try another word or spelling.</div>';return;}
  const groups=new Map();
@@ -131,7 +141,7 @@ function renderResults(term){
 $("searchForm").addEventListener("submit",async event=>{
  event.preventDefault();
  const term=$("query").value.trim();
- if(term.length<2){$("status").textContent="Please enter at least 2 characters.";return;}
+ if(normalizeSearch(term).replace(/\\s/g,"").length<2){$("status").textContent="Please enter at least 2 characters.";return;}
  $("status").textContent="Searching family records and website pages…";
  $("results").replaceChildren();
  const state=await loadIndex();
