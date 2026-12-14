@@ -4864,6 +4864,20 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description {
     font-weight:800;
     letter-spacing:1.2px;
 }
+.dashboard-item > span:first-child[aria-hidden="true"]{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:20px;
+    flex:0 0 20px;
+    color:#967b43;
+    font-size:17px;
+}
+.dashboard-item .lang-en,
+.dashboard-item .lang-ur{
+    line-height:1.5;
+}
+
 .dashboard-close{
     background:#f0ece3 !important;
     color:#303030 !important;
@@ -6625,6 +6639,33 @@ onclick="window.location.href='ancestor-history.html'">
   onclick="window.location.href='family-print.html'">
   🖨 Family Search & Print
 </button>
+
+ <div class="dashboard-divider"></div>
+ <p class="dashboard-section-title">Explore Our Heritage</p>
+
+ <button class="dashboard-item" type="button"
+  onclick="openDashboardGallery()">
+  <span aria-hidden="true">▧</span>
+  <span><span class="lang-en">Heritage Gallery</span><span class="lang-ur">ورثے کی تصاویر</span></span>
+ </button>
+
+ <button class="dashboard-item" type="button"
+  onclick="window.location.href='ancestor-history.html'">
+  <span aria-hidden="true">▤</span>
+  <span><span class="lang-en">Our History</span><span class="lang-ur">ہماری تاریخ</span></span>
+ </button>
+
+ <button class="dashboard-item" type="button"
+  onclick="openCommunityContributions()">
+  <span aria-hidden="true">✎</span>
+  <span><span class="lang-en">Family Contributions</span><span class="lang-ur">خاندانی تعاون</span></span>
+ </button>
+
+ <button class="dashboard-item" type="button"
+  onclick="window.location.href='mailto:mr.ajmalsayed@gmail.com'">
+  <span aria-hidden="true">✉</span>
+  <span><span class="lang-en">Contact & Suggestions</span><span class="lang-ur">رابطہ اور تجاویز</span></span>
+ </button>
 
  <div class="dashboard-divider"></div>
 
@@ -8686,6 +8727,24 @@ async function restoreMember(id){
  await loadMembers();
  await loadDeletedMembers();
 }
+  function openDashboardGallery(){
+ closeDashboard();
+ const gallery=document.getElementById("familyGallerySection");
+ if(!gallery)return;
+ gallery.classList.remove("hidden");
+ if(typeof loadFamilyGallery==="function") loadFamilyGallery();
+ gallery.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function openCommunityContributions(){
+ closeDashboard();
+ const section=document.getElementById("communityArticlesSection");
+ if(!section)return;
+ section.scrollIntoView({behavior:"smooth",block:"start"});
+ const form=section.querySelector(".community-article-form");
+ if(form) form.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
   function dashboardGo(page){
  closeDashboard();
 
