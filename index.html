@@ -6655,6 +6655,18 @@ onclick="window.location.href='ancestor-history.html'">
 </div>
 
  <p class="dashboard-caption">Family Heritage Dashboard</p>
+<form class="dashboard-site-search" action="global-search.html" method="get">
+ <label for="dashboardSiteQuery">
+  <span class="lang-en">Search Entire Website</span>
+  <span class="lang-ur">پوری ویب سائٹ تلاش کریں</span>
+ </label>
+ <div class="dashboard-site-search-row">
+  <input id="dashboardSiteQuery" name="q" type="search"
+   placeholder="Search the website..." aria-label="Search the entire website"
+   minlength="2" required>
+  <button type="submit" aria-label="Search website">⌕</button>
+ </div>
+</form>
 <div class="dashboard-recent">
  <button type="button" class="dashboard-recent-toggle"
   aria-expanded="false" aria-controls="recentMembersList"
@@ -6689,19 +6701,6 @@ onclick="window.location.href='ancestor-history.html'">
   onclick="window.location.href='family-print.html'">
   🖨 Family Search & Print
 </button>
-<form class="dashboard-site-search" action="global-search.html" method="get">
- <label for="dashboardSiteQuery">
-  <span class="lang-en">Search Entire Website</span>
-  <span class="lang-ur">پوری ویب سائٹ تلاش کریں</span>
- </label>
- <div class="dashboard-site-search-row">
-  <input id="dashboardSiteQuery" name="q" type="search"
-   placeholder="Search the website..." aria-label="Search the entire website"
-   minlength="2" required>
-  <button type="submit" aria-label="Search website">⌕</button>
- </div>
-</form>
-
  <div class="dashboard-divider"></div>
  <p class="dashboard-section-title">Explore Our Heritage</p>
 
