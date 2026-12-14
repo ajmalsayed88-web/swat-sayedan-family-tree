@@ -869,6 +869,56 @@ box-shadow:none;
  background:#9bbda3;
  border-radius:10px;
 }
+.dashboard-site-search{
+    box-sizing:border-box;
+    width:100%;
+    margin:7px 0 10px;
+    padding:11px;
+    background:#fff;
+    border:1px solid #e1d7c3;
+    border-radius:11px;
+}
+.dashboard-site-search label{
+    display:block;
+    margin:0 0 8px;
+    color:#4a4337;
+    font-size:12px;
+    font-weight:750;
+}
+.dashboard-site-search-row{
+    display:flex;
+    align-items:stretch;
+    gap:6px;
+    width:100%;
+}
+.dashboard-site-search-row input{
+    box-sizing:border-box;
+    min-width:0;
+    width:100%;
+    height:38px;
+    padding:0 9px;
+    color:#292929;
+    background:#fbfaf7;
+    border:1px solid #d8c9a8;
+    border-radius:7px;
+    font-size:12px;
+}
+.dashboard-site-search-row button{
+    flex:0 0 40px;
+    width:40px;
+    height:38px;
+    padding:0;
+    color:#fff;
+    background:#8b7447;
+    border:1px solid #8b7447;
+    border-radius:7px;
+    font-size:21px;
+    cursor:pointer;
+}
+.dashboard-site-search-row button:hover{
+    background:#705b35;
+    border-color:#705b35;
+}
 .dashboard-item{
  display:block;
  width:100%;
@@ -6639,11 +6689,18 @@ onclick="window.location.href='ancestor-history.html'">
   onclick="window.location.href='family-print.html'">
   🖨 Family Search & Print
 </button>
-<button class="dashboard-item" type="button"
- onclick="window.location.href='global-search.html'">
- <span aria-hidden="true">⌕</span>
- <span><span class="lang-en">Search Entire Website</span><span class="lang-ur">پوری ویب سائٹ تلاش کریں</span></span>
-</button>
+<form class="dashboard-site-search" action="global-search.html" method="get">
+ <label for="dashboardSiteQuery">
+  <span class="lang-en">Search Entire Website</span>
+  <span class="lang-ur">پوری ویب سائٹ تلاش کریں</span>
+ </label>
+ <div class="dashboard-site-search-row">
+  <input id="dashboardSiteQuery" name="q" type="search"
+   placeholder="Search the website..." aria-label="Search the entire website"
+   minlength="2" required>
+  <button type="submit" aria-label="Search website">⌕</button>
+ </div>
+</form>
 
  <div class="dashboard-divider"></div>
  <p class="dashboard-section-title">Explore Our Heritage</p>
