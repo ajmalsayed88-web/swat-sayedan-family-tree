@@ -459,7 +459,7 @@ new MutationObserver(syncPageHorizontalBarSize).observe(treeArea, {childList:tru
 window.addEventListener("resize", syncPageHorizontalBarSize);
 syncPageHorizontalBarSize();
   let treeCanvas = null;
-let currentZoom = 1;
+let currentZoom = 0.9;
   treeArea.addEventListener("wheel", function(e) {
   e.preventDefault();
 
@@ -801,6 +801,7 @@ async function openFamilyTree(selected) {
 canvas.style.position = "relative";
 canvas.style.width = "100%";
 canvas.style.minHeight = "1px";
+canvas.style.zoom = currentZoom;
 treeArea.appendChild(canvas);
 
 const root = document.createElement("div");
