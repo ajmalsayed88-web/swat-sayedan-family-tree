@@ -448,13 +448,14 @@ treeArea.addEventListener("scroll", function() {
 });
 function sizeFixedTreeBar() {
   const canvas = treeArea.firstElementChild;
-  const contentWidth = canvas ? Math.max(canvas.scrollWidth, canvas.offsetWidth) : treeArea.clientWidth;
+  const contentWidth = Math.max(treeArea.scrollWidth, canvas ? canvas.scrollWidth : 0, treeArea.clientWidth);
   fixedTreeBarInner.style.width = Math.max(contentWidth, treeArea.clientWidth) + "px";
   fixedTreeBar.scrollLeft = treeArea.scrollLeft;
 }
 window.addEventListener("resize", sizeFixedTreeBar);
 const treeBarObserver = new MutationObserver(sizeFixedTreeBar);
 treeBarObserver.observe(treeArea, {childList:true, subtree:true});
+sizeFixedTreeBar();
 
   let treeCanvas = null;
 let currentZoom = 1;
