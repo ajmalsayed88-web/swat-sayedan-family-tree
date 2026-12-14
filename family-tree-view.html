@@ -451,16 +451,9 @@ const horizontalBarInner = document.getElementById("treeHorizontalBarInner");
 let syncingHorizontalScroll = false;
 
 horizontalBar.addEventListener("scroll", function() {
-  if (syncingHorizontalScroll) return;
-  syncingHorizontalScroll = true;
-  treeArea.scrollLeft = horizontalBar.scrollLeft;
-  syncingHorizontalScroll = false;
-});
-treeArea.addEventListener("scroll", function() {
-  if (syncingHorizontalScroll) return;
-  syncingHorizontalScroll = true;
-  horizontalBar.scrollLeft = treeArea.scrollLeft;
-  syncingHorizontalScroll = false;
+  if (!treeCanvas) return;
+  const offset = horizontalBar.scrollLeft / currentZoom;
+  treeCanvas.style.transform = "translateX(-" + offset + "px)";
 });
 
 function updateFixedHorizontalBar() {
@@ -468,10 +461,12 @@ function updateFixedHorizontalBar() {
     horizontalBar.style.display = "none";
     return;
   }
-  const fullWidth = Math.ceil(treeCanvas.scrollWidth * currentZoom);
-  horizontalBarInner.style.width = Math.max(fullWidth, treeArea.clientWidth) + "px";
-  horizontalBar.style.display = fullWidth > treeArea.clientWidth ? "block" : "none";
-  horizontalBar.scrollLeft = treeArea.scrollLeft;
+  const naturalWidth = Math.max(treeCanvas.scrollWidth, treeCanvas.offsetWidth);
+  const fullWidth = Math.ceil(naturalWidth * currentZoom);
+  horizontalBarInner.style.width = Math.max(fullWidth, treeArea.clientWidth + 2) + "px";
+  horizontalBar.style.display = "block";
+  horizontalBar.scrollLeft = 0;
+  treeCanvas.style.transform = "translateX(0)";
 }
 window.addEventListener("resize", updateFixedHorizontalBar);
 
@@ -834,11 +829,13 @@ root.style.left = "0";
 root.style.width = "max-content";
 canvas.style.width = Math.max(root.scrollWidth, root.offsetWidth) + "px";
 canvas.style.maxWidth = "none";
-canvas.style.margin = "0 auto";
+canvas.style.margin = "0";
+canvas.style.transform = "translateX(0)";
 currentZoom = 1;
 canvas.style.zoom = "1";
 treeArea.scrollLeft = 0;
 treeArea.scrollTop = 0;
+horizontalBar.scrollLeft = 0;
 requestAnimationFrame(updateFixedHorizontalBar);
       } catch (error) {
     console.error(error);
