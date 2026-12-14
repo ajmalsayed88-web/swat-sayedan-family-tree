@@ -151,6 +151,11 @@ $("searchForm").addEventListener("submit",async event=>{
  if(state.settled.every(x=>x.error))$("status").textContent+=" Some live database sources could not be reached; page text was still searched.";
 });
 $("query").addEventListener("keydown",event=>{if(event.key==="Escape"){$("query").value="";$("results").replaceChildren();$("status").textContent="Enter a word or phrase to search the website."}});
+const initialQuery=new URLSearchParams(window.location.search).get("q");
+if(initialQuery){
+ $("query").value=initialQuery;
+ $("searchForm").requestSubmit();
+}
 </script>
 </body>
 </html>
