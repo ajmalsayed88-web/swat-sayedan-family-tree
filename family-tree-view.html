@@ -17,6 +17,10 @@
   --text:#193b2c;
 }
 * { box-sizing:border-box; }
+html, body {
+  width:100%;
+  overflow-x:hidden;
+}
 body {
   margin:0;
   background:#f3f7f3;
@@ -116,7 +120,8 @@ overflow-y: auto;
 }
 
 #treeArea::-webkit-scrollbar:horizontal {
-  display:none;
+  height:0 !important;
+  display:none !important;
 }
 
 #treeArea::-webkit-scrollbar-thumb {
