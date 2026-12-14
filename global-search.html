@@ -72,7 +72,9 @@ async function loadIndex(){
   {table:"published_articles",type:"Published Articles",url:"index.html#communityArticlesSection",filter:q=>q},
   {table:"ancestor_histories",type:"Ancestor Histories",url:"ancestor-history.html",filter:q=>q.eq("published",true)},
   {table:"family_gallery",type:"Heritage Gallery",url:"index.html#familyGallerySection",filter:q=>q},
-  {table:"family_announcements",type:"Announcements",url:"index.html#familyAnnouncementsSection",filter:q=>q}
+  {table:"family_announcements",type:"Announcements",url:"index.html#familyAnnouncementsSection",filter:q=>q},
+  {table:"family_branches",type:"Family Branches",url:"family-tree.html",filter:q=>q},
+  {table:"approved_article_comments",type:"Published Article Comments",url:"index.html#communityArticlesSection",filter:q=>q}
  ];
  const settled=await Promise.all(jobs.map(async job=>{
   try{
