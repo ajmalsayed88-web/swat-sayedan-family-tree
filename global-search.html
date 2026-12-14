@@ -108,14 +108,14 @@ function normalizeSearch(value){
 }
 function snippet(text,term){
  const lower=normalizeSearch(text);
- const at=lower.indexOf(normalizeSearch(term).split(/\\s+/)[0]);
+ const at=lower.indexOf(normalizeSearch(term).split(/\s+/)[0]);
  if(at<0)return text.slice(0,230)+(text.length>230?"…":"");
  const start=Math.max(0,at-90),end=Math.min(text.length,at+term.length+140);
  return (start?"…":"")+text.slice(start,end)+(end<text.length?"…":"");
 }
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderResults(term){
- const words=normalizeSearch(term).split(/\\s+/).filter(Boolean);
+ const words=normalizeSearch(term).split(/\s+/).filter(Boolean);
  const matches=index.filter(item=>{
   const haystack=normalizeSearch(item.title+" "+item.body);
   return words.every(word=>haystack.includes(word));
@@ -141,7 +141,7 @@ function renderResults(term){
 $("searchForm").addEventListener("submit",async event=>{
  event.preventDefault();
  const term=$("query").value.trim();
- if(normalizeSearch(term).replace(/\\s/g,"").length<2){$("status").textContent="Please enter at least 2 characters.";return;}
+ if(normalizeSearch(term).replace(/\s/g,"").length<2){$("status").textContent="Please enter at least 2 characters.";return;}
  $("status").textContent="Searching family records and website pages…";
  $("results").replaceChildren();
  const state=await loadIndex();
