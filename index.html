@@ -6440,8 +6440,13 @@ onclick="window.location.href='ancestor-history.html'">
  </div>
 </div>
     <div class="dashboard-branches">
- <strong>Family Branches</strong>
- <div id="familyBranchesList" class="family-branches-list">
+ <button type="button" class="dashboard-recent-toggle"
+  aria-expanded="false" aria-controls="familyBranchesList"
+  onclick="toggleFamilyBranches()">
+  <span>Family Branches</span>
+  <span class="recent-toggle-icon" aria-hidden="true">+</span>
+ </button>
+ <div id="familyBranchesList" class="family-branches-list" hidden>
   <p>Loading family branches...</p>
  </div>
 </div>
@@ -6704,7 +6709,16 @@ function updateHomeStats(){
  button.setAttribute("aria-expanded",String(willOpen));
 }
 
-    function renderRecentlyAddedMembers(){
+    function toggleFamilyBranches(){
+ const list=document.getElementById("familyBranchesList");
+ const button=document.querySelector('.dashboard-branches .dashboard-recent-toggle');
+ if(!list||!button)return;
+ const willOpen=list.hidden;
+ list.hidden=!willOpen;
+ button.setAttribute("aria-expanded",String(willOpen));
+}
+
+function renderRecentlyAddedMembers(){
  const list=document.getElementById("recentMembersList");
  if(!list)return;
 
