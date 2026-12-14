@@ -370,24 +370,6 @@ overflow-y: auto;
   }
 }
 
-
-/* Fixed bottom horizontal scrollbar only; tree layout remains unchanged. */
-#treeArea { scrollbar-width:none; }
-#treeArea::-webkit-scrollbar { display:none; }
-#treeHorizontalBar {
-  position:fixed;
-  left:0;
-  right:0;
-  bottom:0;
-  height:18px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  z-index:10000;
-  background:#edf5ef;
-  border-top:1px solid #cbd9ce;
-}
-#treeHorizontalBarInner { height:1px; }
-body { padding-bottom:18px; }
 </style>
 </head>
 
@@ -420,7 +402,6 @@ body { padding-bottom:18px; }
   </button>
 </div>
   <section id="treeArea"></section>
-<div id="treeHorizontalBar" aria-label="Family tree horizontal scrollbar"><div id="treeHorizontalBarInner"></div></div>
 </main>
 
 <script>
@@ -431,32 +412,6 @@ const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const statusBox = document.getElementById("status");
 const resultsBox = document.getElementById("results");
 const treeArea = document.getElementById("treeArea");
-const fixedTreeBar = document.getElementById("treeHorizontalBar");
-const fixedTreeBarInner = document.getElementById("treeHorizontalBarInner");
-let syncingTreeBar = false;
-fixedTreeBar.addEventListener("scroll", function() {
-  if (syncingTreeBar) return;
-  syncingTreeBar = true;
-  treeArea.scrollLeft = fixedTreeBar.scrollLeft;
-  syncingTreeBar = false;
-});
-treeArea.addEventListener("scroll", function() {
-  if (syncingTreeBar) return;
-  syncingTreeBar = true;
-  fixedTreeBar.scrollLeft = treeArea.scrollLeft;
-  syncingTreeBar = false;
-});
-function sizeFixedTreeBar() {
-  const canvas = treeArea.firstElementChild;
-  const contentWidth = Math.max(treeArea.scrollWidth, canvas ? canvas.scrollWidth : 0, treeArea.clientWidth);
-  fixedTreeBarInner.style.width = Math.max(contentWidth, treeArea.clientWidth) + "px";
-  fixedTreeBar.scrollLeft = treeArea.scrollLeft;
-}
-window.addEventListener("resize", sizeFixedTreeBar);
-const treeBarObserver = new MutationObserver(sizeFixedTreeBar);
-treeBarObserver.observe(treeArea, {childList:true, subtree:true});
-sizeFixedTreeBar();
-
   let treeCanvas = null;
 let currentZoom = 1;
   treeArea.addEventListener("wheel", function(e) {
