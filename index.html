@@ -4722,6 +4722,169 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description {
     border-radius: 50%;
     flex-shrink: 0;
 }
+
+/* REFINED SIDEBAR LAYOUT */
+.dashboard-panel{
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    background:#f6f0e4 !important;
+    color:#242424 !important;
+    border-right:1px solid #d8cbb4 !important;
+    box-shadow:5px 0 24px rgba(35,29,20,.12) !important;
+    scrollbar-width:thin;
+    scrollbar-color:#b9aa90 transparent;
+}
+.dashboard-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+}
+.dashboard-heading{
+    align-items:center;
+    gap:10px;
+    padding:0 0 15px;
+    border-bottom:1px solid #d8cbb4 !important;
+    color:#242424 !important;
+}
+.dashboard-heading strong{
+    color:#242424 !important;
+    font-size:17px;
+    font-weight:750;
+    letter-spacing:.1px;
+}
+.dashboard-logo{
+    width:36px !important;
+    height:36px !important;
+    max-width:36px !important;
+    border:1px solid #c8b895;
+    background:#fffdf8;
+}
+.dashboard-caption{
+    margin:10px 0 14px !important;
+    color:#756b5c !important;
+    font-size:11px !important;
+    font-weight:600;
+    letter-spacing:.7px;
+    text-transform:uppercase;
+}
+.dashboard-recent,
+.dashboard-branches{
+    box-sizing:border-box;
+    width:100%;
+    margin:0 0 10px !important;
+    padding:12px 13px !important;
+    background:#fffdf8 !important;
+    border:1px solid #dfd3bf !important;
+    border-radius:11px !important;
+    box-shadow:0 2px 7px rgba(48,38,22,.04);
+}
+.dashboard-recent-toggle{
+    min-height:25px;
+    color:#292929 !important;
+    font-size:13px !important;
+    font-weight:700;
+    letter-spacing:.05px;
+}
+.dashboard-recent-toggle:hover{
+    color:#80643a !important;
+}
+.dashboard-recent-toggle .recent-toggle-icon{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;
+    height:22px;
+    flex:0 0 22px;
+    border:1px solid #d8cbb4;
+    border-radius:50%;
+    color:#66563e;
+    font-size:17px;
+}
+.recent-members-list,
+.family-branches-list{
+    margin-top:9px;
+    padding-top:7px;
+    border-top:1px solid #eee5d7;
+}
+.recent-member-item{
+    color:#39352e !important;
+    border-color:#eee5d7 !important;
+    font-size:12px !important;
+}
+.family-branch-item{
+    box-sizing:border-box;
+    margin:5px 0 !important;
+    padding:9px 10px !important;
+    background:#f5f0e7 !important;
+    color:#34302a !important;
+    border:1px solid #e3d8c7 !important;
+    border-radius:8px !important;
+    font-size:12px !important;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.family-branch-item:hover{
+    background:#ece2d1 !important;
+    border-color:#c9b894 !important;
+    transform:translateX(2px);
+}
+.dashboard-item{
+    box-sizing:border-box;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-height:42px;
+    margin:3px 0 !important;
+    padding:10px 12px !important;
+    color:#302d28 !important;
+    border:1px solid transparent !important;
+    border-radius:9px !important;
+    background:transparent !important;
+    font-size:13px !important;
+    font-weight:600;
+    line-height:1.35;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.dashboard-item:hover{
+    padding-left:12px !important;
+    background:#ebe2d3 !important;
+    border-color:#ded0b9 !important;
+    transform:translateX(2px);
+}
+.dashboard-divider{
+    background:#d8cbb4 !important;
+    margin:12px 2px 10px !important;
+}
+.dashboard-section-title{
+    margin:0 0 6px 10px !important;
+    color:#82745f !important;
+    font-size:10px !important;
+    font-weight:800;
+    letter-spacing:1.2px;
+}
+.dashboard-close{
+    background:#eee7db !important;
+    color:#302d28 !important;
+    border:1px solid #dfd3bf !important;
+    border-radius:9px !important;
+}
+@media(min-width:601px){
+    .dashboard-panel{
+        width:270px !important;
+        max-width:270px !important;
+        padding:20px 15px !important;
+    }
+}
+@media(max-width:600px){
+    .dashboard-panel{
+        width: min(320px, 88vw) !important;
+        max-width:88vw !important;
+        padding:20px 16px !important;
+    }
+}
+
   /* CHARCOAL NAVIGATION BUTTONS — DESKTOP */
 @media (min-width: 601px) {
     .upper-section:not(.tree-view-active) .hero-buttons-left .premium-arrow {
