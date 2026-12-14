@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Family Members | Manglor Sayedan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24221f;--muted:#716b60;--gold:#b49353;--line:#e5dcc9;--paper:#fbf8f1;--white:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
+header{background:#292722;color:#fff;padding:24px 20px;border-bottom:4px solid var(--gold)}
+.header-inner{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Playfair Display",Georgia,serif;font-size:25px;font-weight:700;letter-spacing:.2px}
+.eyebrow{color:#d7c49b;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.back{color:#f4e8cf;text-decoration:none;border:1px solid #8d774c;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:600}
+main{max-width:900px;margin:42px auto;padding:0 18px}
+.intro{text-align:center;margin-bottom:26px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(29px,5vw,42px);margin:0 0 10px}
+.intro p{color:var(--muted);line-height:1.7;margin:0}
+.search-panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 12px 34px #382b160d}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
+.search-row{display:flex;gap:9px}
+input{flex:1;min-width:0;border:1px solid #d8cdb7;border-radius:10px;padding:15px 16px;font:inherit;font-size:16px;outline:none;background:#fff}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b4935320}
+button.search-btn{border:0;border-radius:10px;background:#a8894e;color:white;padding:0 22px;font-weight:700;font-size:15px;cursor:pointer}
+#status{color:var(--muted);font-size:13px;margin:15px 2px 0;line-height:1.6}
+.results{display:grid;gap:11px;margin-top:18px}
+.member{width:100%;text-align:left;background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:15px 17px;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.member:hover,.member:focus{border-color:var(--gold);background:#fffaf0}
+.member-name{font-weight:700;font-size:16px}
+.member-urdu{font-size:15px;color:#625744;margin-top:5px;direction:rtl;text-align:left}
+.member-branch{font-size:12px;color:var(--muted);text-align:right}
+.detail{margin-top:8px;padding:13px 16px;background:#f6f0e3;border-radius:10px;color:#514838;font-size:13px;line-height:1.8}
+.empty{padding:22px;text-align:center;border:1px dashed #d8cdb7;border-radius:12px;color:var(--muted);background:#fffefa}
+footer{text-align:center;color:#8a8275;font-size:12px;padding:30px 15px}
+@media(max-width:560px){main{margin:28px auto}.search-panel{padding:16px}.search-row{flex-direction:column}.search-btn{padding:14px}.member{align-items:flex-start;flex-direction:column}.member-branch{text-align:left}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div><div class="eyebrow">Our Family • Our Heritage • Our Legacy</div><div class="brand">Manglor Sayedan</div></div><a class="back" href="index.html">← Back to Home</a></div></header>
+<main>
+<section class="intro"><h1>Search Family Members</h1><p>Find an approved family member by English name, Urdu name, or family branch.</p></section>
+<section class="search-panel">
+<label for="memberQuery">Enter a family member's name or branch</label>
+<div class="search-row"><input id="memberQuery" type="search" placeholder="Type a name in English or Urdu..." autocomplete="off"><button class="search-btn" id="searchButton" type="button">Search</button></div>
+<p id="status" role="status">Loading the approved family directory...</p>
+<div class="results" id="results"></div>
+</section>
+</main>
+<footer>© 2026 Ajmal Sayed — Copyright &amp; Ownership</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://mkpgibnfftqihoztpnhy.supabase.co";
+const SUPABASE_KEY="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const input=document.getElementById("memberQuery");
+const results=document.getElementById("results");
+const status=document.getElementById("status");
+let members=[];
+function normalize(value){return String(value||"").toLocaleLowerCase().trim();}
+function showResults(){
+ const q=normalize(input.value);
+ results.replaceChildren();
+ if(!q){status.textContent="Enter a name or branch to search the family directory.";return;}
+ if(q.length<2){status.textContent="Please enter at least 2 characters.";return;}
+ const matches=members.filter(m=>[m.name,m.urdu_name,m.branch].some(v=>normalize(v).includes(q)));
+ status.textContent=matches.length?matches.length+" matching family member"+(matches.length===1?"":"s")+" found.":"No matching family members found.";
+ matches.slice(0,100).forEach(member=>{
+  const card=document.createElement("div");
+  const button=document.createElement("button");
+  button.type="button";button.className="member";
+  const nameBox=document.createElement("div");
+  const name=document.createElement("div");name.className="member-name";name.textContent=member.name||"Unnamed member";
+  nameBox.appendChild(name);
+  if(member.urdu_name){const urdu=document.createElement("div");urdu.className="member-urdu";urdu.textContent=member.urdu_name;nameBox.appendChild(urdu);}
+  const branch=document.createElement("div");branch.className="member-branch";branch.textContent=member.branch||"Family branch not specified";
+  button.append(nameBox,branch);
+  const detail=document.createElement("div");detail.className="detail";detail.hidden=true;
+  button.addEventListener("click",()=>{
+   detail.hidden=!detail.hidden;
+   if(!detail.dataset.loaded){
+    const father=members.find(m=>String(m.id)===String(member.father_id));
+    detail.textContent="Name: "+(member.name||"Not specified")+(member.urdu_name?" • Urdu: "+member.urdu_name:"")+" • Father: "+(father?.name||"Not recorded")+" • Branch: "+(member.branch||"Not specified");
+    detail.dataset.loaded="true";
+   }
+  });
+  card.append(button,detail);results.appendChild(card);
+ });
+}
+async function loadMembers(){
+ const {data,error}=await db.from("family_members").select("id,name,urdu_name,branch,father_id").eq("approved",true).is("deleted_at",null).order("name");
+ if(error){status("The family directory could not be loaded. Please refresh and try again.");return;}
+ members=data||[];
+ status("Family directory ready. Search by English name, Urdu name, or branch.");
+ const initial=new URLSearchParams(location.search).get("q");
+ if(initial){input.value=initial;showResults();}
+}
+document.getElementById("searchButton").addEventListener("click",showResults);
+input.addEventListener("input",showResults);
+input.addEventListener("keydown",event=>{if(event.key==="Enter")showResults();});
+loadMembers();
+</script>
+</body>
+</html>
