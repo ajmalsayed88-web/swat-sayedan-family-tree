@@ -397,6 +397,26 @@ button:hover { background:var(--dark); }
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
+
+  /* Keep every family name readable when printer backgrounds are disabled. */
+  .person-card,
+  .person-card.root,
+  .person-card.selected {
+    background:#ffffff !important;
+    color:#193b2c !important;
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+  }
+
+  .person-name,
+  .person-card.root .person-name,
+  .person-details,
+  .person-card.root .person-details {
+    display:block !important;
+    color:#193b2c !important;
+    visibility:visible !important;
+    opacity:1 !important;
+  }
 }
 
 </style>
