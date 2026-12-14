@@ -37,10 +37,9 @@ header h1 {
 }
 header p { margin:0; color:#e4eee6; }
 main {
-  width:100%;
-  max-width:none;
-  margin:0;
-  padding:20px 24px 60px;
+  max-width:1500px;
+  margin:auto;
+  padding:20px 12px 60px;
 }
 .search-panel {
   max-width:650px;
@@ -119,34 +118,6 @@ overflow-y: auto;
   background: #e1ebe3;
   border-radius: 10px;
 }
-
-/* Keep the horizontal tree scrollbar fixed to the browser viewport. */
-#treeArea { overflow-x:hidden; }
-#treeHorizontalBar {
-  position:fixed;
-  left:0;
-  right:0;
-  bottom:0;
-  height:18px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  z-index:9999;
-  background:#e1ebe3;
-  border-top:1px solid #cbd9ce;
-  display:none;
-}
-#treeHorizontalBar::-webkit-scrollbar { height:14px; }
-#treeHorizontalBar::-webkit-scrollbar-thumb {
-  background:#145c3b;
-  border-radius:10px;
-}
-#treeHorizontalBar::-webkit-scrollbar-track {
-  background:#e1ebe3;
-  border-radius:10px;
-}
-#treeHorizontalBarInner { height:1px; }
-body { padding-bottom:20px; }
-
 #treeArea:empty::before {
   content:"Search for a family member to explore the family tree.";
   display:block;
@@ -176,8 +147,8 @@ body { padding-bottom:20px; }
   width:190px;
   min-width:190px;
   max-width:190px;
-  min-height:112px;
-  padding:19px 12px;
+  min-height:75px;
+  padding:12px 12px;
   border:2px solid var(--green);
   border-radius:12px;
   background:#fff;
@@ -197,16 +168,9 @@ body { padding-bottom:20px; }
 }
 .person-name {
   display:block;
-  width:100%;
-  min-height:48px;
-  padding:3px 0;
   font-size:16px;
-  line-height:1.7;
   font-weight:bold;
-  text-align:center;
-  white-space:normal;
   overflow-wrap:anywhere;
-  word-break:normal;
 }
 .person-details {
   display:block;
@@ -437,7 +401,7 @@ body { padding-bottom:20px; }
     🖨 Print Landscape
   </button>
 </div>
-  <section id="treeArea"></section>\n<div id="treeHorizontalBar" aria-label="Scroll family tree horizontally"><div id="treeHorizontalBarInner"></div></div>
+  <section id="treeArea"></section>
 </main>
 
 <script>
@@ -448,30 +412,6 @@ const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const statusBox = document.getElementById("status");
 const resultsBox = document.getElementById("results");
 const treeArea = document.getElementById("treeArea");
-const horizontalBar = document.getElementById("treeHorizontalBar");
-const horizontalBarInner = document.getElementById("treeHorizontalBarInner");
-let syncingHorizontalScroll = false;
-
-horizontalBar.addEventListener("scroll", function() {
-  if (!treeCanvas) return;
-  const offset = horizontalBar.scrollLeft / currentZoom;
-  treeCanvas.style.transform = "translateX(-" + offset + "px)";
-});
-
-function updateFixedHorizontalBar() {
-  if (!treeCanvas) {
-    horizontalBar.style.display = "none";
-    return;
-  }
-  const naturalWidth = Math.max(treeCanvas.scrollWidth, treeCanvas.offsetWidth);
-  const fullWidth = Math.ceil(naturalWidth * currentZoom);
-  horizontalBarInner.style.width = Math.max(fullWidth, treeArea.clientWidth + 2) + "px";
-  horizontalBar.style.display = "block";
-  horizontalBar.scrollLeft = 0;
-  treeCanvas.style.transform = "translateX(0)";
-}
-window.addEventListener("resize", updateFixedHorizontalBar);
-
   let treeCanvas = null;
 let currentZoom = 1;
   treeArea.addEventListener("wheel", function(e) {
@@ -497,7 +437,6 @@ let currentZoom = 1;
   );
 
   treeCanvas.style.zoom = currentZoom;
-  updateFixedHorizontalBar();
 
   const ratio = currentZoom / oldZoom;
 
@@ -824,21 +763,47 @@ canvas.appendChild(root);
 
 await renderPerson(currentPath[0],root,0);
 
-// Preserve the natural tree size; the fixed bottom scrollbar
-// provides horizontal navigation across the complete family tree.
+const branches = [
+  ...root.querySelectorAll(".person-branch")
+];
+
+const rootRect = root.getBoundingClientRect();
+
+const leftmost = Math.min(
+  rootRect.left,
+  ...branches.map(b => b.getBoundingClientRect().left)
+);
+
+const rightmost = Math.max(
+  rootRect.right,
+  ...branches.map(b => b.getBoundingClientRect().right)
+);
+
+const contentLeft =
+  treeArea.getBoundingClientRect().left +
+  treeArea.clientLeft +
+  10;
+
+const shift = contentLeft - leftmost;
+
 root.style.position = "relative";
-root.style.left = "0";
-root.style.width = "max-content";
-canvas.style.width = Math.max(root.scrollWidth, root.offsetWidth) + "px";
-canvas.style.maxWidth = "none";
-canvas.style.margin = "0";
-canvas.style.transform = "translateX(0)";
-currentZoom = 1;
-canvas.style.zoom = "1";
-treeArea.scrollLeft = 0;
-treeArea.scrollTop = 0;
-horizontalBar.scrollLeft = 0;
-requestAnimationFrame(updateFixedHorizontalBar);
+root.style.left = shift + "px";
+
+canvas.style.width =
+  (rightmost - leftmost) + "px";
+    const selectedCard = root.querySelector(
+  ".person-card.selected"
+);
+
+if (selectedCard) {
+  const selectedRect =
+    selectedCard.getBoundingClientRect();
+
+  treeArea.scrollLeft +=
+    selectedRect.left -
+    treeArea.getBoundingClientRect().left -
+    (treeArea.clientWidth - selectedRect.width) / 2;
+}
       } catch (error) {
     console.error(error);
     say("Unable to build the family tree. Please try again.");
