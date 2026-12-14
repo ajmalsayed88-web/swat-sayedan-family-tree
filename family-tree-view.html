@@ -769,29 +769,22 @@ canvas.appendChild(root);
 
 await renderPerson(currentPath[0],root,0);
 
-// Let the complete family tree determine the canvas width.
- // Center it when it fits; allow horizontal scrolling only when
- // the actual number of family branches requires more room.
+// Measure the full diagram and scale it to the available width.
 root.style.position = "relative";
 root.style.left = "0";
 root.style.width = "max-content";
-
-canvas.style.width = "max-content";
+canvas.style.width = root.scrollWidth + "px";
 canvas.style.maxWidth = "none";
 canvas.style.margin = "0 auto";
-    const selectedCard = root.querySelector(
-  ".person-card.selected"
-);
 
-if (selectedCard) {
-  const selectedRect =
-    selectedCard.getBoundingClientRect();
+const naturalTreeWidth = Math.max(root.scrollWidth, root.offsetWidth);
+const availableTreeWidth = Math.max(280, treeArea.clientWidth - 40);
+currentZoom = Math.min(1, availableTreeWidth / naturalTreeWidth);
+canvas.style.zoom = currentZoom;
 
-  treeArea.scrollLeft +=
-    selectedRect.left -
-    treeArea.getBoundingClientRect().left -
-    (treeArea.clientWidth - selectedRect.width) / 2;
-}
+// Start with the complete fitted tree visible, not scrolled to one side.
+treeArea.scrollLeft = 0;
+treeArea.scrollTop = 0;
       } catch (error) {
     console.error(error);
     say("Unable to build the family tree. Please try again.");
