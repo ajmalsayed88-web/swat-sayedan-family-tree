@@ -169,9 +169,14 @@ overflow-y: auto;
 }
 .person-name {
   display:block;
+  width:100%;
   font-size:16px;
+  line-height:1.55;
   font-weight:bold;
+  text-align:center;
+  white-space:normal;
   overflow-wrap:anywhere;
+  word-break:normal;
 }
 .person-details {
   display:block;
@@ -764,34 +769,16 @@ canvas.appendChild(root);
 
 await renderPerson(currentPath[0],root,0);
 
-const branches = [
-  ...root.querySelectorAll(".person-branch")
-];
-
-const rootRect = root.getBoundingClientRect();
-
-const leftmost = Math.min(
-  rootRect.left,
-  ...branches.map(b => b.getBoundingClientRect().left)
-);
-
-const rightmost = Math.max(
-  rootRect.right,
-  ...branches.map(b => b.getBoundingClientRect().right)
-);
-
-const contentLeft =
-  treeArea.getBoundingClientRect().left +
-  treeArea.clientLeft +
-  10;
-
-const shift = contentLeft - leftmost;
-
+// Let the complete family tree determine the canvas width.
+ // Center it when it fits; allow horizontal scrolling only when
+ // the actual number of family branches requires more room.
 root.style.position = "relative";
-root.style.left = shift + "px";
+root.style.left = "0";
+root.style.width = "max-content";
 
-canvas.style.width =
-  (rightmost - leftmost) + "px";
+canvas.style.width = "max-content";
+canvas.style.maxWidth = "none";
+canvas.style.margin = "0 auto";
     const selectedCard = root.querySelector(
   ".person-card.selected"
 );
