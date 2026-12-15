@@ -514,16 +514,29 @@ function syncPageHorizontalBarSize() {
     treeCanvas ? treeCanvas.scrollWidth : 0,
     treeArea.clientWidth
   );
-  pageHorizontalBarInner.style.width = contentWidth + "px";
+  /* The fixed bar spans the screen, while the tree viewport is narrower.
+     Add the viewport-width difference so both have the same scroll range. */
+  const barContentWidth = contentWidth +
+    Math.max(0, pageHorizontalBar.clientWidth - treeArea.clientWidth);
+  pageHorizontalBarInner.style.width = barContentWidth + "px";
   const maxScroll = Math.max(0, contentWidth - treeArea.clientWidth);
-  const left = Math.min(treeArea.scrollLeft, maxScroll);
-  if (pageHorizontalBar.scrollLeft !== left) pageHorizontalBar.scrollLeft = left;
+  const left = Math.min(Math.max(0, treeArea.scrollLeft), maxScroll);
+  if (Math.abs(pageHorizontalBar.scrollLeft - left) > 1) {
+    pageHorizontalBar.scrollLeft = left;
+  }
 }
+let syncingHorizontalScroll = false;
 pageHorizontalBar.addEventListener("scroll", function() {
+  if (syncingHorizontalScroll) return;
+  syncingHorizontalScroll = true;
   treeArea.scrollLeft = pageHorizontalBar.scrollLeft;
+  syncingHorizontalScroll = false;
 });
 treeArea.addEventListener("scroll", function() {
+  if (syncingHorizontalScroll) return;
+  syncingHorizontalScroll = true;
   pageHorizontalBar.scrollLeft = treeArea.scrollLeft;
+  syncingHorizontalScroll = false;
 });
 new ResizeObserver(syncPageHorizontalBarSize).observe(treeArea);
 new MutationObserver(syncPageHorizontalBarSize).observe(treeArea, {childList:true,subtree:true,attributes:true});
