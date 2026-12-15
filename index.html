@@ -6672,7 +6672,19 @@ html.articles-mode .community-article-form .lang-ur{font-family:"Noto Nastaliq U
 html[lang="ur"].articles-mode #communityArticlesSection>h2:before{content:"منگلور سیدان  •  خاندانی ورثہ";}
 html[lang="ur"].articles-mode .community-article-form h3{text-align:right!important}
 @media(max-width:650px){
- html.articles-mode #communityArticlesSection{padding:20px 14px!important;border-radius:12px!important}
+ html.articles-mode .community-article-create-row{display:flex;justify-content:center;margin:22px 0 16px}
+html.articles-mode .community-create-article-button{border:1px solid #b99a5b;border-radius:10px;padding:13px 25px;background:#30312d;color:#fffaf0;font:600 14px Inter,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 5px 14px #302b2018;transition:transform .18s,background .18s}
+html.articles-mode .community-create-article-button:hover{background:#45443c;transform:translateY(-1px)}
+html.articles-mode .community-article-composer-modal{position:fixed;inset:0;z-index:100500;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(20,25,21,.68);backdrop-filter:blur(3px)}
+html.articles-mode .community-article-composer-modal.hidden{display:none}
+html.articles-mode .community-article-composer-panel{position:relative;width:min(720px,100%);max-height:min(88vh,900px);overflow-y:auto;padding:30px 26px 24px;box-sizing:border-box;border:1px solid #c9b77f;border-radius:16px;background:#fbfaf6;box-shadow:0 22px 70px #0005}
+html.articles-mode .community-article-composer-panel>h3{margin:0 38px 8px 0;color:#293d31;font:600 25px/1.3 Georgia,"Times New Roman",serif}
+html.articles-mode .community-article-composer-intro{margin:0 0 18px;color:#73766d;font-size:13px;line-height:1.65}
+html.articles-mode .community-article-composer-panel .community-article-form{width:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+html.articles-mode .community-article-composer-panel .community-article-form button{background:#303d32}
+html.articles-mode .community-article-composer-close{position:absolute;top:15px;right:15px}
+@media(max-width:600px){html.articles-mode .community-article-composer-panel{padding:26px 16px 18px;max-height:92vh}html.articles-mode .community-article-composer-panel>h3{font-size:21px}}
+html.articles-mode #communityArticlesSection{padding:20px 14px!important;border-radius:12px!important}
  html.articles-mode .community-article-form{padding:17px!important;margin:20px auto 25px!important}
  html.articles-mode .community-article-card{padding:17px!important}
  html.articles-mode .community-article-toolbar{flex-direction:column}
@@ -7053,24 +7065,35 @@ title="Download Family Tree">
 <section id="communityArticlesSection" class="community-articles-section">
   <h2><span class="lang-en">Community Articles</span><span class="lang-ur">کمیونٹی مضامین</span></h2>
   <p class="community-articles-intro"><span class="lang-en">Share family stories, history and knowledge. Articles are reviewed by an administrator before publication.</span><span class="lang-ur">خاندانی کہانیاں، تاریخ اور معلومات شیئر کریں۔ مضامین شائع ہونے سے پہلے ایڈمن کی منظوری سے گزریں گے۔</span></p>
-  <form class="community-article-form" onsubmit="submitCommunityArticle(event)">
-    <h3><span class="lang-en">Submit an Article</span><span class="lang-ur">مضمون بھیجیں</span></h3>
-    <input id="communityAuthorName" maxlength="80" required placeholder="Your name">
-    <input id="communityAuthorEmail" type="email" maxlength="254" required placeholder="Your email (kept private)">
-    <div class="lang-en">
-      <input id="communityArticleTitleEn" maxlength="180" placeholder="Article title (English)">
-      <textarea id="communityArticleContentEn" maxlength="20000" placeholder="Write your article in English..."></textarea>
-    </div>
-    <div class="lang-ur" dir="rtl">
-      <input id="communityArticleTitleUr" maxlength="180" placeholder="عنوان (اردو)" dir="rtl">
-      <textarea id="communityArticleContentUr" maxlength="20000" placeholder="اپنا مضمون اردو میں لکھیں..." dir="rtl"></textarea>
-    </div>
-    <select id="communityArticleCategory">
-      <option value="Family History">Family History</option><option value="Culture">Culture</option><option value="Memories">Memories</option><option value="Community">Community</option><option value="Other">Other</option>
-    </select></textarea>
-    <button type="submit">Submit for Approval</button>
-    <p id="communityArticleSubmitStatus" class="community-status" aria-live="polite"></p>
-  </form>
+  <div class="community-article-create-row">
+    <button type="button" class="community-create-article-button" onclick="openArticleComposer()"><span class="lang-en">＋ Create Article</span><span class="lang-ur">＋ مضمون لکھیں</span></button>
+  </div>
+  <div id="communityArticleComposer" class="community-article-composer-modal hidden" onclick="if(event.target===this)closeArticleComposer()">
+    <section class="community-article-composer-panel" role="dialog" aria-modal="true" aria-labelledby="communityArticleComposerTitle">
+      <button type="button" class="close-login community-article-composer-close" aria-label="Close" onclick="closeArticleComposer()">×</button>
+      <h3 id="communityArticleComposerTitle"><span class="lang-en">Create a Family Article</span><span class="lang-ur">خاندانی مضمون لکھیں</span></h3>
+      <p class="community-article-composer-intro"><span class="lang-en">Share a family story, memory or piece of history. Your article will be reviewed before publication.</span><span class="lang-ur">خاندانی کہانی، یاد یا تاریخ شیئر کریں۔ مضمون اشاعت سے پہلے جانچا جائے گا۔</span></p>
+      <form class="community-article-form" onsubmit="submitCommunityArticle(event)">
+        <h3><span class="lang-en">Submit an Article</span><span class="lang-ur">مضمون بھیجیں</span></h3>
+        <input id="communityAuthorName" maxlength="80" required placeholder="Your name">
+        <input id="communityAuthorEmail" type="email" maxlength="254" required placeholder="Your email (kept private)">
+        <div class="lang-en">
+          <input id="communityArticleTitleEn" maxlength="180" placeholder="Article title (English)">
+          <textarea id="communityArticleContentEn" maxlength="20000" placeholder="Write your article in English..."></textarea>
+        </div>
+        <div class="lang-ur" dir="rtl">
+          <input id="communityArticleTitleUr" maxlength="180" placeholder="عنوان (اردو)" dir="rtl">
+          <textarea id="communityArticleContentUr" maxlength="20000" placeholder="اپنا مضمون اردو میں لکھیں..." dir="rtl"></textarea>
+        </div>
+        <select id="communityArticleCategory">
+          <option value="Family History">Family History</option><option value="Culture">Culture</option><option value="Memories">Memories</option><option value="Community">Community</option><option value="Other">Other</option>
+        </select></textarea>
+        <button type="submit">Submit for Approval</button>
+        <p id="communityArticleSubmitStatus" class="community-status" aria-live="polite"></p>
+      </form>
+    
+    </section>
+  </div>
   <div class="community-article-toolbar">
     <input id="communityArticleSearch" class="community-search" type="search" name="article-search-query" autocomplete="new-password" value="" readonly onfocus="this.removeAttribute('readonly')" placeholder="Search articles..." oninput="filterCommunityArticles()">
     <select id="communityArticleFilter" onchange="filterCommunityArticles()"><option value="">All categories</option><option>Family History</option><option>Culture</option><option>Memories</option><option>Community</option><option>Other</option></select>
@@ -9933,6 +9956,22 @@ function createCommunityCommentForm(articleId, parentId, isReply = false) {
   refreshAuth();
   return form;
 }
+
+function openArticleComposer() {
+  const modal = document.getElementById("communityArticleComposer");
+  if (!modal) return;
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+function closeArticleComposer() {
+  const modal = document.getElementById("communityArticleComposer");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeArticleComposer();
+});
 
 async function submitCommunityArticle(event) {
   event.preventDefault();
