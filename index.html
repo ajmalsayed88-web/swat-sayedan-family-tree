@@ -6385,6 +6385,31 @@ html[lang="ur"] .moving-title-track .moving-title-description{
   .heritage-showcase .home-stats{grid-template-columns:1fr !important}
 }
 
+
+/* WELCOME HERO — focused homepage refinement */
+.upper-section:not(.tree-view-active) .hero-content{max-width:940px !important}
+.upper-section:not(.tree-view-active) .hero-logo{
+  width:108px !important;height:108px !important;margin:0 auto 18px !important;
+  border:2px solid #d4bd83 !important;border-radius:50% !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 0 6px rgba(212,189,131,.10) !important
+}
+.hero-welcome-kicker{margin:0 0 10px !important;color:#d8c18a !important;font:700 10px/1.5 Inter,"Segoe UI",Arial,sans-serif !important;letter-spacing:3px !important}
+.hero-welcome-title{margin:0 auto 15px !important;color:#fff8e9 !important;font:600 clamp(30px,4vw,47px)/1.16 Georgia,"Times New Roman",serif !important;letter-spacing:.1px !important;text-shadow:0 3px 18px rgba(0,0,0,.22) !important}
+.upper-section:not(.tree-view-active) .hero-description{max-width:680px !important;margin:0 auto 25px !important;color:#e8e5da !important;font:400 15px/1.85 Inter,"Segoe UI",Arial,sans-serif !important}
+html[lang="ur"] .hero-welcome-kicker,html[lang="ur"] .hero-welcome-title,html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description{font-family:"Noto Nastaliq Urdu",serif !important;letter-spacing:0 !important}
+html[lang="ur"] .hero-welcome-kicker{font-size:14px !important;line-height:2 !important}
+html[lang="ur"] .hero-welcome-title{font-size:clamp(27px,6vw,39px) !important;line-height:1.9 !important}
+html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description{font-size:14px !important;line-height:2.2 !important}
+@media(max-width:700px){
+.upper-section:not(.tree-view-active) .hero-logo{width:92px !important;height:92px !important}
+.hero-welcome-kicker{font-size:8px !important;letter-spacing:1.8px !important}
+.hero-welcome-title{font-size:clamp(27px,7.5vw,36px) !important}
+.upper-section:not(.tree-view-active) .hero-description{font-size:13px !important;line-height:1.75 !important}
+html[lang="ur"] .hero-welcome-kicker{font-size:12px !important}
+html[lang="ur"] .hero-welcome-title{font-size:27px !important}
+html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description{font-size:12px !important;line-height:2 !important}
+}
+
 </style>
 </head>
 
@@ -6520,8 +6545,11 @@ title="Download Family Tree">
  src="decc4d6d-60b2-4efb-9ec2-e3eba2320502.jfif"
  alt="Manglor Sayedan Logo"
 class="hero-logo">
+  <p class="hero-welcome-kicker"><span class="lang-en">OUR FAMILY • OUR HISTORY • OUR HERITAGE</span><span class="lang-ur">ہمارا خاندان • ہماری تاریخ • ہمارا ورثہ</span></p>
+  <h1 class="hero-welcome-title"><span class="lang-en">Welcome to Manglor Sayedan</span><span class="lang-ur">منگلور سادات میں خوش آمدید</span></h1>
   <p class="hero-description">
-  Discover our roots, honour our ancestors, and preserve the proud heritage of Manglor Sayedan for future generations.
+  <span class="lang-en">Explore our family tree, discover the stories of our ancestors, and help preserve our shared heritage for generations to come.</span>
+  <span class="lang-ur">اپنے شجرۂ نسب کو دیکھیں، اپنے آباؤ اجداد کی کہانیاں جانیں، اور اپنے مشترکہ ورثے کو آنے والی نسلوں کے لیے محفوظ بنانے میں حصہ لیں۔</span>
   </p>
  <div class="hero-buttons-left">
 <button class="hero-button premium-arrow" type="button"
