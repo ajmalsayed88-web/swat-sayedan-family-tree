@@ -64,6 +64,34 @@ textarea{min-height:160px;resize:vertical}
 #status{margin:12px 0;color:#a13b2b}
 .empty{text-align:center;padding:35px;color:#718073}
 footer{text-align:center;padding:25px;color:#758078}
+
+/* Mobile layout improvements */
+@media (max-width: 640px){
+ body{font-size:15px}
+ header{padding:27px 16px}
+ header h1{font-size:clamp(23px,6vw,29px);line-height:1.25}
+ header p{font-size:14px;line-height:1.6}
+ .container{width:100%;margin:18px auto;padding:0 12px}
+ .top-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .top-actions button:first-child{grid-column:1/-1}
+ button{min-height:44px;padding:11px 12px;font-size:14px}
+ .search-box,.admin-box{padding:15px;margin:16px 0;border-radius:10px}
+ .entry{padding:15px;margin:14px 0}
+ .entry h2{font-size:21px;line-height:1.35;overflow-wrap:anywhere}
+ .entry h3{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+ .entry-actions{flex-wrap:wrap}
+ .entry-actions button{flex:1 1 120px}
+ input,textarea{font-size:16px;max-width:100%}
+ textarea{min-height:140px}
+ .entry img{max-height:360px;object-fit:contain}
+ footer{padding:20px 12px;font-size:13px}
+}
+@media (max-width: 360px){
+ .top-actions{grid-template-columns:1fr}
+ .top-actions button:first-child{grid-column:auto}
+ .entry-actions button{flex-basis:100%}
+}
+
 </style>
 </head>
 
