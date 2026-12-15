@@ -6563,13 +6563,50 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description{font-siz
   <p class="about-manglor-urdu lang-ur">منگلور سادات ایک خاندانی ورثے سے جڑی برادری ہے، جس کی بنیاد مشترکہ رشتوں، یادوں اور اپنائیت پر ہے۔ یہ ویب سائٹ ہمارے شجرۂ نسب کو دیکھنے، اپنے بزرگوں کے بارے میں جاننے، اور نسل در نسل منتقل ہونے والی کہانیوں، تصاویر اور معلومات کو محفوظ رکھنے کے لیے بنائی گئی ہے۔ خاندان کے ہر فرد کا تعاون اس مشترکہ ورثے کو آنے والی نسلوں تک پہنچانے میں مددگار ہے۔</p>
 </section>
 
-<section class="explore-tree-section" aria-labelledby="exploreTreeHeading">
-  <div class="explore-tree-heading">
-    <h2 id="exploreTreeHeading"><span class="lang-en">Explore Our Family Tree</span><span class="lang-ur">ہمارا شجرۂ نسب دیکھیں</span></h2>
-  </div>
-  <p class="lang-en">Discover the generations and family branches that connect Manglor Sayedan. Explore the names and relationships recorded in our family tree and learn how our shared roots bring generations together.</p>
-  <p class="explore-tree-urdu lang-ur">منگلور سادات کی نسلوں اور خاندانی شاخوں کے باہمی تعلق کو دریافت کریں۔ ہمارے شجرۂ نسب میں درج ناموں اور رشتوں کو دیکھیں اور جانیں کہ ہماری مشترکہ جڑیں نسلوں کو کیسے آپس میں جوڑتی ہیں۔</p>
-  <a class="explore-tree-action" href="family-tree-view.html"><span class="lang-en">Explore Family Tree</span><span class="lang-ur">شجرۂ نسب دیکھیں</span><i class="fa-solid fa-sitemap" aria-hidden="true"></i></a>
+<section class="card hidden" id="familyTreeSection">
+    
+<button type="button" class="secondary" onclick="showHome()">
+    ← Back to Home
+</button>
+
+<h2>Family Heritage & Ancestral Tree</h2>
+
+<div class="tree-help">
+<strong>How to explore the family:</strong><br>
+Tap a person's card to open their children. Tap again to close their family branch. You can explore several branches at the same time.
+</div>
+
+
+<div class="tree-controls">
+    <button class="secondary" onclick="expandAll()">Expand</button>
+
+    <div class="tree-search-wrap">
+        <input
+            id="searchInput"
+            type="search"
+            placeholder="Search family member..."
+            onkeydown="if(event.key === 'Enter'){event.preventDefault();searchFamily();}"
+        >
+
+        <button
+            type="button"
+            class="tree-search-button"
+            onclick="searchFamily()"
+            aria-label="Search family member"
+            title="Search"
+        >⌕</button>
+    </div>
+
+    <button class="secondary" onclick="collapseAll()">Collapse</button>
+</div>
+
+<div id="searchStatus" role="status" aria-live="polite"></div>
+<div class="tree-scroll" id="treeScroll">
+<div id="tree" class="tree-canvas"></div>
+</div>
+    <div class="tree-horizontal-scroll" id="treeHorizontalScroll">
+ <div id="treeHorizontalSpacer"></div>
+</div>
 </section>
 
 <section class="ancestors-legacy-section" aria-labelledby="ancestorsLegacyHeading">
@@ -7061,51 +7098,7 @@ onclick="window.location.href='ancestor-history.html'">
   </section>
 </div>
 
-<section class="card hidden" id="familyTreeSection">
-    
-<button type="button" class="secondary" onclick="showHome()">
-    ← Back to Home
-</button>
 
-<h2>Family Heritage & Ancestral Tree</h2>
-
-<div class="tree-help">
-<strong>How to explore the family:</strong><br>
-Tap a person's card to open their children. Tap again to close their family branch. You can explore several branches at the same time.
-</div>
-
-
-<div class="tree-controls">
-    <button class="secondary" onclick="expandAll()">Expand</button>
-
-    <div class="tree-search-wrap">
-        <input
-            id="searchInput"
-            type="search"
-            placeholder="Search family member..."
-            onkeydown="if(event.key === 'Enter'){event.preventDefault();searchFamily();}"
-        >
-
-        <button
-            type="button"
-            class="tree-search-button"
-            onclick="searchFamily()"
-            aria-label="Search family member"
-            title="Search"
-        >⌕</button>
-    </div>
-
-    <button class="secondary" onclick="collapseAll()">Collapse</button>
-</div>
-
-<div id="searchStatus" role="status" aria-live="polite"></div>
-<div class="tree-scroll" id="treeScroll">
-<div id="tree" class="tree-canvas"></div>
-</div>
-    <div class="tree-horizontal-scroll" id="treeHorizontalScroll">
- <div id="treeHorizontalSpacer"></div>
-</div>
-</section>
 
 <script>
 const SUPABASE_URL = "https://mkpgibnfftqihoztpnhy.supabase.co";
