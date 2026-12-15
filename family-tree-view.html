@@ -506,6 +506,8 @@ const resultsBox = document.getElementById("results");
 const treeArea = document.getElementById("treeArea");
 const pageHorizontalBar = document.getElementById("pageHorizontalBar");
 const pageHorizontalBarInner = document.getElementById("pageHorizontalBarInner");
+let treeCanvas = null;
+let currentZoom = 0.9;
 function syncPageHorizontalBarSize() {
   const contentWidth = Math.max(
     treeArea.scrollWidth,
@@ -527,8 +529,6 @@ new ResizeObserver(syncPageHorizontalBarSize).observe(treeArea);
 new MutationObserver(syncPageHorizontalBarSize).observe(treeArea, {childList:true,subtree:true,attributes:true});
 window.addEventListener("resize", syncPageHorizontalBarSize);
 syncPageHorizontalBarSize();
-  let treeCanvas = null;
-let currentZoom = 0.9;
   treeArea.addEventListener("wheel", function(e) {
   e.preventDefault();
 
