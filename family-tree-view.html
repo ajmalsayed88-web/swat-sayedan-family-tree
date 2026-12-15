@@ -423,11 +423,29 @@ button:hover { background:var(--dark); }
   .person-name { font-size:13px !important; line-height:1.45 !important; overflow-wrap:anywhere !important; }
   .person-details { font-size:10px !important; line-height:1.4 !important; }
   .branch-button { max-width:145px !important; padding:6px 8px !important; font-size:11px !important; }
-  .children-row { gap:8px !important; padding-top:34px !important; }
-  .children-row::before { height:16px !important; }
-  .children-row::after { top:14px !important; left:80px !important; right:80px !important; }
-  .children-row > .person-branch::before { top:-20px !important; height:20px !important; }
-  .children-row > .person-branch::after { top:-7px !important; }
+  /* Keep the desktop family connector design, scaled to 160px mobile cards. */
+  .children-row { gap:8px !important; padding-top:34px !important; position:relative !important; }
+  .children-row::before {
+    content:"" !important; position:absolute !important; top:-2px !important;
+    left:50% !important; height:16px !important; border-left:4px solid #000 !important;
+    transform:translateX(-50%) !important; z-index:0 !important; pointer-events:none !important;
+  }
+  .children-row::after {
+    content:"" !important; position:absolute !important; top:14px !important;
+    left:80px !important; right:80px !important; border-top:2px solid var(--green) !important;
+    z-index:0 !important; pointer-events:none !important;
+  }
+  .children-row > .person-branch::before {
+    content:"" !important; position:absolute !important; top:-20px !important;
+    left:50% !important; height:20px !important; border-left:2px solid var(--green) !important;
+    transform:translateX(-50%) !important; z-index:0 !important; pointer-events:none !important;
+  }
+  .children-row > .person-branch::after {
+    content:"" !important; position:absolute !important; top:-7px !important;
+    left:50% !important; transform:translateX(-50%) !important; width:0 !important; height:0 !important;
+    border-left:5px solid transparent !important; border-right:5px solid transparent !important;
+    border-top:7px solid var(--green) !important; z-index:1 !important; pointer-events:none !important;
+  }
   #pageHorizontalBar { height:24px !important; touch-action:pan-x !important; }
   #pageHorizontalBarInner { height:1px !important; }
   body { padding-bottom:24px !important; }
