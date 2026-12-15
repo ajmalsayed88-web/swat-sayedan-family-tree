@@ -6555,6 +6555,43 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-buttons-left .family
 html[lang="ur"] .family-explore-copy strong,html[lang="ur"] .family-explore-copy small{font-family:"Noto Nastaliq Urdu",serif !important;line-height:2.1 !important;}
 @media(max-width:600px){.upper-section:not(.tree-view-active) .hero-buttons-left .family-explore-card{padding:11px 12px !important;margin-bottom:8px !important;}.family-explore-copy strong{font-size:14px !important;}.family-explore-copy small{font-size:11px !important;}}
 
+
+
+/* FAMILY RESOURCES — ONE SHARED HEADING AND THREE HORIZONTAL LINKS */
+.upper-section:not(.tree-view-active) .hero-buttons-left{
+  display:block !important;
+  width:min(940px,100%) !important;
+  max-width:940px !important;
+  margin:18px auto 0 !important;
+  padding:0 !important;
+  position:relative !important;
+  inset:auto !important;
+  direction:ltr !important;
+}
+.family-navigation-section{width:100% !important;min-width:0 !important;}
+.family-navigation-intro{text-align:center !important;margin:0 auto 18px !important;max-width:760px !important;}
+.family-navigation-intro h2{margin:0 0 8px !important;color:#34483c !important;font:600 clamp(21px,2.4vw,28px)/1.3 Georgia,"Times New Roman",serif !important;}
+.family-navigation-intro p{margin:0 !important;color:#625d51 !important;font:400 14px/1.8 Inter,"Segoe UI",Arial,sans-serif !important;}
+.family-navigation-row{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:16px !important;width:100% !important;align-items:stretch !important;}
+.upper-section:not(.tree-view-active) .hero-buttons-left .family-navigation-row .family-explore-card{
+  display:flex !important;flex-direction:column !important;align-items:flex-start !important;justify-content:center !important;
+  width:100% !important;max-width:none !important;min-width:0 !important;min-height:126px !important;height:100% !important;
+  margin:0 !important;padding:18px 19px !important;box-sizing:border-box !important;
+  border:1px solid #e8dfcc !important;border-top:4px solid #b9964d !important;border-radius:12px !important;
+  background:linear-gradient(145deg,#fffefa,#f7f2e8) !important;color:#344438 !important;
+  text-align:left !important;white-space:normal !important;box-shadow:0 4px 12px rgba(35,40,30,.05) !important;
+}
+.upper-section:not(.tree-view-active) .hero-buttons-left .family-navigation-row .family-explore-card:hover{background:#f3ead4 !important;transform:translateY(-2px) !important;}
+html[lang="ur"] .family-navigation-intro{text-align:center !important;direction:rtl !important;}
+html[lang="ur"] .family-navigation-intro h2,html[lang="ur"] .family-navigation-intro p{font-family:"Noto Nastaliq Urdu",serif !important;line-height:2.1 !important;}
+html[lang="ur"] .upper-section:not(.tree-view-active) .hero-buttons-left .family-navigation-row .family-explore-card{text-align:right !important;border-top:4px solid #b9964d !important;border-right:1px solid #e8dfcc !important;}
+.upper-section:not(.tree-view-active) .hero-buttons-left>.history-button{margin:14px auto 0 !important;}
+@media(max-width:700px){
+  .family-navigation-row{grid-template-columns:1fr !important;gap:10px !important;}
+  .upper-section:not(.tree-view-active) .hero-buttons-left .family-navigation-row .family-explore-card{min-height:100px !important;padding:14px 15px !important;}
+  .family-navigation-intro{margin-bottom:13px !important;padding:0 8px !important;}
+  .family-navigation-intro p{font-size:13px !important;}
+}
 </style>
 </head>
 
@@ -6781,7 +6818,15 @@ title="Download Family Tree">
 </div>
  <div class="hero-content">
  <div class="hero-buttons-left">
-<button class="hero-button premium-arrow family-explore-card" type="button"
+  <section class="family-navigation-section" aria-label="Explore family resources">
+    <div class="family-navigation-intro">
+      <h2 class="lang-en">Explore Our Family Heritage</h2>
+      <h2 class="lang-ur">اپنے خاندانی ورثے کو دریافت کریں</h2>
+      <p class="lang-en">Discover your family roots, explore the generations connected to our shared history, and find the family information you need.</p>
+      <p class="lang-ur">اپنی خاندانی جڑوں کو جانیں، اپنی مشترکہ تاریخ سے جڑی نسلوں کو دیکھیں، اور خاندان سے متعلق مطلوبہ معلومات تلاش کریں۔</p>
+    </div>
+    <div class="family-navigation-row">
+      <button class="hero-button premium-arrow family-explore-card" type="button"
 onclick="window.location.href='family-tree.html'">
   <i class="fa-solid fa-people-roof premium-icon" aria-hidden="true"></i>
   <span class="family-explore-copy">
@@ -6791,8 +6836,8 @@ onclick="window.location.href='family-tree.html'">
     <small class="lang-ur">اپنی خاندانی جڑوں، بزرگوں اور نسلوں کے باہمی تعلق کو جانیں۔</small>
   </span>
 </button>
-
-<button class="hero-button premium-arrow family-explore-card" type="button"
+      
+      <button class="hero-button premium-arrow family-explore-card" type="button"
 onclick="window.location.href='family-tree-view.html'">
   <svg class="premium-icon" viewBox="0 0 32 32"
      fill="none" stroke="currentColor" stroke-width="1.8"
@@ -6810,8 +6855,8 @@ onclick="window.location.href='family-tree-view.html'">
     <small class="lang-ur">خاندانی شجرے کو وسیع منظر میں دیکھیں اور ہر شاخ کا سراغ لگائیں۔</small>
   </span>
 </button>
-
-<button class="hero-button premium-arrow family-explore-card" type="button"
+      
+      <button class="hero-button premium-arrow family-explore-card" type="button"
 onclick="window.location.href='family-print.html'">
   <svg class="premium-icon" viewBox="0 0 32 32"
      fill="none" stroke="currentColor" stroke-width="1.8"
@@ -6827,8 +6872,10 @@ onclick="window.location.href='family-print.html'">
     <small class="lang-ur">خاندان کے افراد تلاش کریں اور معلومات پرنٹ کرنے کے لیے تیار کریں۔</small>
   </span>
 </button>
+    </div>
+  </section>
 
-<button class="hero-button history-button premium-arrow" type="button"
+  <button class="hero-button history-button premium-arrow" type="button"
 onclick="window.location.href='ancestor-history.html'">
   <i class="fa-solid fa-landmark premium-icon"
    style="color:color:#000000;font-size:27px;"
@@ -6836,7 +6883,6 @@ onclick="window.location.href='ancestor-history.html'">
   <span class="lang-en">Ancestors History</span>
   <span class="lang-ur">آباؤ اجداد کی تاریخ</span>
 </button>
-
 </div>
   
 <!-- FAMILY PHOTO GALLERY -->
