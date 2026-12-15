@@ -5652,11 +5652,15 @@ html[lang="ur"] .hero-buttons-left{direction:rtl!important}
 .heritage-showcase-inner{max-width:1180px;margin:auto;padding:54px 48px 34px}
 .heritage-kicker{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:#ffffff;font:700 10px/1.4 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:3.5px;text-transform:uppercase}
 .heritage-kicker:before{content:"";width:34px;height:1px;background:#d6b96d}
-.heritage-showcase h2{max-width:760px;margin:0;color:#fff9e9;font:500 clamp(32px,4.4vw,58px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.8px;text-shadow:0 3px 22px #0008}
+.heritage-showcase h2{max-width:800px;margin:0;color:#fff9e9;font:400 clamp(34px,4.6vw,60px)/1.16 Georgia,"Times New Roman",serif;letter-spacing:.1px;text-shadow:0 3px 24px #0009;text-wrap:balance}
+.heritage-showcase h2:after{content:"";display:block;width:76px;height:2px;margin:17px 0 0;background:linear-gradient(90deg,#f0d99c,#c6a45b);box-shadow:0 1px 8px #0005}
 .heritage-showcase-lead{max-width:620px;margin:18px 0 25px;color:#e8e7dc;font:400 15px/1.85 Inter,"Segoe UI",Arial,sans-serif}
-.heritage-main-link{display:inline-flex;align-items:center;gap:12px;width:auto;margin:0;padding:13px 21px;border:1px solid #f0d99c;border-radius:999px;background:linear-gradient(135deg,#f2dda7,#c6a45b);color:#18372b;font:700 13px/1.2 Inter,"Segoe UI",Arial,sans-serif;text-decoration:none;box-shadow:0 8px 22px #0003;transition:transform .2s,box-shadow .2s}
-.heritage-main-link:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0005}
-.heritage-main-link i{font-size:14px}
+.heritage-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0}
+.heritage-main-link,.heritage-tree-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:auto;margin:0;padding:13px 21px;border:1px solid #f0d99c;border-radius:999px;font:700 13px/1.2 Inter,"Segoe UI",Arial,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.heritage-main-link{background:linear-gradient(135deg,#f2dda7,#c6a45b);color:#18372b;box-shadow:0 8px 22px #0003}
+.heritage-tree-link{border-color:rgba(240,217,156,.85);background:rgba(8,31,24,.62);color:#fff8e8;box-shadow:0 8px 22px #0002;backdrop-filter:blur(7px)}
+.heritage-main-link:hover,.heritage-tree-link:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0005}
+.heritage-main-link i,.heritage-tree-link i{font-size:14px}
 .heritage-showcase-rule{height:1px;margin:36px 0 20px;background:linear-gradient(90deg,#d8bd79aa,transparent)}
 .heritage-discover-label{margin:0 0 13px;color:#e4d4a9;font:700 10px/1.4 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase}
 .heritage-discover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -5672,7 +5676,7 @@ html[lang="ur"] .hero-buttons-left{direction:rtl!important}
 .heritage-photo-credit{margin:9px 0 0;color:rgba(240,235,220,.72);font:400 9px/1.5 Inter,"Segoe UI",Arial,sans-serif;text-align:center;letter-spacing:.2px}.heritage-photo-credit a{color:#e5d09a;text-decoration:underline;text-underline-offset:2px}
 @keyframes heritage-image-drift{from{transform:scale(1.025) translateX(-.3%)}to{transform:scale(1.09) translateX(.3%)}}
 @media(min-width:761px){.heritage-showcase-wrap{width:min(1100px,calc(100% - 298px));margin:24px 14px 30px 284px}}
-@media(max-width:760px){.heritage-showcase-wrap{width:calc(100% - 24px);margin:16px auto 22px}.heritage-showcase{min-height:0;border-radius:17px}.heritage-showcase:after{background:linear-gradient(90deg,rgba(7,28,22,.94),rgba(9,35,27,.76)),linear-gradient(0deg,rgba(5,22,17,.72),transparent 65%)}.heritage-showcase-inner{padding:38px 20px 24px}.heritage-kicker{font-size:9px;letter-spacing:2.2px}.heritage-showcase h2{font-size:clamp(31px,8vw,43px)}.heritage-showcase-lead{font-size:13px;line-height:1.8}.heritage-showcase-rule{margin:28px 0 17px}.heritage-discover-grid{grid-template-columns:1fr;gap:8px}.heritage-discover-card{min-height:70px;padding:12px}.heritage-footnote{font-size:9px;letter-spacing:1px}}
+@media(max-width:760px){.heritage-showcase-wrap{width:calc(100% - 24px);margin:16px auto 22px}.heritage-showcase{min-height:0;border-radius:17px}.heritage-showcase:after{background:linear-gradient(90deg,rgba(7,28,22,.94),rgba(9,35,27,.76)),linear-gradient(0deg,rgba(5,22,17,.72),transparent 65%)}.heritage-showcase-inner{padding:38px 20px 24px}.heritage-kicker{font-size:9px;letter-spacing:2.2px}.heritage-showcase h2{font-size:clamp(31px,8vw,43px)}.heritage-showcase h2:after{margin-top:13px}.heritage-showcase-lead{font-size:13px;line-height:1.8}.heritage-actions{gap:9px}.heritage-main-link,.heritage-tree-link{padding:12px 16px;font-size:11px}.heritage-showcase-rule{margin:28px 0 17px}.heritage-discover-grid{grid-template-columns:1fr;gap:8px}.heritage-discover-card{min-height:70px;padding:12px}.heritage-footnote{font-size:9px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){.heritage-showcase:before{animation:none}.heritage-discover-card,.heritage-main-link{transition:none}}
 html[lang="ur"] .heritage-showcase-inner{text-align:right}
 html[lang="ur"] .heritage-kicker{font-family:"Noto Nastaliq Urdu",serif;letter-spacing:0;font-size:14px}
@@ -6430,7 +6434,10 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description{font-siz
         <h2><span class="lang-en">Welcome to Manglor Sayedan</span><span class="lang-ur">منگلور سادات میں خوش آمدید</span></h2>
         <p class="heritage-showcase-lead"><span class="lang-en">Explore our family tree, discover the stories of our ancestors, and help preserve our shared heritage for generations to come.</span><span class="lang-ur">اپنے شجرۂ نسب کو دیکھیں، اپنے آباؤ اجداد کی کہانیاں جانیں، اور اپنے مشترکہ ورثے کو آنے والی نسلوں کے لیے محفوظ بنانے میں حصہ لیں۔</span></p>
       </div>
-      <a class="heritage-main-link" href="ancestor-history.html"><span class="lang-en">STEP INTO OUR HISTORY</span><span class="lang-ur">اپنی تاریخ دریافت کریں</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <div class="heritage-actions">
+        <a class="heritage-main-link" href="ancestor-history.html"><span class="lang-en">STEP INTO OUR HISTORY</span><span class="lang-ur">اپنی تاریخ دریافت کریں</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="heritage-tree-link" href="family-tree-view.html"><span class="lang-en">EXPLORE OUR FAMILY TREE</span><span class="lang-ur">ہمارا شجرۂ نسب دیکھیں</span><i class="fa-solid fa-sitemap" aria-hidden="true"></i></a>
+      </div>
       <div class="home-stats">
       
         <div class="stat-card">
