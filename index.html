@@ -6596,6 +6596,16 @@ html[lang="ur"] .family-navigation-section .family-navigation-row .family-explor
   .family-navigation-intro p{font-size:13px !important;}
 }
 </style>
+
+<style>
+html:not(.articles-mode) #communityArticlesSection{display:none!important}
+html.articles-mode .homepage-articles-link{display:none!important}
+html.articles-mode body{background:#f5f3ed!important;overflow-y:auto!important}
+html.articles-mode body>:not(#communityArticlesSection):not(footer):not(script){display:none!important}
+html.articles-mode #communityArticlesSection{display:block!important;position:relative!important;width:min(1120px,calc(100% - 32px))!important;max-width:1120px!important;margin:24px auto 48px!important;padding:30px!important}
+@media(max-width:600px){html.articles-mode #communityArticlesSection{width:calc(100% - 16px)!important;margin:14px 8px 48px!important;padding:18px 13px!important}}
+</style>
+<script>if(new URLSearchParams(window.location.search).get("articles")==="1"){document.documentElement.classList.add("articles-mode");}</script>
 </head>
 
 <body>
@@ -6960,6 +6970,11 @@ title="Download Family Tree">
 
 
 
+<section class="community-articles-section homepage-articles-link">
+ <h2><span class="lang-en">Family Articles</span><span class="lang-ur">خاندانی مضامین</span></h2>
+ <p class="community-articles-intro"><span class="lang-en">Read family stories and share your own knowledge and memories on our dedicated Articles page.</span><span class="lang-ur">خاندانی کہانیاں پڑھیں اور اپنے علم اور یادیں ہمارے مخصوص مضامین کے صفحے پر شیئر کریں۔</span></p>
+ <div style="text-align:center"><a href="articles.html" style="display:inline-block;padding:12px 22px;border:1px solid #b99a5b;border-radius:9px;background:#30312d;color:#fffaf0;text-decoration:none;font-weight:700"><span class="lang-en">Read Articles &amp; Write an Article</span><span class="lang-ur">مضامین پڑھیں اور اپنا مضمون لکھیں</span></a></div>
+</section>
 <section id="communityArticlesSection" class="community-articles-section">
   <h2><span class="lang-en">Community Articles</span><span class="lang-ur">کمیونٹی مضامین</span></h2>
   <p class="community-articles-intro"><span class="lang-en">Share family stories, history and knowledge. Articles are reviewed by an administrator before publication.</span><span class="lang-ur">خاندانی کہانیاں، تاریخ اور معلومات شیئر کریں۔ مضامین شائع ہونے سے پہلے ایڈمن کی منظوری سے گزریں گے۔</span></p>
@@ -9122,12 +9137,7 @@ async function restoreMember(id){
 }
 
 function openCommunityContributions(){
- closeDashboard();
- const section=document.getElementById("communityArticlesSection");
- if(!section)return;
- section.scrollIntoView({behavior:"smooth",block:"start"});
- const form=section.querySelector(".community-article-form");
- if(form) form.scrollIntoView({behavior:"smooth",block:"center"});
+ window.location.href="articles.html";
 }
 
   function dashboardGo(page){
