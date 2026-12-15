@@ -5680,6 +5680,19 @@ html[lang="ur"] .hero-buttons-left{direction:rtl!important}
 @media(prefers-reduced-motion:reduce){.heritage-showcase:before{animation:none}.heritage-discover-card,.heritage-main-link{transition:none}}
 html[lang="ur"] .heritage-showcase-inner{text-align:right}
 
+/* HERITAGE & FAMILY MEMORIES — HOMEPAGE SECTION */
+.heritage-memories-section{width:min(1100px,calc(100% - 298px));margin:0 14px 38px 284px;padding:32px 38px;border:1px solid #e0d2ad;border-radius:18px;background:#fbf8f0;box-shadow:0 10px 26px rgba(35,40,30,.06);color:#35352f}
+.heritage-memories-heading{display:flex;align-items:center;gap:13px;margin:0 0 14px}
+.heritage-memories-heading:before{content:"";width:4px;height:31px;border-radius:4px;background:#b9964d}
+.heritage-memories-heading h2{margin:0;color:#253b31;font:400 clamp(25px,3vw,34px)/1.25 Georgia,"Times New Roman",serif}
+.heritage-memories-section>p{max-width:900px;margin:0;color:#555247;font:400 14px/1.9 Inter,"Segoe UI",Arial,sans-serif}
+.heritage-memories-section .heritage-memories-urdu{margin-top:12px;font:400 17px/2.1 "Noto Nastaliq Urdu",serif;text-align:right}
+.heritage-memories-action{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:12px 19px;border:1px solid #b9964d;border-radius:7px;background:#283c32;color:#fffaf0;text-decoration:none;font:600 12px/1.4 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.4px;cursor:pointer;transition:background .2s,transform .2s}
+.heritage-memories-action:hover{background:#405447;transform:translateY(-1px)}
+html[lang="ur"] .heritage-memories-heading{flex-direction:row-reverse}
+html[lang="ur"] .heritage-memories-heading h2{font-family:"Noto Nastaliq Urdu",serif}
+@media(max-width:760px){.heritage-memories-section{width:calc(100% - 24px);margin:0 auto 24px;padding:25px 20px;border-radius:15px}.heritage-memories-heading h2{font-size:27px}.heritage-memories-section>p{font-size:13px;line-height:1.85}.heritage-memories-section .heritage-memories-urdu{font-size:15px;line-height:2}.heritage-memories-action{font-size:11px}}
+
 /* ABOUT MANGLOR SAYEDAN — BELOW THE SHOWCASE */
 .about-manglor-section{width:min(1100px,calc(100% - 298px));margin:0 14px 34px 284px;padding:34px 38px;border:1px solid #e0d2ad;border-radius:18px;background:linear-gradient(135deg,#fffdf8,#f4efe3);box-shadow:0 10px 28px rgba(35,40,30,.07);color:#35352f}
 .about-manglor-heading{display:flex;align-items:center;gap:13px;margin:0 0 15px}
@@ -6564,6 +6577,16 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description{font-siz
     </article>
   </div>
   <a class="ancestors-legacy-link" href="ancestor-history.html"><span class="lang-en">Explore Ancestor Histories</span><span class="lang-ur">بزرگوں کی تاریخ دیکھیں</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</section>
+
+
+<section class="heritage-memories-section" aria-labelledby="heritageMemoriesHeading">
+  <div class="heritage-memories-heading">
+    <h2 id="heritageMemoriesHeading"><span class="lang-en">Heritage &amp; Family Memories</span><span class="lang-ur">ورثہ اور خاندانی یادیں</span></h2>
+  </div>
+  <p class="lang-en">Photographs preserve moments that words cannot fully describe. Explore the family photo gallery and help keep the people, places, and memories of Manglor Sayedan alive for future generations.</p>
+  <p class="heritage-memories-urdu lang-ur">تصاویر ان لمحات کو محفوظ رکھتی ہیں جنہیں الفاظ مکمل طور پر بیان نہیں کر سکتے۔ خاندانی تصاویر کی گیلری دیکھیں اور منگلور سادات کے لوگوں، مقامات اور یادوں کو آنے والی نسلوں کے لیے زندہ رکھنے میں اپنا حصہ ڈالیں۔</p>
+  <button class="heritage-memories-action" type="button" onclick="toggleFamilyGallery()"><span class="lang-en">View Family Photo Gallery</span><span class="lang-ur">خاندانی تصاویر دیکھیں</span><i class="fa-solid fa-images" aria-hidden="true"></i></button>
 </section>
 
 <div class="upper-section">
