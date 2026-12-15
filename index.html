@@ -6535,26 +6535,22 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-buttons-left .premiu
 }
 
 
-/* THREE FAMILY EXPLORATION CARDS — HERITAGE SECTION STYLE */
+/* THREE FAMILY LINKS — HEADING AND DESCRIPTION STYLE */
 .upper-section:not(.tree-view-active) .hero-buttons-left .family-explore-card{
-  display:flex !important;align-items:flex-start !important;justify-content:flex-start !important;
-  gap:13px !important;width:100% !important;max-width:270px !important;min-height:94px !important;
-  padding:14px 15px !important;text-align:left !important;white-space:normal !important;
-  border:1px solid #e0d2ad !important;border-left:4px solid #b9964d !important;border-radius:12px !important;
+  display:block !important;width:100% !important;max-width:270px !important;min-height:0 !important;
+  box-sizing:border-box !important;margin:0 0 10px !important;padding:13px 15px !important;
+  border:1px solid #e8dfcc !important;border-left:4px solid #b9964d !important;border-radius:10px !important;
   background:linear-gradient(145deg,#fffefa,#f7f2e8) !important;color:#344438 !important;
-  box-shadow:0 5px 15px rgba(35,40,30,.07) !important;
+  text-align:left !important;white-space:normal !important;box-shadow:0 4px 12px rgba(35,40,30,.05) !important;
 }
-.upper-section:not(.tree-view-active) .hero-buttons-left .family-explore-card:hover{background:#f3ead4 !important;transform:translateY(-2px) !important;}
-.upper-section:not(.tree-view-active) .hero-buttons-left .family-explore-card .premium-icon{
-  flex:0 0 27px;width:27px;height:27px;margin-top:2px;color:#a88745 !important;stroke:#a88745 !important;
-}
-.family-explore-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;white-space:normal;}
-.family-explore-copy strong{color:#34483c;font:600 14px/1.4 Inter,"Segoe UI",Arial,sans-serif;}
-.family-explore-copy small{color:#625d51;font:400 11px/1.6 Inter,"Segoe UI",Arial,sans-serif;}
-html[lang="ur"] .upper-section:not(.tree-view-active) .hero-buttons-left .family-explore-card{flex-direction:row-reverse !important;text-align:right !important;border-left:1px solid #e0d2ad !important;border-right:4px solid #b9964d !important;}
-html[lang="ur"] .family-explore-copy{align-items:flex-end;}
-html[lang="ur"] .family-explore-copy strong,html[lang="ur"] .family-explore-copy small{font-family:"Noto Nastaliq Urdu",serif;line-height:2;}
-@media(max-width:600px){.upper-section:not(.tree-view-active) .hero-buttons-left .family-explore-card{min-height:88px !important;padding:12px !important;}.family-explore-copy strong{font-size:13px;}.family-explore-copy small{font-size:10px;}}
+.upper-section:not(.tree-view-active) .hero-buttons-left .family-explore-card:hover{background:#f3ead4 !important;transform:translateY(-1px) !important;}
+.upper-section:not(.tree-view-active) .hero-buttons-left .family-explore-card>.premium-icon{display:none !important;}
+.family-explore-copy{display:block !important;min-width:0 !important;white-space:normal !important;}
+.family-explore-copy strong{display:block !important;margin:0 0 6px !important;color:#34483c !important;font:600 15px/1.45 Inter,"Segoe UI",Arial,sans-serif !important;}
+.family-explore-copy small{display:block !important;margin:0 !important;color:#625d51 !important;font:400 12px/1.75 Inter,"Segoe UI",Arial,sans-serif !important;}
+html[lang="ur"] .upper-section:not(.tree-view-active) .hero-buttons-left .family-explore-card{border-left:1px solid #e8dfcc !important;border-right:4px solid #b9964d !important;text-align:right !important;}
+html[lang="ur"] .family-explore-copy strong,html[lang="ur"] .family-explore-copy small{font-family:"Noto Nastaliq Urdu",serif !important;line-height:2.1 !important;}
+@media(max-width:600px){.upper-section:not(.tree-view-active) .hero-buttons-left .family-explore-card{padding:11px 12px !important;margin-bottom:8px !important;}.family-explore-copy strong{font-size:14px !important;}.family-explore-copy small{font-size:11px !important;}}
 
 </style>
 </head>
