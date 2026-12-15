@@ -5691,6 +5691,26 @@ html[lang="ur"] .heritage-showcase-inner{text-align:right}
 html[lang="ur"] .about-manglor-heading{flex-direction:row-reverse}
 html[lang="ur"] .about-manglor-heading h2{font-family:"Noto Nastaliq Urdu",serif}
 
+/* ANCESTORS & LEGACY — HOMEPAGE INTRODUCTION */
+.ancestors-legacy-section{width:min(1100px,calc(100% - 298px));margin:0 14px 38px 284px;padding:32px 38px;border:1px solid #e0d2ad;border-radius:18px;background:#fffdf8;box-shadow:0 10px 28px rgba(35,40,30,.06);color:#35352f}
+.ancestors-legacy-heading{display:flex;align-items:center;gap:13px;margin:0 0 12px}
+.ancestors-legacy-heading:before{content:"";width:4px;height:31px;border-radius:4px;background:#b9964d}
+.ancestors-legacy-heading h2{margin:0;color:#253b31;font:400 clamp(25px,3vw,34px)/1.25 Georgia,"Times New Roman",serif}
+.ancestors-legacy-intro{margin:0 0 20px;color:#625d51;font:400 14px/1.85 Inter,"Segoe UI",Arial,sans-serif}
+.ancestors-legacy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ancestors-legacy-card{padding:17px 16px;border:1px solid #e8dfcc;border-radius:12px;background:linear-gradient(145deg,#fffefa,#f7f2e8)}
+.ancestors-legacy-card i{display:block;margin-bottom:10px;color:#a88745;font-size:19px}
+.ancestors-legacy-card h3{margin:0 0 7px;color:#34483c;font:600 15px/1.45 Inter,"Segoe UI",Arial,sans-serif}
+.ancestors-legacy-card p{margin:0;color:#625d51;font:400 12px/1.75 Inter,"Segoe UI",Arial,sans-serif}
+.ancestors-legacy-link{display:inline-flex;align-items:center;gap:9px;margin-top:19px;padding:11px 18px;border:1px solid #b9964d;border-radius:24px;background:#f3ead4;color:#344438;text-decoration:none;font:700 12px/1.4 Inter,"Segoe UI",Arial,sans-serif;transition:background .2s ease,transform .2s ease}
+.ancestors-legacy-link:hover{background:#eadbb8;transform:translateY(-2px)}
+html[lang="ur"] .ancestors-legacy-heading{flex-direction:row-reverse}
+html[lang="ur"] .ancestors-legacy-heading h2{font-family:"Noto Nastaliq Urdu",serif}
+html[lang="ur"] .ancestors-legacy-intro,html[lang="ur"] .ancestors-legacy-card p{font-family:"Noto Nastaliq Urdu",serif;text-align:right;line-height:2.1}
+html[lang="ur"] .ancestors-legacy-card h3{font-family:"Noto Nastaliq Urdu",serif;text-align:right;line-height:2}
+html[lang="ur"] .ancestors-legacy-link{font-family:"Noto Nastaliq Urdu",serif}
+@media(max-width:760px){.ancestors-legacy-section{width:calc(100% - 24px);margin:0 auto 25px;padding:25px 20px;border-radius:15px}.ancestors-legacy-heading h2{font-size:27px}.ancestors-legacy-intro{font-size:13px}.ancestors-legacy-grid{grid-template-columns:1fr;gap:9px}.ancestors-legacy-card{padding:14px}.ancestors-legacy-card h3{font-size:14px}}
+
 html[lang="ur"] .heritage-kicker{font-family:"Noto Nastaliq Urdu",serif;letter-spacing:0;font-size:14px}
 html[lang="ur"] .heritage-showcase h2{font-family:"Noto Nastaliq Urdu",serif;line-height:1.9;letter-spacing:0}
 html[lang="ur"] .heritage-showcase-lead{font-family:"Noto Nastaliq Urdu",serif;line-height:2.2}
@@ -6515,6 +6535,35 @@ html[lang="ur"] .upper-section:not(.tree-view-active) .hero-description{font-siz
   </div>
   <p class="lang-en">Manglor Sayedan is a family heritage community connected by shared roots, memories, and a rich sense of belonging. This website is a place to explore our family tree, learn about our ancestors, and preserve the stories, photographs, and knowledge passed from one generation to the next. Every family contribution helps keep our shared heritage alive for the generations that follow.</p>
   <p class="about-manglor-urdu lang-ur">منگلور سادات ایک خاندانی ورثے سے جڑی برادری ہے، جس کی بنیاد مشترکہ رشتوں، یادوں اور اپنائیت پر ہے۔ یہ ویب سائٹ ہمارے شجرۂ نسب کو دیکھنے، اپنے بزرگوں کے بارے میں جاننے، اور نسل در نسل منتقل ہونے والی کہانیوں، تصاویر اور معلومات کو محفوظ رکھنے کے لیے بنائی گئی ہے۔ خاندان کے ہر فرد کا تعاون اس مشترکہ ورثے کو آنے والی نسلوں تک پہنچانے میں مددگار ہے۔</p>
+</section>
+
+<section class="ancestors-legacy-section" aria-labelledby="ancestorsLegacyHeading">
+  <div class="ancestors-legacy-heading">
+    <h2 id="ancestorsLegacyHeading"><span class="lang-en">Our Ancestors &amp; Their Legacy</span><span class="lang-ur">ہمارے آباؤ اجداد اور ان کی میراث</span></h2>
+  </div>
+  <p class="ancestors-legacy-intro lang-en">Every generation has a story worth preserving. Explore the lives, memories, and family history of those who came before us, and help pass their legacy on to future generations.</p>
+  <p class="ancestors-legacy-intro lang-ur">ہر نسل کی اپنی ایک داستان ہے جسے محفوظ رکھنا ضروری ہے۔ اپنے بزرگوں کی زندگیوں، یادوں اور خاندانی تاریخ کو جانیں، اور ان کی میراث کو آنے والی نسلوں تک پہنچانے میں اپنا کردار ادا کریں۔</p>
+  <div class="ancestors-legacy-grid">
+    <article class="ancestors-legacy-card">
+      <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+      <h3><span class="lang-en">Stories of Our Ancestors</span><span class="lang-ur">بزرگوں کی داستانیں</span></h3>
+      <p class="lang-en">Read the histories and memories recorded about our respected elders.</p>
+      <p class="lang-ur">اپنے محترم بزرگوں کے بارے میں محفوظ کی گئی تاریخ اور یادیں پڑھیں۔</p>
+    </article>
+    <article class="ancestors-legacy-card">
+      <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
+      <h3><span class="lang-en">Family Roots &amp; Lineage</span><span class="lang-ur">خاندانی جڑیں اور نسب</span></h3>
+      <p class="lang-en">Discover how family generations and branches connect through our shared roots.</p>
+      <p class="lang-ur">جانیں کہ خاندان کی نسلیں اور شاخیں ہماری مشترکہ جڑوں سے کیسے جڑی ہیں۔</p>
+    </article>
+    <article class="ancestors-legacy-card">
+      <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>
+      <h3><span class="lang-en">Preserve Their Legacy</span><span class="lang-ur">ان کی میراث محفوظ کریں</span></h3>
+      <p class="lang-en">Help protect family knowledge, photographs, and memories for the future.</p>
+      <p class="lang-ur">خاندانی معلومات، تصاویر اور یادوں کو مستقبل کے لیے محفوظ بنانے میں مدد دیں۔</p>
+    </article>
+  </div>
+  <a class="ancestors-legacy-link" href="ancestor-history.html"><span class="lang-en">Explore Ancestor Histories</span><span class="lang-ur">بزرگوں کی تاریخ دیکھیں</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </section>
 
 <div class="upper-section">
