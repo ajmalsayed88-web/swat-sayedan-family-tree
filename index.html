@@ -7350,6 +7350,31 @@ const SUPABASE_KEY = "sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
 const OWNER_ID = "699210e6-0eba-4ea8-b5eb-55d89518431b";
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+function openInfoModal(section){
+ const modal=document.getElementById("infoModal");
+ const title=document.getElementById("infoModalTitle");
+ const body=document.getElementById("infoModalText");
+ if(!modal||!title||!body||section!=="about")return;
+ const isUrdu=currentLanguage==="ur";
+ title.textContent=isUrdu?"منگلور سادات کے بارے میں":"About Manglor Sayedan";
+ body.textContent=isUrdu
+  ?"منگلور سادات ایک خاندانی ورثے سے جڑی برادری ہے، جس کی بنیاد مشترکہ رشتوں، یادوں اور اپنائیت پر ہے۔ یہ ویب سائٹ ہمارے شجرۂ نسب کو دیکھنے، اپنے بزرگوں کے بارے میں جاننے، اور نسل در نسل منتقل ہونے والی کہانیوں، تصاویر اور معلومات کو محفوظ رکھنے کے لیے بنائی گئی ہے۔ خاندان کے ہر فرد کا تعاون اس مشترکہ ورثے کو آنے والی نسلوں تک پہنچانے میں مددگار ہے۔"
+  :"Manglor Sayedan is a family heritage community connected by shared roots, memories, and a rich sense of belonging. This website is a place to explore our family tree, learn about our ancestors, and preserve the stories, photographs, and knowledge passed from one generation to the next. Every family contribution helps keep our shared heritage alive for the generations that follow.";
+ body.dir=isUrdu?"rtl":"ltr";
+ body.style.textAlign=isUrdu?"right":"left";
+ modal.classList.remove("hidden");
+}
+function closeInfoModal(event){
+ const modal=document.getElementById("infoModal");
+ if(!modal)return;
+ if(event&&event.target!==modal)return;
+ modal.classList.add("hidden");
+}
+function toggleContactDropdown(){
+ const dropdown=document.getElementById("contactDropdown");
+ if(dropdown)dropdown.classList.toggle("hidden");
+}
+
 let members=[];
 let isAdmin=false;
 let editingId=null;
