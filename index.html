@@ -10202,5 +10202,40 @@ start();
        © 2026 Ajmal Sayed — Copyright & Ownership
     </a>
 </footer>
+
+<style>
+/* FINAL FIX: KEEP HOMEPAGE STATISTICS TEXT VISIBLE */
+.heritage-showcase .home-stats .stat-card,
+.heritage-showcase .home-stats .stat-card strong,
+.heritage-showcase .home-stats .stat-card span {
+  visibility: visible !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.heritage-showcase .home-stats .stat-card strong {
+  display: block !important;
+  color: #f5d98b !important;
+  font-size: 25px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,.55) !important;
+}
+.heritage-showcase .home-stats .stat-card span {
+  display: block !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  text-align: inherit !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.8) !important;
+}
+@media (max-width: 760px) {
+  .heritage-showcase .home-stats .stat-card strong { font-size: 22px !important; }
+  .heritage-showcase .home-stats .stat-card span { font-size: 11px !important; }
+}
+</style>
+
 </body>
 </html>
