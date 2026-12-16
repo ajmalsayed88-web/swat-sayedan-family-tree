@@ -10281,5 +10281,169 @@ start();
 }
 </style>
 
+<style>
+
+/* HOMEPAGE PROFESSIONAL DESIGN LAYER — PREVIEW */
+/* A unified visual system for the homepage. This layer changes presentation only. */
+:root{
+  --home-ink:#292b28;
+  --home-muted:#65645d;
+  --home-paper:#f7f4ec;
+  --home-card:#fffdf8;
+  --home-line:#e5dcc9;
+  --home-gold:#b89553;
+  --home-green:#354b3f;
+}
+html,body{background:var(--home-paper);color:var(--home-ink)}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif}
+.heritage-showcase-wrap,
+.about-manglor-section,
+.family-navigation-section,
+.ancestors-legacy-section,
+.heritage-memories-section,
+.explore-tree-section,
+.community-articles-section{
+  width:min(1160px,calc(100% - 48px))!important;
+  max-width:1160px!important;
+  margin:26px auto!important;
+}
+.heritage-showcase-wrap{margin-top:22px!important;margin-bottom:30px!important}
+.heritage-showcase{
+  min-height:0;
+  border:1px solid rgba(196,165,104,.8);
+  border-radius:22px;
+  box-shadow:0 18px 42px rgba(39,43,36,.13);
+}
+.heritage-showcase-inner{padding:clamp(30px,4.5vw,58px)}
+.heritage-showcase h2{max-width:820px}
+.heritage-showcase-lead{font-size:15px;line-height:1.9}
+.heritage-showcase-rule{margin:30px 0 18px}
+.heritage-discover-card{background:rgba(24,35,29,.72);border-color:rgba(226,205,159,.38)}
+.heritage-discover-card:hover{border-color:#e4c77f}
+.moving-title-card{
+  width:min(1160px,calc(100% - 48px));
+  margin:0 auto 26px;
+  overflow:hidden;
+  border:1px solid var(--home-line);
+  border-radius:15px;
+  background:linear-gradient(110deg,#30332e,#41473e);
+  box-shadow:0 8px 22px rgba(39,43,36,.09);
+}
+.moving-title-content{color:#fffaf0}
+.moving-title-description{color:#e9dfc9}
+.about-manglor-section,
+.ancestors-legacy-section,
+.heritage-memories-section,
+.explore-tree-section,
+.family-navigation-section,
+.community-articles-section{
+  padding:clamp(23px,3.2vw,38px);
+  border:1px solid var(--home-line);
+  border-radius:18px;
+  background:var(--home-card);
+  box-shadow:0 8px 25px rgba(39,43,36,.055);
+  color:var(--home-ink);
+}
+.about-manglor-heading h2,
+.ancestors-legacy-heading h2,
+.heritage-memories-heading h2,
+.explore-tree-heading h2,
+.family-navigation-intro h2,
+.community-articles-section h2{
+  color:#303b33;
+}
+.about-manglor-heading:before,
+.ancestors-legacy-heading:before,
+.heritage-memories-heading:before,
+.explore-tree-heading:before{background:var(--home-gold)}
+.about-manglor-section p,
+.ancestors-legacy-intro,
+.heritage-memories-section>p,
+.explore-tree-section>p,
+.family-navigation-intro p,
+.community-articles-intro{color:var(--home-muted);line-height:1.9}
+.ancestors-legacy-card{
+  border:1px solid var(--home-line);
+  border-radius:14px;
+  background:linear-gradient(145deg,#fffefa,#f5f0e5);
+  padding:20px;
+  transition:transform .2s,box-shadow .2s;
+}
+.ancestors-legacy-card:hover{transform:translateY(-3px);box-shadow:0 9px 20px rgba(39,43,36,.08)}
+.ancestors-legacy-card i{color:var(--home-gold)}
+.ancestors-legacy-card h3{color:#344238}
+.ancestors-legacy-link,.heritage-memories-action,.explore-tree-action{
+  border-color:var(--home-gold);
+  border-radius:8px;
+  background:#35463b;
+  color:#fffaf0;
+}
+.ancestors-legacy-link:hover,.heritage-memories-action:hover,.explore-tree-action:hover{background:#26372d}
+.family-navigation-intro{text-align:center;max-width:760px;margin:0 auto 24px}
+.family-navigation-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.family-navigation-row .family-explore-card{
+  display:flex;align-items:center;justify-content:flex-start;gap:14px;
+  width:100%;min-width:0;min-height:112px;margin:0;padding:18px;
+  border:1px solid var(--home-line);border-radius:14px;
+  background:#f5f1e7;color:#303b33;box-shadow:none;text-align:left;
+}
+.family-navigation-row .family-explore-card:hover{background:#eee6d5;transform:translateY(-2px)}
+.family-navigation-row .premium-icon{flex:0 0 34px;width:34px;height:34px;color:#98763d}
+.family-explore-copy{display:block;min-width:0}
+.family-explore-copy strong{display:block;font-size:14px;line-height:1.45}
+.family-explore-copy small{display:block;margin-top:5px;color:#69675f;font-size:11px;line-height:1.55}
+.upper-section{width:min(1160px,calc(100% - 48px));margin:26px auto!important}
+.upper-section .hero{
+  min-height:0;width:100%;padding:12px 18px;
+  border:1px solid #d8c69e;border-radius:15px;
+  background:#303a33;box-shadow:0 8px 22px rgba(39,43,36,.10);
+}
+.top-nav-icons{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px}
+.top-nav-icons .top-nav-icon{width:42px;height:42px;display:grid;place-items:center;margin:0;padding:10px;border:1px solid rgba(232,215,177,.35);border-radius:11px;background:rgba(255,255,255,.08);color:#fff7e7}
+.top-nav-icons .top-nav-icon:hover{background:rgba(232,215,177,.18)}
+.top-nav-icons .top-nav-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#languageToggle{width:auto!important;margin:0!important;background:#e8d8b5!important;color:#303a33!important;border:1px solid #d3b979!important}
+.community-articles-section{margin-top:26px!important}
+.community-article-create-row{margin:14px 0}
+.community-create-article-button{max-width:190px;border-radius:9px}
+.community-article-toolbar{gap:12px}
+.community-article-toolbar input,.community-article-toolbar select{border-color:#d9d0bd;border-radius:9px}
+.tree-help{background:#f4efe3;color:#55564f}
+body>footer{
+  position:relative!important;left:auto!important;bottom:auto!important;
+  margin:30px 0 0!important;padding:17px 12px!important;
+  background:#303a33!important;border-top:1px solid #b89553!important;
+}
+body>footer a{color:#fff5df!important;font-size:12px!important;letter-spacing:.2px}
+html[lang="ur"] .about-manglor-section,
+html[lang="ur"] .ancestors-legacy-section,
+html[lang="ur"] .heritage-memories-section,
+html[lang="ur"] .family-navigation-section,
+html[lang="ur"] .community-articles-section{line-height:2}
+@media(max-width:760px){
+  .heritage-showcase-wrap,.about-manglor-section,.family-navigation-section,
+  .ancestors-legacy-section,.heritage-memories-section,.explore-tree-section,
+  .community-articles-section,.upper-section,.moving-title-card{
+    width:calc(100% - 24px)!important;
+    margin:16px auto!important;
+  }
+  .heritage-showcase-inner{padding:30px 17px 22px}
+  .heritage-showcase h2{font-size:clamp(29px,8vw,40px)}
+  .heritage-discover-grid{grid-template-columns:1fr}
+  .family-navigation-row{grid-template-columns:1fr;gap:10px}
+  .family-navigation-row .family-explore-card{min-height:86px;padding:14px}
+  .upper-section .hero{padding:10px}
+  .top-nav-icons{gap:7px}
+  .top-nav-icons .top-nav-icon{width:39px;height:39px}
+  .ancestors-legacy-grid{grid-template-columns:1fr}
+  body>footer{margin-top:22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .ancestors-legacy-card,.family-navigation-row .family-explore-card{transition:none}
+}
+/* END HOMEPAGE PROFESSIONAL DESIGN LAYER */
+
+</style>
+
 </body>
 </html>
