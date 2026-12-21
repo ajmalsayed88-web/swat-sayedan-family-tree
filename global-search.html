@@ -83,7 +83,7 @@ async function loadIndex(){
    const {data,error}=await request;
    if(error)throw error;
    (data||[]).forEach(item=>{
-    const title=item.name||item.ancestor_name||item.title||item.title_en||item.caption||job.type;
+    const title=(job.table==="family_members"&&String(item.name||"").trim().toLowerCase()==="peer baba"?"Hazrat Syed Ali Tirmizi (Pir Baba) (رحمتہ اللہ علیہ)":(item.name||item.ancestor_name||item.title||item.title_en||item.caption||job.type));
     // Family-member matches must come from that person's own searchable fields.
     // Do not match a person because unrelated metadata mentions the search words.
     const body=job.table==="family_members"
