@@ -10493,5 +10493,31 @@ html[lang="ur"] .community-articles-section{line-height:2}
 }
 </style>
 
+
+<style id="homepage-article-gap-fix-v2">
+/* Remove the legacy full-viewport hero height that leaves a blank block
+   between the heritage memories section and the article section. */
+.upper-section:not(.tree-view-active) {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: visible !important;
+}
+.upper-section:not(.tree-view-active) > header.hero {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.community-articles-section.homepage-articles-link {
+  margin-top: 16px !important;
+}
+</style>
+
 </body>
 </html>
