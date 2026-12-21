@@ -3345,6 +3345,9 @@ function transliterateNameToUrdu(name) {
 }
 
 function displayMemberName(member) {
+    if ((member.name || "").trim().toLowerCase() === "peer baba") {
+        return "Hazrat Syed Ali Tirmizi (رحمتہ اللہ علیہ)";
+    }
     if (currentLanguage !== "ur") return member.name;
 
     const savedUrduName = (member.urdu_name || "").trim();
