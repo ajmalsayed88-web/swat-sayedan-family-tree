@@ -10465,5 +10465,33 @@ html[lang="ur"] .community-articles-section{line-height:2}
 }
 </style>
 
+
+<style id="homepage-article-gap-fix">
+/* Reduce unused vertical space before the homepage article section. */
+@media (min-width: 601px) {
+  body > .upper-section:not(.tree-view-active) {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  body > .upper-section:not(.tree-view-active) > header.hero {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+  }
+  body > .community-articles-section.homepage-articles-link {
+    margin-top: 12px !important;
+  }
+}
+@media (max-width: 600px) {
+  body > .community-articles-section.homepage-articles-link {
+    margin-top: 12px !important;
+  }
+}
+</style>
+
 </body>
 </html>
