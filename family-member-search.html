@@ -73,7 +73,7 @@ function showResults(){
   const button=document.createElement("button");
   button.type="button";button.className="member";
   const nameBox=document.createElement("div");
-  const name=document.createElement("div");name.className="member-name";name.textContent=member.name||"Unnamed member";
+  const name=document.createElement("div");name.className="member-name";name.textContent=(String(member.name||"").trim().toLowerCase()==="peer baba"?"Hazrat Syed Ali Tirmizi (Pir Baba) (رحمتہ اللہ علیہ)":(member.name||"Unnamed member"));
   nameBox.appendChild(name);
   if(member.urdu_name){const urdu=document.createElement("div");urdu.className="member-urdu";urdu.textContent=member.urdu_name;nameBox.appendChild(urdu);}
   const branch=document.createElement("div");branch.className="member-branch";branch.textContent=member.branch||"Family branch not specified";
@@ -83,7 +83,7 @@ function showResults(){
    detail.hidden=!detail.hidden;
    if(!detail.dataset.loaded){
     const father=members.find(m=>String(m.id)===String(member.father_id));
-    detail.textContent="Name: "+(member.name||"Not specified")+(member.urdu_name?" • Urdu: "+member.urdu_name:"")+" • Father: "+(father?.name||"Not recorded")+" • Branch: "+(member.branch||"Not specified");
+    detail.textContent="Name: "+(String(member.name||"").trim().toLowerCase()==="peer baba"?"Hazrat Syed Ali Tirmizi (Pir Baba) (رحمتہ اللہ علیہ)":(member.name||"Not specified"))+(member.urdu_name?" • Urdu: "+member.urdu_name:"")+" • Father: "+(father?.name||"Not recorded")+" • Branch: "+(member.branch||"Not specified");
     detail.dataset.loaded="true";
    }
   });
