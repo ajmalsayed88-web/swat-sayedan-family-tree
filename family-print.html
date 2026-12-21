@@ -662,7 +662,7 @@ const currentLanguage = localStorage.getItem("manglorLanguage") || "en";
   document.body.classList.toggle("urdu-print", currentLanguage === "ur");
 document.querySelector("header h1").textContent = currentLanguage === "ur" ? "منگلور سیدان کا شجرہ نسب" : "Manglor Sayedan Family Tree";
 function memberNameHTML(member) {
-  const english = String(member.name || "");
+  const english = String((member.name || "").trim().toLowerCase() === "peer baba" ? "Hazrat Syed Ali Tirmizi (Pir Baba) (رحمتہ اللہ علیہ)" : (member.name || ""));
 
   const urdu = String(member.urdu_name || "").trim()
     || verifiedUrduNames[String(member.name || "").trim().toLowerCase()]
