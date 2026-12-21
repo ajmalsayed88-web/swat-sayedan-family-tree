@@ -10558,5 +10558,85 @@ html[lang="ur"] .community-articles-section{line-height:2}
 }
 </style>
 
+
+<style id="family-heritage-action-cards">
+/* Make the three family destinations feel like prominent, unmistakably clickable actions. */
+.family-navigation-section .family-navigation-intro h2 {
+  color:#263c30 !important;
+  letter-spacing:.2px;
+}
+.family-navigation-section .family-navigation-row .family-explore-card {
+  position:relative !important;
+  min-height:174px !important;
+  padding:24px 22px 20px !important;
+  gap:13px !important;
+  border:1px solid #d8c79e !important;
+  border-top:4px solid #b9964d !important;
+  border-radius:16px !important;
+  background:linear-gradient(150deg,#fffefa 0%,#f0eadc 100%) !important;
+  box-shadow:0 8px 20px rgba(39,54,42,.09) !important;
+  cursor:pointer !important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease !important;
+}
+.family-navigation-section .family-navigation-row .family-explore-card::after {
+  content:"OPEN  →";
+  align-self:flex-end;
+  margin-top:auto;
+  color:#77602f;
+  font:700 10px/1.2 Inter,"Segoe UI",Arial,sans-serif;
+  letter-spacing:1.5px;
+}
+.family-navigation-section .family-navigation-row .family-explore-card .premium-icon {
+  width:43px !important;
+  height:43px !important;
+  min-width:43px !important;
+  padding:10px !important;
+  box-sizing:border-box !important;
+  border-radius:12px !important;
+  background:#304638 !important;
+  color:#fff9eb !important;
+  stroke:#fff9eb !important;
+}
+.family-navigation-section .family-navigation-row .family-explore-card .family-explore-copy {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:7px !important;
+  width:100% !important;
+}
+.family-navigation-section .family-navigation-row .family-explore-card strong {
+  color:#263c30 !important;
+  font-size:16px !important;
+  font-weight:750 !important;
+  line-height:1.35 !important;
+}
+.family-navigation-section .family-navigation-row .family-explore-card small {
+  color:#625d51 !important;
+  font-size:12px !important;
+  line-height:1.65 !important;
+}
+.family-navigation-section .family-navigation-row .family-explore-card:hover {
+  transform:translateY(-5px) !important;
+  border-color:#b9964d !important;
+  background:linear-gradient(150deg,#fffefa 0%,#e9dfc8 100%) !important;
+  box-shadow:0 15px 28px rgba(39,54,42,.16) !important;
+}
+.family-navigation-section .family-navigation-row .family-explore-card:focus-visible {
+  outline:3px solid #344f3b !important;
+  outline-offset:4px !important;
+}
+html[lang="ur"] .family-navigation-section .family-navigation-row .family-explore-card::after {
+  content:"کھولیں  ←";
+  align-self:flex-start;
+  letter-spacing:0;
+  font-family:"Noto Nastaliq Urdu",serif;
+}
+@media(max-width:700px) {
+  .family-navigation-section .family-navigation-row .family-explore-card {
+    min-height:145px !important;
+    padding:18px !important;
+  }
+}
+</style>
+
 </body>
 </html>
