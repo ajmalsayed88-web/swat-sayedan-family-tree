@@ -770,10 +770,17 @@ function say(message) {
   statusBox.textContent = message;
 }
 
+function displayMemberName(member) {
+  if ((member.name || "").trim().toLowerCase() === "peer baba") {
+    return "Hazrat Syed Ali Tirmizi (Pir Baba) (رحمتہ اللہ علیہ)";
+  }
+  return member.name || "";
+}
+
 function memberName(member) {
   return member.urdu_name && member.urdu_name.trim()
     ? member.urdu_name.trim()
-    : member.name;
+    : displayMemberName(member);
 }
 
 async function searchFamily() {
@@ -831,7 +838,7 @@ async function searchFamily() {
   unique.forEach(member => {
     const button = document.createElement("button");
     button.className = "result-button";
-    button.textContent = member.name +
+    button.textContent = displayMemberName(member) +
       (member.urdu_name ? " — " + member.urdu_name : "");
 
     button.onclick = () => openFamilyTree(member);
@@ -918,10 +925,10 @@ async function openFamilyTree(selected) {
     }
 
     document.getElementById("treeTitle").textContent =
-      "Family Tree of " + selected.name;
+      "Family Tree of " + displayMemberName(selected);
 
     if (!result.foundPeerBaba) {
-      say("Showing the available ancestral line. This person is not connected to Peer Baba in the recorded family data.");
+      say("Showing the available ancestral line. This person is not connected to Hazrat Syed Ali Tirmizi (Pir Baba) (رحمتہ اللہ علیہ) in the recorded family data.");
     }
 
     const canvas = document.createElement("div");
