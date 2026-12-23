@@ -93,8 +93,8 @@ body{background:#f4f1ea;color:#1b1b1b;font-family:Arial,Helvetica,sans-serif}
 .section-title:before{content:"";width:28px;height:1px;transform:none;background:var(--gold);flex-basis:28px}
 .section-title:after{background:linear-gradient(90deg,#d6c39d,transparent)}
 #eventsStatus{font:12px Arial,sans-serif;text-transform:uppercase;letter-spacing:1.3px;color:#8a806e}
-.featured{grid-template-columns:1fr;grid-template-rows:auto auto;border:0;border-radius:3px;background:#111;box-shadow:0 26px 70px rgba(0,0,0,.15);min-height:0}
-.featured-image{display:block;width:100%;height:auto;min-height:0;max-height:720px;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#090909}
+.featured{grid-template-columns:1fr;grid-template-rows:440px auto;border:0;border-radius:3px;background:#090909;box-shadow:0 26px 70px rgba(0,0,0,.15);min-height:0}
+.featured-image{display:block;width:85%;height:85%;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;justify-self:center;align-self:center;background:transparent}
 .featured-copy{padding:clamp(30px,4vw,62px);background:#171717;color:#f5efe4}
 .featured-copy:before{left:0;top:11%;bottom:11%;background:linear-gradient(180deg,transparent,#c7a66a,transparent);width:2px}
 .meta{gap:8px;color:#d3b77e;font:700 10px Arial,sans-serif;letter-spacing:1.1px;text-transform:uppercase}
@@ -126,8 +126,8 @@ body{background:#f4f1ea;color:#1b1b1b;font-family:Arial,Helvetica,sans-serif}
 .action-btn.danger{background:#7c3028;border-color:#a85c50;color:#fff}
 #adminStatus{font:12px Arial,sans-serif;color:#e8d8b7}
 .footer{background:#101010;color:#c9b17e;border-top:1px solid #9d804b;padding:30px 15px;font:11px Arial,sans-serif;letter-spacing:1px}
-@media(max-width:850px){.site-header{min-height:360px;padding:35px 25px 55px}.featured{grid-template-columns:1fr}.featured-image{height:auto;min-height:0;max-height:520px;aspect-ratio:16/9;object-fit:contain}.featured-copy{padding:32px}.featured-copy:before{left:28px;right:28px;top:0;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,transparent,#c7a66a,transparent)}.event-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){.site-header{min-height:350px;padding:30px 20px 48px}.site-header h1{font-size:43px}.site-header p{font-size:13px}.top-links{gap:7px}.top-links a{font-size:9px;padding:10px 11px}.page-wrap{width:calc(100% - 28px);margin:42px auto 58px}.featured-image{height:auto;min-height:0;max-height:360px;aspect-ratio:16/9;object-fit:contain}.featured-copy{padding:25px 21px}.event-cards{grid-template-columns:1fr;gap:17px}.event-card img{height:240px}.admin-tools{padding:25px 18px;margin-top:55px}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.section-title{font-size:28px}}
+@media(max-width:850px){.site-header{min-height:360px;padding:35px 25px 55px}.featured{grid-template-columns:1fr;grid-template-rows:360px auto}.featured-image{width:85%;height:85%;max-height:none;aspect-ratio:auto;object-fit:contain}.featured-copy{padding:32px}.featured-copy:before{left:28px;right:28px;top:0;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,transparent,#c7a66a,transparent)}.event-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.site-header{min-height:350px;padding:30px 20px 48px}.site-header h1{font-size:43px}.site-header p{font-size:13px}.top-links{gap:7px}.top-links a{font-size:9px;padding:10px 11px}.page-wrap{width:calc(100% - 28px);margin:42px auto 58px}.featured{grid-template-rows:245px auto}.featured-image{width:85%;height:85%;max-height:none;aspect-ratio:auto;object-fit:contain}.featured-copy{padding:25px 21px}.event-cards{grid-template-columns:1fr;gap:17px}.event-card img{height:240px}.admin-tools{padding:25px 18px;margin-top:55px}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.section-title{font-size:28px}}
 html[lang="ur"] .site-header{text-align:right}
 html[lang="ur"] .top-links{justify-content:flex-start}
 html[lang="ur"] .site-header p,html[lang="ur"] .event-description,html[lang="ur"] .event-card p{line-height:2.3}
