@@ -26,6 +26,7 @@ button,input,textarea{font:inherit}
 .section-title span{display:inline-block;padding:10px 28px;border-radius:28px;background:#211d17;color:#fff8e9;border:2px solid var(--gold);font-size:clamp(20px,3vw,28px)}
 #eventsStatus{margin:0 0 16px;text-align:center;color:var(--muted);font:14px Arial,sans-serif}
 .featured{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.9fr);gap:18px;padding:12px;background:rgba(255,253,247,.8);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.slideshow-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px auto 0}.slide-btn{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;background:#211d17;color:#fff8e9;cursor:pointer;font-size:18px}.slide-count{font:600 13px Arial,sans-serif;color:var(--muted);min-width:70px;text-align:center}.slide-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .featured-image{width:100%;height:390px;object-fit:cover;border-radius:11px;background:#eee2c7;display:block}
 .featured-copy{padding:18px 16px;align-self:center}
 .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;color:#72551f;font:600 13px Arial,sans-serif}
@@ -110,6 +111,8 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const savedLanguage=localStorage.getItem("manglorLanguage");if(savedLanguage==="ur"){document.documentElement.lang="ur";document.documentElement.dir="rtl";}else{document.documentElement.lang="en";document.documentElement.dir="ltr";}
 let isAdmin=false;
 let eventCache=[];
+let slideIndex=0;
+let slideTimer=null;
 const $=id=>document.getElementById(id);
 function escapeText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function publicImage(path){return db.storage.from("family-gallery").getPublicUrl(path).data.publicUrl;}
@@ -125,16 +128,36 @@ function eventCard(item,featured=false){
  }
  return '<article class="event-card">'+(image?'<img src="'+escapeText(image)+'" alt="'+title+'" loading="lazy">':'')+'<div class="event-card-body"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date+'</span>'+(location?'<span><i class="fa-solid fa-location-dot"></i> '+location+'</span>':'')+'</div><h3>'+title+'</h3><p>'+description+'</p>'+(isAdmin?'<div class="admin-event-actions"><button class="action-btn" type="button" data-edit="'+escapeText(item.id)+'">Edit</button><button class="action-btn danger" type="button" data-delete="'+escapeText(item.id)+'">Delete</button></div>':'')+'</div></article>';
 }
+function renderFeaturedSlide(){
+ if(!eventCache.length)return;
+ const item=eventCache[slideIndex];
+ $("featuredEvent").innerHTML=eventCard(item,true)+(eventCache.length>1?'<div class="slideshow-controls"><button class="slide-btn" id="previousSlide" type="button" aria-label="Previous event"><i class="fa-solid fa-chevron-left"></i></button><span class="slide-count">'+(slideIndex+1)+' / '+eventCache.length+'</span><button class="slide-btn" id="nextSlide" type="button" aria-label="Next event"><i class="fa-solid fa-chevron-right"></i></button></div>':'');
+ $("featuredEvent").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>startEdit(btn.dataset.edit)));
+ $("featuredEvent").querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteEvent(btn.dataset.delete)));
+ const previous=$("previousSlide"),next=$("nextSlide");
+ if(previous)previous.addEventListener("click",()=>showSlide(slideIndex-1));
+ if(next)next.addEventListener("click",()=>showSlide(slideIndex+1));
+}
+function showSlide(index){
+ if(!eventCache.length)return;
+ slideIndex=(index+eventCache.length)%eventCache.length;
+ renderFeaturedSlide();
+ restartSlideshow();
+}
+function restartSlideshow(){
+ if(slideTimer)clearInterval(slideTimer);
+ slideTimer=eventCache.length>1?setInterval(()=>showSlide(slideIndex+1),5000):null;
+}
 async function loadEvents(){
  $("eventsStatus").textContent="Loading family events...";
  const {data,error}=await db.from("family_events").select("*").order("event_date",{ascending:false}).order("created_at",{ascending:false});
- if(error){$("eventsStatus").textContent="Events are not available yet. The Events database setup must be completed in Supabase. ("+error.message+")";$("featuredEvent").innerHTML="";$("eventGrid").innerHTML="";return;}
+ if(error){if(slideTimer)clearInterval(slideTimer);$("eventsStatus").textContent="Events are not available yet. The Events database setup must be completed in Supabase. ("+error.message+")";$("featuredEvent").innerHTML="";$("eventGrid").innerHTML="";return;}
  eventCache=data||[];
+ slideIndex=0;
  $("eventsStatus").textContent=eventCache.length?eventCache.length+" event"+(eventCache.length===1?"":"s")+" shared by the family.":"";
- if(!eventCache.length){$("featuredEvent").innerHTML='<div class="empty-state"><i class="fa-regular fa-calendar"></i><strong>No events have been published yet.</strong><br>Family events and their photographs will appear here when an administrator adds them.</div>';$("eventGrid").innerHTML="";return;}
- $("featuredEvent").innerHTML=eventCard(eventCache[0],true);
- $("featuredEvent").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>startEdit(btn.dataset.edit)));
- $("featuredEvent").querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteEvent(btn.dataset.delete)));
+ if(!eventCache.length){if(slideTimer)clearInterval(slideTimer);slideTimer=null;$("featuredEvent").innerHTML='<div class="empty-state"><i class="fa-regular fa-calendar"></i><strong>No events have been published yet.</strong><br>Family events and their photographs will appear here when an administrator adds them.</div>';$("eventGrid").innerHTML="";return;}
+ renderFeaturedSlide();
+ restartSlideshow();
  $("eventGrid").innerHTML=eventCache.slice(1).map(item=>eventCard(item)).join("");
  $("eventGrid").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>startEdit(btn.dataset.edit)));
  $("eventGrid").querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteEvent(btn.dataset.delete)));
