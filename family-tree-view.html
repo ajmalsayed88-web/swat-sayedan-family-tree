@@ -385,13 +385,10 @@ button:hover { background:var(--dark); }
 
   #treeArea .tree-root {
     display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
     justify-content: center !important;
-    align-items: flex-start !important;
-    width: var(--print-tree-width, 1084px) !important;
-    min-width: 0 !important;
-    max-width: var(--print-tree-width, 1084px) !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
     margin: 0 auto !important;
     break-inside: auto !important;
     page-break-inside: auto !important;
@@ -400,14 +397,12 @@ button:hover { background:var(--dark); }
   #treeArea .children-row {
     display: flex !important;
     flex-direction: row !important;
-    flex-wrap: wrap !important;
+    flex-wrap: nowrap !important;
     justify-content: center !important;
     align-items: flex-start !important;
-    width: 100% !important;
-    max-width: var(--print-tree-width, 1084px) !important;
+    width: max-content !important;
+    max-width: none !important;
     gap: 12px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
   }
 
   #treeArea .person-branch {
@@ -752,6 +747,8 @@ function printFamilyTree(orientation) {
     canvasWidth: treeCanvas.style.width,
     canvasHeight: treeCanvas.style.height,
     overflow: treeCanvas.style.overflow,
+    canvasDisplay: treeCanvas.style.display,
+    canvasJustify: treeCanvas.style.justifyContent,
     transform: root.style.transform,
     transformOrigin: root.style.transformOrigin,
     left: root.style.left,
@@ -762,17 +759,18 @@ function printFamilyTree(orientation) {
     margin: root.style.margin
   };
 
-  /* Reflow sibling branches into additional rows before any scaling. */
+  /* Preserve the original tree hierarchy and sibling row layout. */
   treeCanvas.style.zoom = "1";
   treeCanvas.style.overflow = "visible";
+  treeCanvas.style.display = "flex";
+  treeCanvas.style.justifyContent = "center";
   treeCanvas.style.width = availableWidth + "px";
   treeCanvas.style.height = "auto";
-  treeCanvas.style.setProperty("--print-tree-width", availableWidth + "px");
   root.style.position = "relative";
   root.style.left = "0";
   root.style.top = "0";
-  root.style.width = availableWidth + "px";
-  root.style.maxWidth = availableWidth + "px";
+  root.style.width = "max-content";
+  root.style.maxWidth = "none";
   root.style.margin = "0 auto";
   root.style.transform = "none";
   root.style.transformOrigin = "center top";
@@ -780,16 +778,16 @@ function printFamilyTree(orientation) {
   document.body.classList.remove("print-portrait", "print-landscape");
   document.body.classList.add("print-" + orientation);
 
-  /* Allow the browser to calculate the wrapped layout before measuring it. */
   requestAnimationFrame(function() {
+    const treeWidth = Math.max(root.scrollWidth, root.offsetWidth, root.getBoundingClientRect().width);
     const treeHeight = Math.max(root.scrollHeight, root.offsetHeight, root.getBoundingClientRect().height);
-    if (!(treeHeight > 0)) {
+    if (!(treeWidth > 0) || !(treeHeight > 0)) {
       alert("The family tree could not be measured for printing.");
       return;
     }
 
-    /* Preserve original card and font sizes; scale only if reflow still cannot fit. */
-    const scale = Math.min(1, availableHeight / treeHeight);
+    /* Keep card/font sizes unchanged unless the complete tree requires scaling. */
+    const scale = Math.min(1, availableWidth / treeWidth, availableHeight / treeHeight);
     root.style.transform = "scale(" + scale + ")";
     root.style.transformOrigin = "center top";
     treeCanvas.style.height = (treeHeight * scale) + "px";
@@ -799,7 +797,8 @@ function printFamilyTree(orientation) {
       treeCanvas.style.width = previous.canvasWidth;
       treeCanvas.style.height = previous.canvasHeight;
       treeCanvas.style.overflow = previous.overflow;
-      treeCanvas.style.removeProperty("--print-tree-width");
+      treeCanvas.style.display = previous.canvasDisplay;
+      treeCanvas.style.justifyContent = previous.canvasJustify;
       root.style.transform = previous.transform;
       root.style.transformOrigin = previous.transformOrigin;
       root.style.left = previous.left;
