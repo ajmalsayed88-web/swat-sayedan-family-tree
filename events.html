@@ -62,6 +62,7 @@ button,input,textarea{font:inherit}
 .footer{padding:22px 15px;text-align:center;border-top:1px solid var(--gold);background:#f0dfb9;color:#302719;font-weight:700}
 @media(max-width:850px){.featured{grid-template-columns:1fr}.featured-image{height:330px}.event-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.page-wrap{width:calc(100% - 20px);margin-top:16px}.featured-image{height:240px}.featured-copy{padding:12px 8px}.event-cards{grid-template-columns:1fr}.event-card img{height:220px}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.site-header{padding-top:20px}.section-title span{padding:9px 14px}}
+html[lang="en"] .lang-ur{display:none}html[lang="ur"] .lang-en{display:none}
 html[lang="ur"] body{font-family:"Noto Nastaliq Urdu",serif}
 html[lang="ur"] .site-header p,html[lang="ur"] .event-description,html[lang="ur"] .event-card p{line-height:2.2}
 html[lang="ur"] .admin-tools,html[lang="ur"] .admin-tools input,html[lang="ur"] .admin-tools textarea{font-family:"Noto Nastaliq Urdu",serif}
@@ -106,6 +107,7 @@ html[lang="ur"] .admin-tools,html[lang="ur"] .admin-tools input,html[lang="ur"] 
 const SUPABASE_URL="https://mkpgibnfftqihoztpnhy.supabase.co";
 const SUPABASE_KEY="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const savedLanguage=localStorage.getItem("manglorLanguage");if(savedLanguage==="ur"){document.documentElement.lang="ur";document.documentElement.dir="rtl";}else{document.documentElement.lang="en";document.documentElement.dir="ltr";}
 let isAdmin=false;
 let eventCache=[];
 const $=id=>document.getElementById(id);
@@ -119,7 +121,7 @@ function eventCard(item,featured=false){
  const date=escapeText(formatDate(item.event_date));
  const location=escapeText(item.location||"");
  if(featured){
-  return '<article class="featured">'+(image?'<img class="featured-image" src="'+escapeText(image)+'" alt="'+title+'" loading="lazy">':'<div class="featured-image" aria-label="No event photograph"></div>')+'<div class="featured-copy"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date+'</span>'+(location?'<span><i class="fa-solid fa-location-dot"></i> '+location+'</span>':'')+'</div><h3 class="event-title">'+title+'</h3><div class="event-description">'+description+'</div></div></article>';
+  return '<article class="featured">'+(image?'<img class="featured-image" src="'+escapeText(image)+'" alt="'+title+'" loading="lazy">':'<div class="featured-image" aria-label="No event photograph"></div>')+'<div class="featured-copy"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date+'</span>'+(location?'<span><i class="fa-solid fa-location-dot"></i> '+location+'</span>':'')+'</div><h3 class="event-title">'+title+'</h3><div class="event-description">'+description+'</div>'+(isAdmin?'<div class="admin-event-actions"><button class="action-btn" type="button" data-edit="'+escapeText(item.id)+'">Edit</button><button class="action-btn danger" type="button" data-delete="'+escapeText(item.id)+'">Delete</button></div>':'')+'</div></article>';
  }
  return '<article class="event-card">'+(image?'<img src="'+escapeText(image)+'" alt="'+title+'" loading="lazy">':'')+'<div class="event-card-body"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date+'</span>'+(location?'<span><i class="fa-solid fa-location-dot"></i> '+location+'</span>':'')+'</div><h3>'+title+'</h3><p>'+description+'</p>'+(isAdmin?'<div class="admin-event-actions"><button class="action-btn" type="button" data-edit="'+escapeText(item.id)+'">Edit</button><button class="action-btn danger" type="button" data-delete="'+escapeText(item.id)+'">Delete</button></div>':'')+'</div></article>';
 }
@@ -131,6 +133,8 @@ async function loadEvents(){
  $("eventsStatus").textContent=eventCache.length?eventCache.length+" event"+(eventCache.length===1?"":"s")+" shared by the family.":"";
  if(!eventCache.length){$("featuredEvent").innerHTML='<div class="empty-state"><i class="fa-regular fa-calendar"></i><strong>No events have been published yet.</strong><br>Family events and their photographs will appear here when an administrator adds them.</div>';$("eventGrid").innerHTML="";return;}
  $("featuredEvent").innerHTML=eventCard(eventCache[0],true);
+ $("featuredEvent").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>startEdit(btn.dataset.edit)));
+ $("featuredEvent").querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteEvent(btn.dataset.delete)));
  $("eventGrid").innerHTML=eventCache.slice(1).map(item=>eventCard(item)).join("");
  $("eventGrid").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>startEdit(btn.dataset.edit)));
  $("eventGrid").querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteEvent(btn.dataset.delete)));
