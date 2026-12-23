@@ -111,7 +111,7 @@ body{background:#f4f1ea;color:#1b1b1b;font-family:Arial,Helvetica,sans-serif}
 .event-card img{height:260px;filter:saturate(.82)}
 .event-card-body{padding:24px 24px 26px}
 .event-card h3{font:500 25px/1.2 Georgia,"Times New Roman",serif;color:#1b1b1b;margin:5px 0 10px}
-.event-card p{font:14px/1.8 Arial,sans-serif;color:#6b665d}
+.event-card p{font:14px/1.8 Arial,sans-serif;color:#6b665d}.read-event{display:inline-flex;align-items:center;gap:9px;margin-top:auto;padding-top:9px;color:#987943;text-decoration:none;font:700 10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}.read-event:hover{color:#171717}.event-card-body{min-height:260px}
 .empty-state{padding:70px 25px;background:#fffefa;border:1px solid #ded5c4;border-radius:2px;color:#777}
 .admin-tools{max-width:none;margin:82px 0 0;padding:38px clamp(22px,4vw,52px);border:1px solid #4d4638;border-radius:2px;background:linear-gradient(125deg,#111,#24211b);box-shadow:0 20px 55px rgba(0,0,0,.12)}
 .admin-tools h2{font:500 31px Georgia,"Times New Roman",serif;color:#e4c88f}
@@ -131,7 +131,7 @@ body{background:#f4f1ea;color:#1b1b1b;font-family:Arial,Helvetica,sans-serif}
 html[lang="ur"] .site-header{text-align:right}
 html[lang="ur"] .top-links{justify-content:flex-start}
 html[lang="ur"] .site-header p,html[lang="ur"] .event-description,html[lang="ur"] .event-card p{line-height:2.3}
-html[lang="ur"] .event-title,html[lang="ur"] .event-card h3{line-height:1.8}
+html[lang="ur"] .event-title,html[lang="ur"] .event-card h3{line-height:1.8}html[lang="ur"] .read-event{font-family:"Noto Nastaliq Urdu",serif;font-size:12px;text-transform:none}
 
 </style>
 </head>
@@ -192,7 +192,7 @@ function eventCard(item,featured=false){
  if(featured){
   return '<article class="featured">'+(image?'<img class="featured-image" src="'+escapeText(image)+'" alt="'+title+'" loading="lazy">':'<div class="featured-image" aria-label="No event photograph"></div>')+'<div class="featured-copy"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date+'</span>'+(location?'<span><i class="fa-solid fa-location-dot"></i> '+location+'</span>':'')+'</div><h3 class="event-title">'+title+'</h3><div class="event-description">'+description+'</div>'+(isAdmin?'<div class="admin-event-actions"><button class="action-btn" type="button" data-edit="'+escapeText(item.id)+'">Edit</button><button class="action-btn danger" type="button" data-delete="'+escapeText(item.id)+'">Delete</button></div>':'')+'</div></article>';
  }
- return '<article class="event-card">'+(image?'<img src="'+escapeText(image)+'" alt="'+title+'" loading="lazy">':'')+'<div class="event-card-body"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date+'</span>'+(location?'<span><i class="fa-solid fa-location-dot"></i> '+location+'</span>':'')+'</div><h3>'+title+'</h3><p>'+description+'</p>'+(isAdmin?'<div class="admin-event-actions"><button class="action-btn" type="button" data-edit="'+escapeText(item.id)+'">Edit</button><button class="action-btn danger" type="button" data-delete="'+escapeText(item.id)+'">Delete</button></div>':'')+'</div></article>';
+ return '<article class="event-card">'+(image?'<img src="'+escapeText(image)+'" alt="'+title+'" loading="lazy">':'')+'<div class="event-card-body"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date+'</span>'+(location?'<span><i class="fa-solid fa-location-dot"></i> '+location+'</span>':'')+'</div><h3>'+title+'</h3><p>'+description.slice(0,170)+(description.length>170?'…':'')+'</p><a class="read-event" href="event-detail.html?id='+encodeURIComponent(item.id)+'"><span class="lang-en">Read event</span><span class="lang-ur">تقریب کی تفصیل</span> <i class="fa-solid fa-arrow-right"></i></a>'+(isAdmin?'<div class="admin-event-actions"><button class="action-btn" type="button" data-edit="'+escapeText(item.id)+'">Edit</button><button class="action-btn danger" type="button" data-delete="'+escapeText(item.id)+'">Delete</button></div>':'')+'</div></article>';
 }
 function renderFeaturedSlide(){
  if(!eventCache.length)return;
@@ -224,7 +224,7 @@ async function loadEvents(){
  if(!eventCache.length){if(slideTimer)clearInterval(slideTimer);slideTimer=null;$("featuredEvent").innerHTML='<div class="empty-state"><i class="fa-regular fa-calendar"></i><strong>No events have been published yet.</strong><br>Family events and their photographs will appear here when an administrator adds them.</div>';$("eventGrid").innerHTML="";return;}
  renderFeaturedSlide();
  restartSlideshow();
- $("eventGrid").innerHTML=eventCache.slice(1).map(item=>eventCard(item)).join("");
+ $("eventGrid").innerHTML=eventCache.map(item=>eventCard(item)).join("");
  $("eventGrid").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>startEdit(btn.dataset.edit)));
  $("eventGrid").querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteEvent(btn.dataset.delete)));
 }
