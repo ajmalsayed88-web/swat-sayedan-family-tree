@@ -749,15 +749,15 @@ function printFamilyTree(orientation) {
 
   const previous = {
     zoom: treeCanvas.style.zoom,
-    width: treeCanvas.style.width,
-    height: treeCanvas.style.height,
+    canvasWidth: treeCanvas.style.width,
+    canvasHeight: treeCanvas.style.height,
     overflow: treeCanvas.style.overflow,
     transform: root.style.transform,
     transformOrigin: root.style.transformOrigin,
     left: root.style.left,
     top: root.style.top,
     position: root.style.position,
-    width: root.style.width,
+    rootWidth: root.style.width,
     maxWidth: root.style.maxWidth,
     margin: root.style.margin
   };
@@ -796,8 +796,8 @@ function printFamilyTree(orientation) {
 
     window.addEventListener("afterprint", function() {
       treeCanvas.style.zoom = previous.zoom;
-      treeCanvas.style.width = previous.width;
-      treeCanvas.style.height = previous.height;
+      treeCanvas.style.width = previous.canvasWidth;
+      treeCanvas.style.height = previous.canvasHeight;
       treeCanvas.style.overflow = previous.overflow;
       treeCanvas.style.removeProperty("--print-tree-width");
       root.style.transform = previous.transform;
@@ -805,7 +805,7 @@ function printFamilyTree(orientation) {
       root.style.left = previous.left;
       root.style.top = previous.top;
       root.style.position = previous.position;
-      root.style.width = previous.width;
+      root.style.width = previous.rootWidth;
       root.style.maxWidth = previous.maxWidth;
       root.style.margin = previous.margin;
       document.body.classList.remove("print-portrait", "print-landscape");
