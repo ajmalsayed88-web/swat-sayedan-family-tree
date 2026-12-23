@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manglor Sayedan Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#211d17;--muted:#655d50;--gold:#b58a36;--gold-light:#e7d5a9;--cream:#fbf5e8;--paper:#fffdf7;--line:#e3d2aa;--shadow:0 8px 24px rgba(47,37,20,.09)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f8efd9,#fffaf0 45%,#f4e7c9);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input,textarea{font:inherit}
+.site-header{padding:24px 18px 20px;text-align:center;background:linear-gradient(135deg,#fff9eb,#f0dfb9);border-bottom:2px solid var(--gold-light)}
+.site-header h1{font-size:clamp(30px,5vw,48px);margin:0;color:#211b12}
+.site-header p{margin:8px auto 0;max-width:760px;color:var(--muted);font-style:italic;line-height:1.6}
+.top-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.top-links a{color:#fff8e9;background:#211d17;text-decoration:none;border:1px solid var(--gold);border-radius:24px;padding:9px 16px;font:600 13px Arial,sans-serif}
+.page-wrap{width:min(1240px,calc(100% - 32px));margin:26px auto 46px}
+.section-title{display:flex;align-items:center;gap:14px;margin:0 0 22px;text-align:center}
+.section-title:before,.section-title:after{content:"";height:1px;background:var(--gold);flex:1}
+.section-title span{display:inline-block;padding:10px 28px;border-radius:28px;background:#211d17;color:#fff8e9;border:2px solid var(--gold);font-size:clamp(20px,3vw,28px)}
+#eventsStatus{margin:0 0 16px;text-align:center;color:var(--muted);font:14px Arial,sans-serif}
+.featured{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.9fr);gap:18px;padding:12px;background:rgba(255,253,247,.8);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.featured-image{width:100%;height:390px;object-fit:cover;border-radius:11px;background:#eee2c7;display:block}
+.featured-copy{padding:18px 16px;align-self:center}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;color:#72551f;font:600 13px Arial,sans-serif}
+.meta span{background:#f3e5c2;border:1px solid #e4d0a0;border-radius:20px;padding:8px 11px}
+.event-title{font-size:clamp(23px,3vw,32px);line-height:1.25;margin:0 0 14px}
+.event-description{font-size:16px;line-height:1.8;color:#413a30;white-space:pre-wrap;overflow-wrap:anywhere}
+.event-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.event-card{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.event-card img{width:100%;height:205px;object-fit:cover;background:#eee2c7}
+.event-card-body{padding:14px;display:flex;flex:1;flex-direction:column}
+.event-card h3{font-size:20px;line-height:1.3;margin:0 0 9px}
+.event-card p{font-size:14px;line-height:1.65;color:#51493d;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+.event-card .meta{font-size:11px;margin:0}
+.empty-state{padding:34px 18px;text-align:center;background:rgba(255,253,247,.75);border:1px dashed var(--gold);border-radius:14px;color:var(--muted);line-height:1.7}
+.empty-state i{display:block;font-size:36px;color:var(--gold);margin-bottom:12px}
+.admin-tools{margin:34px auto 0;padding:20px;background:#211d17;color:#fff8e9;border:2px solid var(--gold);border-radius:16px;box-shadow:var(--shadow);max-width:900px}
+.admin-tools h2{margin:0 0 8px;color:#f1d89e;font-size:23px}
+.admin-tools>p{color:#e6dcc7;line-height:1.6}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.admin-form label{display:block;color:#f4e7c9;font:600 12px Arial,sans-serif;margin-bottom:6px}
+.admin-form input,.admin-form textarea{width:100%;padding:12px;border:1px solid #c9ad6b;border-radius:8px;background:#fffdf7;color:#211d17}
+.admin-form textarea{min-height:130px;resize:vertical}
+.admin-form .wide{grid-column:1/-1}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+.action-btn{width:auto;border:1px solid var(--gold);border-radius:8px;padding:11px 16px;background:#e4c77e;color:#211d17;font-weight:700;cursor:pointer}
+.action-btn.secondary{background:transparent;color:#fff8e9}
+.action-btn.danger{background:#7f2922;color:white;border-color:#b66b5e}
+#adminStatus{min-height:20px;color:#f1d89e;font:13px Arial,sans-serif}
+#adminLoginBox{max-width:430px}
+#adminLoginBox input{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid var(--gold-light)}
+.admin-event-actions{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+.admin-event-actions button{flex:1}
+.hidden{display:none!important}
+.footer{padding:22px 15px;text-align:center;border-top:1px solid var(--gold);background:#f0dfb9;color:#302719;font-weight:700}
+@media(max-width:850px){.featured{grid-template-columns:1fr}.featured-image{height:330px}.event-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.page-wrap{width:calc(100% - 20px);margin-top:16px}.featured-image{height:240px}.featured-copy{padding:12px 8px}.event-cards{grid-template-columns:1fr}.event-card img{height:220px}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.site-header{padding-top:20px}.section-title span{padding:9px 14px}}
+html[lang="ur"] body{font-family:"Noto Nastaliq Urdu",serif}
+html[lang="ur"] .site-header p,html[lang="ur"] .event-description,html[lang="ur"] .event-card p{line-height:2.2}
+html[lang="ur"] .admin-tools,html[lang="ur"] .admin-tools input,html[lang="ur"] .admin-tools textarea{font-family:"Noto Nastaliq Urdu",serif}
+</style>
+</head>
+<body>
+<header class="site-header">
+<h1><span class="lang-en">Manglor Sayedan Events</span><span class="lang-ur">منگلور سادات کی تقریبات</span></h1>
+<p><span class="lang-en">Celebrating our family gatherings, community occasions, and the memories we preserve together.</span><span class="lang-ur">اپنے خاندانی اجتماعات، تقریبات اور مشترکہ یادوں کو محفوظ رکھنے کا خوبصورت ذریعہ۔</span></p>
+<div class="top-links"><a href="index.html"><i class="fa-solid fa-house"></i> Home</a><a href="family-tree.html"><i class="fa-solid fa-sitemap"></i> Family Tree</a><a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Heritage</a></div>
+</header>
+<main class="page-wrap">
+<h2 class="section-title"><span>Featured Event</span></h2>
+<div id="eventsStatus" role="status" aria-live="polite">Loading family events...</div>
+<div id="featuredEvent"></div>
+<h2 class="section-title" style="margin-top:34px"><span>Previous Events</span></h2>
+<div id="eventGrid" class="event-cards"></div>
+<section class="admin-tools">
+<h2><i class="fa-solid fa-calendar-plus"></i> Event Management</h2>
+<p>Administrators can publish an event with its photograph, date, location and full description. Sign in with your existing website administrator account.</p>
+<div id="adminLoginBox">
+<input id="adminEmail" type="email" placeholder="Administrator email" autocomplete="username">
+<input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password">
+<div class="admin-actions"><button class="action-btn" id="loginButton" type="button">Administrator Login</button></div>
+</div>
+<div id="adminEditor" class="hidden">
+<form id="eventForm" class="admin-form">
+<input id="eventId" type="hidden">
+<div><label for="eventTitle">Event title *</label><input id="eventTitle" maxlength="160" required></div>
+<div><label for="eventDate">Event date *</label><input id="eventDate" type="date" required></div>
+<div><label for="eventLocation">Location</label><input id="eventLocation" maxlength="160" placeholder="Manglor"></div>
+<div><label for="eventPhoto">Event photograph (JPG, PNG or WEBP; max 5 MB)</label><input id="eventPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div>
+<div class="wide"><label for="eventDescription">Description *</label><textarea id="eventDescription" maxlength="12000" required placeholder="Write the event story and details..."></textarea></div>
+<div class="wide admin-actions"><button class="action-btn" id="saveEventButton" type="submit">Publish Event</button><button class="action-btn secondary hidden" id="cancelEditButton" type="button">Cancel Edit</button><button class="action-btn secondary" id="logoutButton" type="button">Logout</button></div>
+</form>
+</div>
+<p id="adminStatus" role="status" aria-live="polite"></p>
+</section>
+</main>
+<footer class="footer">© 2026 Ajmal Sayed — Copyright &amp; Ownership</footer>
+<script>
+const SUPABASE_URL="https://mkpgibnfftqihoztpnhy.supabase.co";
+const SUPABASE_KEY="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let isAdmin=false;
+let eventCache=[];
+const $=id=>document.getElementById(id);
+function escapeText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function publicImage(path){return db.storage.from("family-gallery").getPublicUrl(path).data.publicUrl;}
+function formatDate(value){if(!value)return "";const d=new Date(value+"T00:00:00");return Number.isNaN(d.getTime())?value:d.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});}
+function eventCard(item,featured=false){
+ const image=item.image_path?publicImage(item.image_path):"";
+ const title=escapeText(item.title);
+ const description=escapeText(item.description);
+ const date=escapeText(formatDate(item.event_date));
+ const location=escapeText(item.location||"");
+ if(featured){
+  return '<article class="featured">'+(image?'<img class="featured-image" src="'+escapeText(image)+'" alt="'+title+'" loading="lazy">':'<div class="featured-image" aria-label="No event photograph"></div>')+'<div class="featured-copy"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date+'</span>'+(location?'<span><i class="fa-solid fa-location-dot"></i> '+location+'</span>':'')+'</div><h3 class="event-title">'+title+'</h3><div class="event-description">'+description+'</div></div></article>';
+ }
+ return '<article class="event-card">'+(image?'<img src="'+escapeText(image)+'" alt="'+title+'" loading="lazy">':'')+'<div class="event-card-body"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date+'</span>'+(location?'<span><i class="fa-solid fa-location-dot"></i> '+location+'</span>':'')+'</div><h3>'+title+'</h3><p>'+description+'</p>'+(isAdmin?'<div class="admin-event-actions"><button class="action-btn" type="button" data-edit="'+escapeText(item.id)+'">Edit</button><button class="action-btn danger" type="button" data-delete="'+escapeText(item.id)+'">Delete</button></div>':'')+'</div></article>';
+}
+async function loadEvents(){
+ $("eventsStatus").textContent="Loading family events...";
+ const {data,error}=await db.from("family_events").select("*").order("event_date",{ascending:false}).order("created_at",{ascending:false});
+ if(error){$("eventsStatus").textContent="Events are not available yet. The Events database setup must be completed in Supabase. ("+error.message+")";$("featuredEvent").innerHTML="";$("eventGrid").innerHTML="";return;}
+ eventCache=data||[];
+ $("eventsStatus").textContent=eventCache.length?eventCache.length+" event"+(eventCache.length===1?"":"s")+" shared by the family.":"";
+ if(!eventCache.length){$("featuredEvent").innerHTML='<div class="empty-state"><i class="fa-regular fa-calendar"></i><strong>No events have been published yet.</strong><br>Family events and their photographs will appear here when an administrator adds them.</div>';$("eventGrid").innerHTML="";return;}
+ $("featuredEvent").innerHTML=eventCard(eventCache[0],true);
+ $("eventGrid").innerHTML=eventCache.slice(1).map(item=>eventCard(item)).join("");
+ $("eventGrid").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>startEdit(btn.dataset.edit)));
+ $("eventGrid").querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteEvent(btn.dataset.delete)));
+}
+async function checkAdmin(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){isAdmin=false;$("adminLoginBox").classList.remove("hidden");$("adminEditor").classList.add("hidden");return;}
+ const {data,error}=await db.from("family_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
+ if(error){$("adminStatus").textContent="Admin check failed: "+error.message;return;}
+ isAdmin=!!data;
+ $("adminLoginBox").classList.toggle("hidden",isAdmin);
+ $("adminEditor").classList.toggle("hidden",!isAdmin);
+ if(isAdmin){$("adminStatus").textContent="Administrator signed in.";await loadEvents();}
+}
+$("loginButton").addEventListener("click",async()=>{
+ $("adminStatus").textContent="Signing in...";
+ const {error}=await db.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+ if(error){$("adminStatus").textContent="Login failed: "+error.message;return;}
+ await checkAdmin();
+});
+$("logoutButton").addEventListener("click",async()=>{await db.auth.signOut();isAdmin=false;resetForm();await checkAdmin();$("adminStatus").textContent="Signed out.";});
+function resetForm(){
+ $("eventForm").reset();$("eventId").value="";$("saveEventButton").textContent="Publish Event";$("cancelEditButton").classList.add("hidden");
+}
+$("cancelEditButton").addEventListener("click",resetForm);
+function startEdit(id){
+ if(!isAdmin)return;
+ const item=eventCache.find(event=>String(event.id)===String(id));if(!item)return;
+ $("eventId").value=item.id;$("eventTitle").value=item.title||"";$("eventDate").value=item.event_date||"";$("eventLocation").value=item.location||"";$("eventDescription").value=item.description||"";
+ $("saveEventButton").textContent="Save Changes";$("cancelEditButton").classList.remove("hidden");
+ $("eventForm").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("eventForm").addEventListener("submit",async event=>{
+ event.preventDefault();if(!isAdmin)return;
+ const title=$("eventTitle").value.trim(),event_date=$("eventDate").value,location=$("eventLocation").value.trim(),description=$("eventDescription").value.trim(),file=$("eventPhoto").files[0],id=$("eventId").value;
+ if(!title||!event_date||!description){$("adminStatus").textContent="Please complete the title, date and description.";return;}
+ if(file&&(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)){$("adminStatus").textContent="Choose a JPG, PNG or WEBP image smaller than 5 MB.";return;}
+ $("saveEventButton").disabled=true;$("adminStatus").textContent="Saving event...";
+ let image_path=null;
+ if(file){
+  image_path="events/"+Date.now()+"-"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const {error}=await db.storage.from("family-gallery").upload(image_path,file);
+  if(error){$("adminStatus").textContent="Photo upload failed: "+error.message;$("saveEventButton").disabled=false;return;}
+ }
+ const payload={title,event_date,location,description};
+ if(image_path)payload.image_path=image_path;
+ let query;
+ if(id)query=db.from("family_events").update(payload).eq("id",id);
+ else{
+  const {data:{session}}=await db.auth.getSession();
+  payload.created_by=session?.user?.id||null;
+  query=db.from("family_events").insert(payload);
+ }
+ const {error}=await query;
+ if(error){
+  if(image_path)await db.storage.from("family-gallery").remove([image_path]);
+  $("adminStatus").textContent="Could not save event: "+error.message;$("saveEventButton").disabled=false;return;
+ }
+ const oldItem=id?eventCache.find(item=>String(item.id)===String(id)):null;
+ if(oldItem&&image_path&&oldItem.image_path)await db.storage.from("family-gallery").remove([oldItem.image_path]);
+ $("adminStatus").textContent="Event saved successfully.";
+ $("saveEventButton").disabled=false;resetForm();await loadEvents();
+});
+async function deleteEvent(id){
+ if(!isAdmin||!confirm("Delete this event?"))return;
+ const item=eventCache.find(event=>String(event.id)===String(id));
+ const {error}=await db.from("family_events").delete().eq("id",id);
+ if(error){$("adminStatus").textContent="Delete failed: "+error.message;return;}
+ if(item?.image_path)await db.storage.from("family-gallery").remove([item.image_path]);
+ $("adminStatus").textContent="Event deleted.";await loadEvents();
+}
+db.auth.onAuthStateChange(()=>{setTimeout(checkAdmin,0);});
+checkAdmin();
+loadEvents();
+</script>
+</body>
+</html>
