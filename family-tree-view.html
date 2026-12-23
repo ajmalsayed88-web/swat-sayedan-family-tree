@@ -385,11 +385,43 @@ button:hover { background:var(--dark); }
 
   #treeArea .tree-root {
     display: flex !important;
-    justify-content: flex-start !important;
-    width: max-content !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    width: var(--print-tree-width, 1084px) !important;
     min-width: 0 !important;
+    max-width: var(--print-tree-width, 1084px) !important;
+    margin: 0 auto !important;
     break-inside: auto !important;
     page-break-inside: auto !important;
+  }
+
+  #treeArea .children-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    max-width: var(--print-tree-width, 1084px) !important;
+    gap: 12px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #treeArea .person-branch {
+    flex: 0 0 190px !important;
+    width: 190px !important;
+    min-width: 190px !important;
+    max-width: 190px !important;
+  }
+
+  #treeArea .person-card {
+    box-sizing: border-box !important;
+    width: 190px !important;
+    min-width: 190px !important;
+    max-width: 190px !important;
   }
 
   .person-branch,
@@ -707,91 +739,80 @@ function printFamilyTree(orientation) {
   }
 
   const root = treeCanvas.querySelector(".tree-root");
-  if (!root) return;
+  if (!root || !root.querySelector(".person-card")) return;
 
-  const cards = Array.from(root.querySelectorAll(".person-card"));
-  if (!cards.length) return;
+  const pageWidthMm = orientation === "landscape" ? 287 : 200;
+  const pageHeightMm = orientation === "landscape" ? 200 : 287;
+  const pxPerMm = 96 / 25.4;
+  const availableWidth = pageWidthMm * pxPerMm;
+  const availableHeight = (pageHeightMm - 15) * pxPerMm;
 
-  const old = {
+  const previous = {
     zoom: treeCanvas.style.zoom,
     width: treeCanvas.style.width,
     height: treeCanvas.style.height,
     overflow: treeCanvas.style.overflow,
-    left: root.style.left,
-    top: root.style.top,
     transform: root.style.transform,
     transformOrigin: root.style.transformOrigin,
+    left: root.style.left,
+    top: root.style.top,
     position: root.style.position,
-    rootWidth: root.style.width,
+    width: root.style.width,
+    maxWidth: root.style.maxWidth,
     margin: root.style.margin
   };
 
-  /* Reset screen-only zoom and offsets before measuring the full tree. */
+  /* Reflow sibling branches into additional rows before any scaling. */
   treeCanvas.style.zoom = "1";
   treeCanvas.style.overflow = "visible";
+  treeCanvas.style.width = availableWidth + "px";
+  treeCanvas.style.height = "auto";
+  treeCanvas.style.setProperty("--print-tree-width", availableWidth + "px");
+  root.style.position = "relative";
   root.style.left = "0";
   root.style.top = "0";
+  root.style.width = availableWidth + "px";
+  root.style.maxWidth = availableWidth + "px";
+  root.style.margin = "0 auto";
   root.style.transform = "none";
-  root.style.transformOrigin = "top left";
-  root.style.position = "relative";
-  root.style.width = "max-content";
-  root.style.margin = "0";
-
-  const rootRect = root.getBoundingClientRect();
-  const cardRects = cards.map(card => card.getBoundingClientRect());
-  const rightEdge = Math.max(rootRect.right, ...cardRects.map(rect => rect.right));
-  const bottomEdge = Math.max(rootRect.bottom, ...cardRects.map(rect => rect.bottom));
-  const treeWidth = Math.max(root.offsetWidth, root.scrollWidth, rightEdge - rootRect.left);
-  const treeHeight = Math.max(root.offsetHeight, root.scrollHeight, bottomEdge - rootRect.top);
-
-  if (!(treeWidth > 0) || !(treeHeight > 0)) {
-    alert("The family tree could not be measured for printing.");
-    return;
-  }
-
-  /* Printable A4 area using the existing 5 mm page margins. */
-  const pageWidth = orientation === "landscape" ? 287 : 200;
-  const pageHeight = orientation === "landscape" ? 200 : 287;
-  const availableWidth = pageWidth * 96 / 25.4;
-  const availableHeight = (pageHeight - 15) * 96 / 25.4;
-
-  /* Scale once, uniformly, to fit both the full width and full height. */
-  const scale = Math.min(
-    availableWidth / treeWidth,
-    availableHeight / treeHeight,
-    1
-  );
-  const scaledWidth = treeWidth * scale;
-  const scaledHeight = treeHeight * scale;
-
-  /* Center from the tree's own measured origin, not viewport coordinates. */
-  root.style.left = ((availableWidth - scaledWidth) / (2 * scale)) + "px";
-  root.style.top = ((availableHeight - scaledHeight) / (2 * scale)) + "px";
-  root.style.transform = "scale(" + scale + ")";
-  root.style.transformOrigin = "top left";
-
-  treeCanvas.style.width = availableWidth + "px";
-  treeCanvas.style.height = availableHeight + "px";
+  root.style.transformOrigin = "center top";
 
   document.body.classList.remove("print-portrait", "print-landscape");
   document.body.classList.add("print-" + orientation);
 
-  window.addEventListener("afterprint", function() {
-    treeCanvas.style.zoom = old.zoom;
-    treeCanvas.style.width = old.width;
-    treeCanvas.style.height = old.height;
-    treeCanvas.style.overflow = old.overflow;
-    root.style.left = old.left;
-    root.style.top = old.top;
-    root.style.transform = old.transform;
-    root.style.transformOrigin = old.transformOrigin;
-    root.style.position = old.position;
-    root.style.width = old.rootWidth;
-    root.style.margin = old.margin;
-    document.body.classList.remove("print-portrait", "print-landscape");
-  }, { once: true });
+  /* Allow the browser to calculate the wrapped layout before measuring it. */
+  requestAnimationFrame(function() {
+    const treeHeight = Math.max(root.scrollHeight, root.offsetHeight, root.getBoundingClientRect().height);
+    if (!(treeHeight > 0)) {
+      alert("The family tree could not be measured for printing.");
+      return;
+    }
 
-  window.print();
+    /* Preserve original card and font sizes; scale only if reflow still cannot fit. */
+    const scale = Math.min(1, availableHeight / treeHeight);
+    root.style.transform = "scale(" + scale + ")";
+    root.style.transformOrigin = "center top";
+    treeCanvas.style.height = (treeHeight * scale) + "px";
+
+    window.addEventListener("afterprint", function() {
+      treeCanvas.style.zoom = previous.zoom;
+      treeCanvas.style.width = previous.width;
+      treeCanvas.style.height = previous.height;
+      treeCanvas.style.overflow = previous.overflow;
+      treeCanvas.style.removeProperty("--print-tree-width");
+      root.style.transform = previous.transform;
+      root.style.transformOrigin = previous.transformOrigin;
+      root.style.left = previous.left;
+      root.style.top = previous.top;
+      root.style.position = previous.position;
+      root.style.width = previous.width;
+      root.style.maxWidth = previous.maxWidth;
+      root.style.margin = previous.margin;
+      document.body.classList.remove("print-portrait", "print-landscape");
+    }, { once: true });
+
+    window.print();
+  });
 }
 
 function say(message) {
