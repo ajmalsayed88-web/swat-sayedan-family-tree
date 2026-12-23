@@ -6765,37 +6765,26 @@ html.articles-mode .community-article-composer-close{position:absolute!important
           <i class="fa-solid fa-arrow-up-right-from-square heritage-discover-arrow" aria-hidden="true"></i>
         </a>
       </div>
-      <div class="home-stats">
-      
-        <div class="stat-card">
-          <svg class="stat-icon" viewBox="0 0 24 24" fill="none">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
-            <circle cx="10" cy="7" r="4" stroke="white" stroke-width="1.7"/>
-            <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
-          <strong id="totalMembers">0</strong>
-          <span>Total Members</span>
+      <section class="home-stats heritage-stats-graph" aria-label="Family statistics graph">
+        <div class="heritage-stats-heading">
+          <span class="lang-en">OUR FAMILY AT A GLANCE</span>
+          <span class="lang-ur">ہمارے خاندان کے اعداد و شمار</span>
+          <small class="lang-en">Live family-tree statistics</small>
+          <small class="lang-ur">خاندانی شجرے کے تازہ اعداد و شمار</small>
         </div>
-      
-        <div class="stat-card">
-          <svg class="stat-icon" viewBox="0 0 24 24" fill="none">
-            <path d="M12 22V11M12 16l-4-3M12 14l4-3" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M12 2 7 8h10L12 2ZM12 7l-7 7h14L12 7Z" stroke="white" stroke-width="1.7" stroke-linejoin="round"/>
-            <path d="M8 22h8" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
-          <strong id="totalGenerations">0</strong>
-          <span>Generations</span>
+        <div class="heritage-stat-row">
+          <div class="heritage-stat-label"><span class="lang-en">Total Members</span><span class="lang-ur">کل افراد</span><strong id="totalMembers">0</strong></div>
+          <div class="heritage-stat-track"><span id="totalMembersBar" class="heritage-stat-fill"></span></div>
         </div>
-      
-        <div class="stat-card">
-          <svg class="stat-icon" viewBox="0 0 24 24" fill="none">
-            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" stroke="white" stroke-width="1.7" stroke-linejoin="round"/>
-            <path d="m9 12 2 2 4-4" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <strong id="connectedMembers">0</strong>
-          <span>Family Roots</span>
+        <div class="heritage-stat-row">
+          <div class="heritage-stat-label"><span class="lang-en">Generations</span><span class="lang-ur">نسلیں</span><strong id="totalGenerations">0</strong></div>
+          <div class="heritage-stat-track"><span id="totalGenerationsBar" class="heritage-stat-fill"></span></div>
         </div>
-      </div>
+        <div class="heritage-stat-row">
+          <div class="heritage-stat-label"><span class="lang-en">Family Roots</span><span class="lang-ur">خاندانی شاخیں</span><strong id="connectedMembers">0</strong></div>
+          <div class="heritage-stat-track"><span id="connectedMembersBar" class="heritage-stat-fill"></span></div>
+        </div>
+      </section>
 
       <p class="heritage-footnote"><span class="lang-en">HONOURING OUR PAST · CONNECTING OUR PRESENT · INSPIRING OUR FUTURE</span><span class="lang-ur">ماضی کا احترام · حال کا رشتہ · مستقبل کی پہچان</span></p>
       <p class="heritage-photo-credit"><span class="lang-en">Photograph: <a href="https://commons.wikimedia.org/wiki/File:Enroute_to_Janabad_-_Swat.jpg" target="_blank" rel="noopener">Pancontinental / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></span><span class="lang-ur">تصویر: Pancontinental / Wikimedia Commons · CC BY-SA 3.0</span></p>
@@ -7443,42 +7432,43 @@ function updateHomeStats(){
  const total=document.getElementById("totalMembers");
  const generations=document.getElementById("totalGenerations");
  const connectedCount=document.getElementById("connectedMembers");
-
  if(!total||!generations||!connectedCount)return;
 
  total.textContent=members.length;
-
  const root=members.find(m=>
   String(m.name).trim().toLowerCase()==="peer baba"
  );
-
- if(!root){
-  generations.textContent="0";
-  connectedCount.textContent="0";
-  return;
- }
-
- const connected=getConnectedIds(root);
- connectedCount.textContent=connected.size;
-
+ let connectedSize=0;
  let maxDepth=0;
 
- function countDepth(member,depth,path){
-  maxDepth=Math.max(maxDepth,depth);
-
-  const key=String(member.id);
-  if(path.has(key))return;
-
-  const nextPath=new Set(path);
-  nextPath.add(key);
-
-  getChildren(member.id).forEach(child=>{
-   countDepth(child,depth+1,nextPath);
-  });
+ if(root){
+  const connected=getConnectedIds(root);
+  connectedSize=connected.size;
+  function countDepth(member,depth,path){
+   maxDepth=Math.max(maxDepth,depth);
+   const key=String(member.id);
+   if(path.has(key))return;
+   const nextPath=new Set(path);
+   nextPath.add(key);
+   getChildren(member.id).forEach(child=>{
+    countDepth(child,depth+1,nextPath);
+   });
+  }
+  countDepth(root,1,new Set());
  }
-
- countDepth(root,1,new Set());
  generations.textContent=maxDepth;
+ connectedCount.textContent=connectedSize;
+
+ const values=[
+  ["totalMembersBar",members.length],
+  ["totalGenerationsBar",maxDepth],
+  ["connectedMembersBar",connectedSize]
+ ];
+ const maxValue=Math.max(1,...values.map(item=>item[1]));
+ values.forEach(([id,value])=>{
+  const bar=document.getElementById(id);
+  if(bar)bar.style.width=(value===0?0:Math.max(4,(value/maxValue)*100))+"%";
+ });
 }
     function toggleRecentlyAddedMembers(){
  const list=document.getElementById("recentMembersList");
@@ -10743,6 +10733,69 @@ html[lang="ur"] .heritage-showcase .heritage-discover-grid .heritage-discover-ca
   .heritage-showcase .heritage-discover-grid .heritage-discover-card,
   .heritage-showcase .heritage-discover-grid .heritage-discover-arrow{transition:none !important}
 }
+</style>
+
+
+<style id="heritage-showcase-ivory-graph-theme">
+/* Warm, refined showcase palette: ivory, stone, charcoal and muted gold. */
+.heritage-showcase .heritage-discover-grid .heritage-discover-card{
+  border:1px solid rgba(226,211,181,.95) !important;
+  border-top:3px solid #b89553 !important;
+  background:linear-gradient(145deg,rgba(250,247,239,.98),rgba(232,224,207,.97)) !important;
+  color:#30312e !important;
+  box-shadow:0 8px 22px rgba(20,22,19,.16),inset 0 1px 0 #fff !important;
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-card:before{
+  background:linear-gradient(115deg,rgba(184,149,83,.13),transparent 55%) !important;
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-icon{
+  background:linear-gradient(145deg,#e4d4b2,#c6ad7b) !important;
+  border-color:#b99b61 !important;
+  color:#37362f !important;
+  box-shadow:0 4px 12px rgba(55,48,34,.12) !important;
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-copy strong{color:#30312e !important}
+.heritage-showcase .heritage-discover-grid .heritage-discover-copy span{color:#666257 !important}
+.heritage-showcase .heritage-discover-grid .heritage-discover-arrow{color:#927443 !important}
+.heritage-showcase .heritage-discover-grid .heritage-discover-card:hover{
+  background:linear-gradient(145deg,#fffdf8,#e9dfca) !important;
+  border-color:#b89553 !important;
+  box-shadow:0 14px 28px rgba(20,22,19,.20) !important;
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-card:hover .heritage-discover-arrow{color:#6f552d !important}
+
+/* Live horizontal bar graph for family statistics. */
+.heritage-showcase .heritage-stats-graph{
+  display:block !important;
+  width:min(760px,100%) !important;
+  margin:22px auto 8px !important;
+  padding:19px 23px 17px !important;
+  border:1px solid rgba(224,210,181,.95) !important;
+  border-radius:15px !important;
+  background:linear-gradient(135deg,rgba(250,247,239,.97),rgba(235,228,214,.96)) !important;
+  color:#30312e !important;
+  box-shadow:0 9px 25px rgba(0,0,0,.16) !important;
+  backdrop-filter:blur(8px);
+}
+.heritage-stats-heading{margin:0 0 17px;text-align:center;color:#393a35;font:750 12px/1.5 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:1.7px}
+.heritage-stats-heading small{display:block;margin-top:4px;color:#777164;font:500 10px/1.5 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.3px}
+.heritage-stat-row{display:grid;grid-template-columns:minmax(130px,180px) minmax(0,1fr);align-items:center;gap:16px;margin:13px 0}
+.heritage-stat-label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#555247;font:600 12px/1.4 Inter,"Segoe UI",Arial,sans-serif}
+.heritage-stat-label strong{color:#302f2a;font:800 17px/1 Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.heritage-stat-track{height:13px;overflow:hidden;border:1px solid #d8cdb8;border-radius:99px;background:#e3ddcf;box-shadow:inset 0 1px 2px rgba(50,43,30,.08)}
+.heritage-stat-fill{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#9d8351,#d4bd8b);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:width .55s ease}
+html[lang="ur"] .heritage-stats-heading{text-align:center;letter-spacing:0;font-family:"Noto Nastaliq Urdu",serif}
+html[lang="ur"] .heritage-stat-row{direction:rtl}
+html[lang="ur"] .heritage-stat-label{font-family:"Noto Nastaliq Urdu",serif}
+@media(max-width:600px){
+ .heritage-showcase .heritage-stats-graph{padding:15px 12px 13px !important;margin-top:15px !important}
+ .heritage-stats-heading{font-size:10px;letter-spacing:1px}
+ .heritage-stat-row{grid-template-columns:minmax(105px,126px) minmax(0,1fr);gap:9px;margin:12px 0}
+ .heritage-stat-label{font-size:10px}
+ .heritage-stat-label strong{font-size:15px}
+ .heritage-stat-track{height:11px}
+}
+@media(prefers-reduced-motion:reduce){.heritage-stat-fill{transition:none}}
 </style>
 
 </body>
