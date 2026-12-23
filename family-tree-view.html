@@ -709,7 +709,7 @@ function printFamilyTree(orientation) {
   const root = treeCanvas.querySelector(".tree-root");
   if (!root) return;
 
-  const cards = root.querySelectorAll(".person-card");
+  const cards = Array.from(root.querySelectorAll(".person-card"));
   if (!cards.length) return;
 
   const old = {
@@ -724,72 +724,72 @@ function printFamilyTree(orientation) {
     rootWidth: root.style.width
   };
 
+  /* Remove screen zoom and positioning before measuring the real tree. */
   treeCanvas.style.zoom = "1";
-
   root.style.left = "0";
   root.style.top = "0";
   root.style.transform = "none";
+  root.style.transformOrigin = "top left";
   root.style.position = "relative";
   root.style.width = "max-content";
 
-  // Measure the complete tree, not just the visible cards.
-  const treeWidth = Math.max(root.scrollWidth, root.offsetWidth);
-  const treeHeight = Math.max(root.scrollHeight, root.offsetHeight);
+  const rootRect = root.getBoundingClientRect();
+  const cardRects = cards.map(card => card.getBoundingClientRect());
 
-  if (!treeWidth || !treeHeight) return;
+  /* Measure the full outer bounds of every card, including far-right branches. */
+  const minX = Math.min(rootRect.left, ...cardRects.map(rect => rect.left));
+  const minY = Math.min(rootRect.top, ...cardRects.map(rect => rect.top));
+  const maxX = Math.max(rootRect.right, ...cardRects.map(rect => rect.right));
+  const maxY = Math.max(rootRect.bottom, ...cardRects.map(rect => rect.bottom));
+  const treeWidth = maxX - minX;
+  const treeHeight = maxY - minY;
 
-  // A4 printable area (5mm page margins).
+  if (!(treeWidth > 0) || !(treeHeight > 0)) {
+    alert("The family tree could not be measured for printing.");
+    return;
+  }
+
+  /* A4 printable area with the existing 5 mm page margins. */
   const pageWidth = orientation === "landscape" ? 287 : 200;
   const pageHeight = orientation === "landscape" ? 200 : 287;
-
   const availableWidth = pageWidth * 96 / 25.4;
   const availableHeight = (pageHeight - 15) * 96 / 25.4;
 
-  // One proportional scale keeps names and cards undistorted.
+  /* Fit the measured complete tree inside both page dimensions. */
   const scale = Math.min(
     availableWidth / treeWidth,
-    availableHeight / treeHeight
+    availableHeight / treeHeight,
+    1
   );
 
-  // Center the complete tree on the page.
   const scaledWidth = treeWidth * scale;
   const scaledHeight = treeHeight * scale;
 
+  /* Offset the measured bounds, then center the whole tree on the sheet. */
   root.style.left =
-    ((availableWidth - scaledWidth) / 2 / scale) + "px";
-
+    ((availableWidth - scaledWidth) / (2 * scale) - (minX - rootRect.left)) + "px";
   root.style.top =
-    ((availableHeight - scaledHeight) / 2 / scale) + "px";
-
+    ((availableHeight - scaledHeight) / (2 * scale) - (minY - rootRect.top)) + "px";
   root.style.transform = "scale(" + scale + ")";
   root.style.transformOrigin = "top left";
 
   treeCanvas.style.width = availableWidth + "px";
   treeCanvas.style.height = availableHeight + "px";
 
-  document.body.classList.remove(
-    "print-portrait",
-    "print-landscape"
-  );
-
+  document.body.classList.remove("print-portrait", "print-landscape");
   document.body.classList.add("print-" + orientation);
 
   window.addEventListener("afterprint", function() {
     treeCanvas.style.zoom = old.zoom;
     treeCanvas.style.width = old.width;
     treeCanvas.style.height = old.height;
-
     root.style.left = old.left;
     root.style.top = old.top;
     root.style.transform = old.transform;
     root.style.transformOrigin = old.transformOrigin;
     root.style.position = old.position;
     root.style.width = old.rootWidth;
-
-    document.body.classList.remove(
-      "print-portrait",
-      "print-landscape"
-    );
+    document.body.classList.remove("print-portrait", "print-landscape");
   }, { once: true });
 
   window.print();
