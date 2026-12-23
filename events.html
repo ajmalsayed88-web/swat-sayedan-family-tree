@@ -133,16 +133,16 @@ html[lang="ur"] .top-links{justify-content:flex-start}
 html[lang="ur"] .site-header p,html[lang="ur"] .event-description,html[lang="ur"] .event-card p{line-height:2.3}
 html[lang="ur"] .event-title,html[lang="ur"] .event-card h3{line-height:1.8}html[lang="ur"] .read-event{font-family:"Noto Nastaliq Urdu",serif;font-size:12px;text-transform:none}
 
-/* Keep the featured photo frame fixed; scale each photo inside it without cropping. */
-.featured{grid-template-rows:420px}
-.featured-image{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;justify-self:stretch;align-self:stretch}
+/* Hard-lock the featured image area; image intrinsic dimensions cannot resize it. */
+.featured{grid-template-rows:minmax(0,420px)!important;overflow:hidden}
+.featured-image{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center;justify-self:stretch;align-self:stretch}
 @media(max-width:850px){
- .featured{grid-template-rows:360px auto}
- .featured-image{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+ .featured{grid-template-rows:minmax(0,360px) auto!important}
+ .featured-image{width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain}
 }
 @media(max-width:580px){
- .featured{grid-template-rows:245px auto}
- .featured-image{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+ .featured{grid-template-rows:minmax(0,245px) auto!important}
+ .featured-image{width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain}
 }
 
 </style>
