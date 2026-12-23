@@ -75,22 +75,80 @@ html[lang="en"] .lang-ur{display:none}html[lang="ur"] .lang-en{display:none}
 html[lang="ur"] body{font-family:"Noto Nastaliq Urdu",serif}
 html[lang="ur"] .site-header p,html[lang="ur"] .event-description,html[lang="ur"] .event-card p{line-height:2.2}
 html[lang="ur"] .admin-tools,html[lang="ur"] .admin-tools input,html[lang="ur"] .admin-tools textarea{font-family:"Noto Nastaliq Urdu",serif}
+
+/* Full-page modern luxury editorial redesign */
+:root{--ink:#171717;--muted:#77736b;--gold:#c7a66a;--gold-soft:#e8d8b7;--cream:#f4f1ea;--paper:#fffefa;--line:#e4dfd5;--shadow:0 24px 70px rgba(0,0,0,.12)}
+body{background:#f4f1ea;color:#1b1b1b;font-family:Arial,Helvetica,sans-serif}
+.site-header{min-height:410px;padding:28px 5vw 74px;text-align:left;background:radial-gradient(ellipse at 75% 25%,rgba(199,166,106,.20),transparent 34%),linear-gradient(110deg,#090909 0%,#171717 58%,#29251e 100%);border:0;display:flex;flex-direction:column;justify-content:center}
+.site-header:before{width:460px;height:460px;left:auto;right:-170px;top:-240px;border:1px solid rgba(199,166,106,.22)}
+.site-header:after{width:310px;height:310px;right:7%;bottom:-245px;border:1px solid rgba(199,166,106,.18)}
+.site-header h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,7vw,82px);letter-spacing:-1.8px;line-height:1.03;max-width:900px;color:#f4ead7}
+.site-header p{margin:22px 0 0;max-width:650px;color:#c9c4bb;font:15px/1.9 Arial,sans-serif}
+.top-links{justify-content:flex-start;margin-top:30px;gap:10px}
+.top-links a{border:1px solid rgba(199,166,106,.45);background:transparent;border-radius:3px;padding:12px 17px;color:#e8d8b7;text-transform:uppercase;letter-spacing:1px;font-size:10px}
+.top-links a:hover{background:#c7a66a;color:#111}
+.page-wrap{width:min(1320px,calc(100% - 56px));margin:62px auto 90px}
+.page-wrap:before{content:"M A N G L O R   S A Y E D A N  /  FAMILY MOMENTS";display:block;margin:0 0 13px;color:#9a8050;font:700 10px Arial,sans-serif;letter-spacing:2.6px}
+.section-title{font:500 clamp(28px,3vw,39px)/1.15 Georgia,"Times New Roman",serif;color:#191919;letter-spacing:-.5px;margin:0 0 25px;gap:15px}
+.section-title:before{content:"";width:28px;height:1px;transform:none;background:var(--gold);flex-basis:28px}
+.section-title:after{background:linear-gradient(90deg,#d6c39d,transparent)}
+#eventsStatus{font:12px Arial,sans-serif;text-transform:uppercase;letter-spacing:1.3px;color:#8a806e}
+.featured{grid-template-columns:minmax(0,1.45fr) minmax(320px,.8fr);border:0;border-radius:3px;background:#111;box-shadow:0 26px 70px rgba(0,0,0,.15);min-height:520px}
+.featured-image{height:100%;min-height:520px;max-height:650px;object-fit:cover;background:#28231b}
+.featured-copy{padding:clamp(30px,4vw,62px);background:#171717;color:#f5efe4}
+.featured-copy:before{left:0;top:11%;bottom:11%;background:linear-gradient(180deg,transparent,#c7a66a,transparent);width:2px}
+.meta{gap:8px;color:#d3b77e;font:700 10px Arial,sans-serif;letter-spacing:1.1px;text-transform:uppercase}
+.meta span{background:rgba(199,166,106,.10);border:1px solid rgba(199,166,106,.25);border-radius:2px;padding:9px 11px}
+.event-title{font:500 clamp(32px,4vw,50px)/1.08 Georgia,"Times New Roman",serif;color:#f5ead7;letter-spacing:-.8px;margin:5px 0 20px}
+.event-description{font:15px/1.95 Arial,sans-serif;color:#c7c1b6}
+.slideshow-controls{margin:20px 0 0;justify-content:flex-start;gap:12px}
+.slide-btn{width:42px;height:42px;border:1px solid #9b7c45;border-radius:2px;background:#171717;color:#e6d2a8}
+.slide-btn:hover{background:#c7a66a;color:#111}
+.slide-count{color:#85795f;font:700 10px Arial,sans-serif;letter-spacing:2px}
+.event-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.event-card{border:0;border-radius:2px;background:#fffefa;box-shadow:0 12px 35px rgba(0,0,0,.07);transition:transform .25s,box-shadow .25s}
+.event-card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(0,0,0,.13)}
+.event-card img{height:260px;filter:saturate(.82)}
+.event-card-body{padding:24px 24px 26px}
+.event-card h3{font:500 25px/1.2 Georgia,"Times New Roman",serif;color:#1b1b1b;margin:5px 0 10px}
+.event-card p{font:14px/1.8 Arial,sans-serif;color:#6b665d}
+.empty-state{padding:70px 25px;background:#fffefa;border:1px solid #ded5c4;border-radius:2px;color:#777}
+.admin-tools{max-width:none;margin:82px 0 0;padding:38px clamp(22px,4vw,52px);border:1px solid #4d4638;border-radius:2px;background:linear-gradient(125deg,#111,#24211b);box-shadow:0 20px 55px rgba(0,0,0,.12)}
+.admin-tools h2{font:500 31px Georgia,"Times New Roman",serif;color:#e4c88f}
+.admin-tools>p{font:14px/1.8 Arial,sans-serif;color:#c3bbaa;max-width:760px}
+.admin-form{gap:18px;margin-top:25px}
+.admin-form label{color:#d9c69e;text-transform:uppercase;letter-spacing:.8px;font-size:10px}
+.admin-form input,.admin-form textarea,#adminLoginBox input{border:1px solid #6f6043;border-radius:2px;background:#f8f5ed;color:#171717;padding:14px}
+.admin-form textarea{min-height:150px}
+.action-btn{border:1px solid #c7a66a;border-radius:2px;background:#c7a66a;color:#151515;padding:13px 21px;text-transform:uppercase;letter-spacing:.7px;font:700 10px Arial,sans-serif}
+.action-btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.action-btn.secondary{background:transparent;color:#e8d8b7}
+.action-btn.danger{background:#7c3028;border-color:#a85c50;color:#fff}
+#adminStatus{font:12px Arial,sans-serif;color:#e8d8b7}
+.footer{background:#101010;color:#c9b17e;border-top:1px solid #9d804b;padding:30px 15px;font:11px Arial,sans-serif;letter-spacing:1px}
+@media(max-width:850px){.site-header{min-height:360px;padding:35px 25px 55px}.featured{grid-template-columns:1fr}.featured-image{min-height:320px;height:360px}.featured-copy{padding:32px}.featured-copy:before{left:28px;right:28px;top:0;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,transparent,#c7a66a,transparent)}.event-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.site-header{min-height:350px;padding:30px 20px 48px}.site-header h1{font-size:43px}.site-header p{font-size:13px}.top-links{gap:7px}.top-links a{font-size:9px;padding:10px 11px}.page-wrap{width:calc(100% - 28px);margin:42px auto 58px}.featured-image{height:245px;min-height:245px}.featured-copy{padding:25px 21px}.event-cards{grid-template-columns:1fr;gap:17px}.event-card img{height:240px}.admin-tools{padding:25px 18px;margin-top:55px}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.section-title{font-size:28px}}
+html[lang="ur"] .site-header{text-align:right}
+html[lang="ur"] .top-links{justify-content:flex-start}
+html[lang="ur"] .site-header p,html[lang="ur"] .event-description,html[lang="ur"] .event-card p{line-height:2.3}
+html[lang="ur"] .event-title,html[lang="ur"] .event-card h3{line-height:1.8}
+
 </style>
 </head>
 <body>
 <header class="site-header">
 <h1><span class="lang-en">Manglor Sayedan Events</span><span class="lang-ur">منگلور سادات کی تقریبات</span></h1>
 <p><span class="lang-en">Celebrating our family gatherings, community occasions, and the memories we preserve together.</span><span class="lang-ur">اپنے خاندانی اجتماعات، تقریبات اور مشترکہ یادوں کو محفوظ رکھنے کا خوبصورت ذریعہ۔</span></p>
-<div class="top-links"><a href="index.html"><i class="fa-solid fa-house"></i> Home</a><a href="family-tree.html"><i class="fa-solid fa-sitemap"></i> Family Tree</a><a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Heritage</a></div>
+<nav class="top-links" aria-label="Main navigation"><a href="index.html"><i class="fa-solid fa-house"></i> Home</a><a href="family-tree.html"><i class="fa-solid fa-sitemap"></i> Family Tree</a><a href="index.html"><i class="fa-solid fa-arrow-left"></i> Heritage</a></nav>
 </header>
 <main class="page-wrap">
-<h2 class="section-title"><span>Featured Event</span></h2>
+<h2 class="section-title"><span>Featured Story</span></h2>
 <div id="eventsStatus" role="status" aria-live="polite">Loading family events...</div>
 <div id="featuredEvent"></div>
-<h2 class="section-title" style="margin-top:34px"><span>Previous Events</span></h2>
+<h2 class="section-title" style="margin-top:64px"><span>From Our Family Archive</span></h2>
 <div id="eventGrid" class="event-cards"></div>
 <section class="admin-tools">
-<h2><i class="fa-solid fa-calendar-plus"></i> Event Management</h2>
+<h2><i class="fa-solid fa-calendar-plus"></i> Event Studio</h2>
 <p>Administrators can publish an event with its photograph, date, location and full description. Sign in with your existing website administrator account.</p>
 <div id="adminLoginBox">
 <input id="adminEmail" type="email" placeholder="Administrator email" autocomplete="username">
