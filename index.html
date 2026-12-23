@@ -10655,5 +10655,95 @@ html[lang="ur"] .family-navigation-section .family-navigation-row .family-explor
 }
 </style>
 
+
+<style id="heritage-showcase-attractive-cards">
+/* Premium styling for the three heritage showcase destination cards only. */
+.heritage-showcase .heritage-discover-grid .heritage-discover-card{
+  position:relative !important;
+  isolation:isolate;
+  min-height:112px !important;
+  padding:18px 17px !important;
+  gap:15px !important;
+  overflow:hidden;
+  border:1px solid rgba(226,205,159,.62) !important;
+  border-top:3px solid #d5b66f !important;
+  border-radius:15px !important;
+  background:linear-gradient(145deg,rgba(39,57,46,.96),rgba(13,35,27,.94)) !important;
+  box-shadow:0 9px 22px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.09) !important;
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease,background .24s ease !important;
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-card:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:linear-gradient(115deg,rgba(226,194,126,.13),transparent 48%);
+  opacity:.7;
+  pointer-events:none;
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-icon{
+  flex:0 0 50px !important;
+  width:50px !important;
+  height:50px !important;
+  border:1px solid rgba(239,215,164,.85) !important;
+  border-radius:14px !important;
+  background:linear-gradient(145deg,#e8d39e,#b79553) !important;
+  color:#243a2e !important;
+  font-size:20px !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-copy strong{
+  margin-bottom:6px !important;
+  color:#fff5dc !important;
+  font-size:15px !important;
+  font-weight:750 !important;
+  line-height:1.4 !important;
+  letter-spacing:.1px;
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-copy span{
+  color:#e2e2d6 !important;
+  font-size:11px !important;
+  line-height:1.6 !important;
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-arrow{
+  color:#e8cf91 !important;
+  font-size:15px !important;
+  transition:transform .22s ease,color .22s ease;
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-card:hover{
+  transform:translateY(-5px) !important;
+  border-color:#f0d99c !important;
+  background:linear-gradient(145deg,rgba(57,75,57,.98),rgba(19,48,36,.98)) !important;
+  box-shadow:0 16px 30px rgba(0,0,0,.30),0 0 0 1px rgba(226,194,126,.15) !important;
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-card:hover .heritage-discover-arrow{
+  transform:translate(3px,-2px);
+  color:#fff0c5 !important;
+}
+.heritage-showcase .heritage-discover-grid .heritage-discover-card:focus-visible{
+  outline:3px solid #f0d99c !important;
+  outline-offset:4px !important;
+}
+html[lang="ur"] .heritage-showcase .heritage-discover-grid .heritage-discover-card{
+  text-align:right;
+}
+@media(max-width:760px){
+  .heritage-showcase .heritage-discover-grid .heritage-discover-card{
+    min-height:88px !important;
+    padding:13px 14px !important;
+  }
+  .heritage-showcase .heritage-discover-grid .heritage-discover-icon{
+    flex-basis:44px !important;
+    width:44px !important;
+    height:44px !important;
+    font-size:18px !important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .heritage-showcase .heritage-discover-grid .heritage-discover-card,
+  .heritage-showcase .heritage-discover-grid .heritage-discover-arrow{transition:none !important}
+}
+</style>
+
 </body>
 </html>
