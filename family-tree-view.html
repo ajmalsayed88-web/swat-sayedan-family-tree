@@ -397,6 +397,35 @@ button:hover { background:var(--dark); }
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
+
+  /* Never clip a long English or Urdu family name in print. */
+  #treeArea .person-card {
+    height: auto !important;
+    min-height: 75px !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+
+  #treeArea .person-name {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    line-height: 1.4 !important;
+    text-overflow: clip !important;
+  }
+
+  #treeArea .person-details {
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+  }
 }
 
 
