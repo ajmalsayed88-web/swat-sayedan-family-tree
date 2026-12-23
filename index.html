@@ -6765,25 +6765,28 @@ html.articles-mode .community-article-composer-close{position:absolute!important
           <i class="fa-solid fa-arrow-up-right-from-square heritage-discover-arrow" aria-hidden="true"></i>
         </a>
       </div>
-      <section class="home-stats heritage-stats-graph" aria-label="Family statistics graph">
-        <div class="heritage-stats-heading">
-          <span class="lang-en">OUR FAMILY AT A GLANCE</span>
-          <span class="lang-ur">ہمارے خاندان کے اعداد و شمار</span>
-          <small class="lang-en">Live family-tree statistics</small>
-          <small class="lang-ur">خاندانی شجرے کے تازہ اعداد و شمار</small>
-        </div>
-        <div class="heritage-stat-row">
-          <div class="heritage-stat-label"><span class="lang-en">Total Members</span><span class="lang-ur">کل افراد</span><strong id="totalMembers">0</strong></div>
-          <div class="heritage-stat-track"><span id="totalMembersBar" class="heritage-stat-fill"></span></div>
-        </div>
-        <div class="heritage-stat-row">
-          <div class="heritage-stat-label"><span class="lang-en">Generations</span><span class="lang-ur">نسلیں</span><strong id="totalGenerations">0</strong></div>
-          <div class="heritage-stat-track"><span id="totalGenerationsBar" class="heritage-stat-fill"></span></div>
-        </div>
-        <div class="heritage-stat-row">
-          <div class="heritage-stat-label"><span class="lang-en">Family Roots</span><span class="lang-ur">خاندانی شاخیں</span><strong id="connectedMembers">0</strong></div>
-          <div class="heritage-stat-track"><span id="connectedMembersBar" class="heritage-stat-fill"></span></div>
-        </div>
+      <section class="home-stats heritage-stats-graph" aria-label="Family statistics">
+        <article class="stat-card heritage-stat-card">
+          <div class="heritage-stat-copy"><strong id="totalMembers">0</strong><span class="lang-en">Total Members</span><span class="lang-ur">کل افراد</span></div>
+          <svg class="heritage-zigzag-graph" viewBox="0 0 100 58" role="img" aria-label="Rising zigzag arrow">
+            <polyline points="5,49 20,38 34,42 49,26 63,31 79,13 91,17" />
+            <path d="M82 7 L92 16 L80 19" />
+          </svg>
+        </article>
+        <article class="stat-card heritage-stat-card">
+          <div class="heritage-stat-copy"><strong id="totalGenerations">0</strong><span class="lang-en">Generations</span><span class="lang-ur">نسلیں</span></div>
+          <svg class="heritage-zigzag-graph" viewBox="0 0 100 58" role="img" aria-label="Rising zigzag arrow">
+            <polyline points="5,49 20,38 34,42 49,26 63,31 79,13 91,17" />
+            <path d="M82 7 L92 16 L80 19" />
+          </svg>
+        </article>
+        <article class="stat-card heritage-stat-card">
+          <div class="heritage-stat-copy"><strong id="connectedMembers">0</strong><span class="lang-en">Family Roots</span><span class="lang-ur">خاندانی شاخیں</span></div>
+          <svg class="heritage-zigzag-graph" viewBox="0 0 100 58" role="img" aria-label="Rising zigzag arrow">
+            <polyline points="5,49 20,38 34,42 49,26 63,31 79,13 91,17" />
+            <path d="M82 7 L92 16 L80 19" />
+          </svg>
+        </article>
       </section>
 
       <p class="heritage-footnote"><span class="lang-en">HONOURING OUR PAST · CONNECTING OUR PRESENT · INSPIRING OUR FUTURE</span><span class="lang-ur">ماضی کا احترام · حال کا رشتہ · مستقبل کی پہچان</span></p>
@@ -7459,16 +7462,7 @@ function updateHomeStats(){
  generations.textContent=maxDepth;
  connectedCount.textContent=connectedSize;
 
- const values=[
-  ["totalMembersBar",members.length],
-  ["totalGenerationsBar",maxDepth],
-  ["connectedMembersBar",connectedSize]
- ];
- const maxValue=Math.max(1,...values.map(item=>item[1]));
- values.forEach(([id,value])=>{
-  const bar=document.getElementById(id);
-  if(bar)bar.style.width=(value===0?0:Math.max(4,(value/maxValue)*100))+"%";
- });
+
 }
     function toggleRecentlyAddedMembers(){
  const list=document.getElementById("recentMembersList");
@@ -10736,66 +10730,75 @@ html[lang="ur"] .heritage-showcase .heritage-discover-grid .heritage-discover-ca
 </style>
 
 
-<style id="heritage-showcase-ivory-graph-theme">
-/* Warm, refined showcase palette: ivory, stone, charcoal and muted gold. */
+<style id="heritage-showcase-charcoal-zigzag-theme">
+/* Charcoal and graphite treatment for the showcase cards and three statistic boxes. */
 .heritage-showcase .heritage-discover-grid .heritage-discover-card{
-  border:1px solid rgba(226,211,181,.95) !important;
-  border-top:3px solid #b89553 !important;
-  background:linear-gradient(145deg,rgba(250,247,239,.98),rgba(232,224,207,.97)) !important;
-  color:#30312e !important;
-  box-shadow:0 8px 22px rgba(20,22,19,.16),inset 0 1px 0 #fff !important;
+  border:1px solid #626761 !important;
+  border-top:3px solid #aeb4ad !important;
+  background:linear-gradient(145deg,#424743,#292e2b) !important;
+  color:#f4f4ef !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08) !important;
 }
 .heritage-showcase .heritage-discover-grid .heritage-discover-card:before{
-  background:linear-gradient(115deg,rgba(184,149,83,.13),transparent 55%) !important;
+  background:linear-gradient(115deg,rgba(220,225,218,.10),transparent 55%) !important;
 }
 .heritage-showcase .heritage-discover-grid .heritage-discover-icon{
-  background:linear-gradient(145deg,#e4d4b2,#c6ad7b) !important;
-  border-color:#b99b61 !important;
-  color:#37362f !important;
-  box-shadow:0 4px 12px rgba(55,48,34,.12) !important;
+  background:linear-gradient(145deg,#737b74,#505852) !important;
+  border-color:#9ba39b !important;
+  color:#fff !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.2) !important;
 }
-.heritage-showcase .heritage-discover-grid .heritage-discover-copy strong{color:#30312e !important}
-.heritage-showcase .heritage-discover-grid .heritage-discover-copy span{color:#666257 !important}
-.heritage-showcase .heritage-discover-grid .heritage-discover-arrow{color:#927443 !important}
+.heritage-showcase .heritage-discover-grid .heritage-discover-copy strong{color:#fff !important}
+.heritage-showcase .heritage-discover-grid .heritage-discover-copy span{color:#d2d6d1 !important}
+.heritage-showcase .heritage-discover-grid .heritage-discover-arrow{color:#c5cbc5 !important}
 .heritage-showcase .heritage-discover-grid .heritage-discover-card:hover{
-  background:linear-gradient(145deg,#fffdf8,#e9dfca) !important;
-  border-color:#b89553 !important;
-  box-shadow:0 14px 28px rgba(20,22,19,.20) !important;
+  background:linear-gradient(145deg,#505752,#343a36) !important;
+  border-color:#aeb4ad !important;
+  box-shadow:0 14px 28px rgba(0,0,0,.30) !important;
 }
-.heritage-showcase .heritage-discover-grid .heritage-discover-card:hover .heritage-discover-arrow{color:#6f552d !important}
+.heritage-showcase .heritage-discover-grid .heritage-discover-card:hover .heritage-discover-arrow{color:#fff !important}
 
-/* Live horizontal bar graph for family statistics. */
+/* Three separate statistic boxes, each with its own rising zigzag arrow. */
 .heritage-showcase .heritage-stats-graph{
-  display:block !important;
-  width:min(760px,100%) !important;
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:13px !important;
+  width:100% !important;
   margin:22px auto 8px !important;
-  padding:19px 23px 17px !important;
-  border:1px solid rgba(224,210,181,.95) !important;
-  border-radius:15px !important;
-  background:linear-gradient(135deg,rgba(250,247,239,.97),rgba(235,228,214,.96)) !important;
-  color:#30312e !important;
-  box-shadow:0 9px 25px rgba(0,0,0,.16) !important;
-  backdrop-filter:blur(8px);
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
 }
-.heritage-stats-heading{margin:0 0 17px;text-align:center;color:#393a35;font:750 12px/1.5 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:1.7px}
-.heritage-stats-heading small{display:block;margin-top:4px;color:#777164;font:500 10px/1.5 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.3px}
-.heritage-stat-row{display:grid;grid-template-columns:minmax(130px,180px) minmax(0,1fr);align-items:center;gap:16px;margin:13px 0}
-.heritage-stat-label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#555247;font:600 12px/1.4 Inter,"Segoe UI",Arial,sans-serif}
-.heritage-stat-label strong{color:#302f2a;font:800 17px/1 Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
-.heritage-stat-track{height:13px;overflow:hidden;border:1px solid #d8cdb8;border-radius:99px;background:#e3ddcf;box-shadow:inset 0 1px 2px rgba(50,43,30,.08)}
-.heritage-stat-fill{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#9d8351,#d4bd8b);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:width .55s ease}
-html[lang="ur"] .heritage-stats-heading{text-align:center;letter-spacing:0;font-family:"Noto Nastaliq Urdu",serif}
-html[lang="ur"] .heritage-stat-row{direction:rtl}
-html[lang="ur"] .heritage-stat-label{font-family:"Noto Nastaliq Urdu",serif}
-@media(max-width:600px){
- .heritage-showcase .heritage-stats-graph{padding:15px 12px 13px !important;margin-top:15px !important}
- .heritage-stats-heading{font-size:10px;letter-spacing:1px}
- .heritage-stat-row{grid-template-columns:minmax(105px,126px) minmax(0,1fr);gap:9px;margin:12px 0}
- .heritage-stat-label{font-size:10px}
- .heritage-stat-label strong{font-size:15px}
- .heritage-stat-track{height:11px}
+.heritage-showcase .heritage-stat-card{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  min-width:0 !important;
+  min-height:112px !important;
+  padding:17px 18px !important;
+  border:1px solid #626761 !important;
+  border-top:3px solid #aeb4ad !important;
+  border-radius:14px !important;
+  background:linear-gradient(145deg,#424743,#292e2b) !important;
+  color:#f4f4ef !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.22) !important;
 }
-@media(prefers-reduced-motion:reduce){.heritage-stat-fill{transition:none}}
+.heritage-stat-copy{display:flex;flex-direction:column;gap:7px;min-width:0}
+.heritage-stat-copy strong{color:#fff;font:800 27px/1 Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.heritage-stat-copy span{color:#d2d6d1;font:600 12px/1.45 Inter,"Segoe UI",Arial,sans-serif}
+.heritage-zigzag-graph{flex:0 0 94px;width:94px;height:58px;overflow:visible}
+.heritage-zigzag-graph polyline,
+.heritage-zigzag-graph path{fill:none;stroke:#d4d9d3;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.heritage-stat-card:hover{transform:translateY(-3px);border-color:#aeb4ad !important;background:linear-gradient(145deg,#505752,#343a36) !important}
+html[lang="ur"] .heritage-stat-copy span{font-family:"Noto Nastaliq Urdu",serif}
+@media(max-width:760px){
+  .heritage-showcase .heritage-stats-graph{grid-template-columns:1fr !important;gap:9px !important;margin-top:15px !important}
+  .heritage-showcase .heritage-stat-card{min-height:88px !important;padding:13px 15px !important}
+  .heritage-zigzag-graph{flex-basis:88px;width:88px;height:52px}
+}
+@media(prefers-reduced-motion:reduce){.heritage-stat-card{transition:none !important}}
 </style>
 
 </body>
