@@ -184,6 +184,7 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
   ]
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="topline"></div>
@@ -246,9 +247,9 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
       <div class="stats">
         <div class="stats-title">The family record at a glance</div>
         <div class="stat-grid">
-          <div class="stat"><strong>—</strong><span>Family members</span><div class="stat-rule" aria-hidden="true"><i></i></div></div>
-          <div class="stat"><strong>—</strong><span>Generations</span><div class="stat-rule" aria-hidden="true"><i></i></div></div>
-          <div class="stat"><strong>—</strong><span>Family branches</span><div class="stat-rule" aria-hidden="true"><i></i></div></div>
+          <div class="stat"><strong id="homeTotalMembers" aria-live="polite">…</strong><span>Family members</span><div class="stat-rule" aria-hidden="true"><i></i></div></div>
+          <div class="stat"><strong id="homeTotalGenerations" aria-live="polite">…</strong><span>Generations</span><div class="stat-rule" aria-hidden="true"><i></i></div></div>
+          <div class="stat"><strong id="homeTotalBranches" aria-live="polite">…</strong><span>Family branches</span><div class="stat-rule" aria-hidden="true"><i></i></div></div>
         </div>
       </div>
     </div>
@@ -302,5 +303,99 @@ navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   menuBtn.textContent='☰ Menu';
 }));
 </script>
+
+<script>
+// Load live homepage statistics from the same Supabase project as the family tree.
+(async function loadHomepageStatistics(){
+  const stats = {
+    members: document.getElementById("homeTotalMembers"),
+    generations: document.getElementById("homeTotalGenerations"),
+    branches: document.getElementById("homeTotalBranches")
+  };
+  if (!stats.members || !stats.generations || !stats.branches) return;
+
+  const supabaseUrl = "https://mkpgibnfftqihoztpnhy.supabase.co";
+  const supabaseKey = "sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
+
+  try {
+    const db = window.supabase.createClient(supabaseUrl, supabaseKey);
+    const [memberCountResult, branchCountResult] = await Promise.all([
+      db.from("family_members")
+        .select("id", { count: "exact", head: true })
+        .eq("approved", true)
+        .is("deleted_at", null),
+      db.from("family_branches")
+        .select("id", { count: "exact", head: true })
+    ]);
+
+    if (memberCountResult.error) throw memberCountResult.error;
+    if (branchCountResult.error) throw branchCountResult.error;
+
+    stats.members.textContent = Number(memberCountResult.count || 0).toLocaleString();
+    stats.branches.textContent = Number(branchCountResult.count || 0).toLocaleString();
+
+    // Fetch all approved members in pages so generation depth is not limited
+    // by Supabase's default response size.
+    const allMembers = [];
+    const pageSize = 1000;
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await db.from("family_members")
+        .select("id,name,father_id")
+        .eq("approved", true)
+        .is("deleted_at", null)
+        .order("name")
+        .range(offset, offset + pageSize - 1);
+      if (error) throw error;
+      allMembers.push(...(data || []));
+      if (!data || data.length < pageSize) break;
+    }
+
+    const root = allMembers.find(member =>
+      String(member.name || "").trim().toLowerCase() === "peer baba"
+    );
+
+    if (!root) {
+      stats.generations.textContent = "—";
+      stats.generations.title = "Generation count is unavailable because the Peer Baba root record was not found.";
+      return;
+    }
+
+    const childrenByFather = new Map();
+    allMembers.forEach(member => {
+      if (member.father_id == null) return;
+      const key = String(member.father_id);
+      if (!childrenByFather.has(key)) childrenByFather.set(key, []);
+      childrenByFather.get(key).push(member);
+    });
+
+    let maxDepth = 0;
+    const queue = [{ id: root.id, depth: 1 }];
+    const visited = new Set();
+
+    while (queue.length) {
+      const current = queue.shift();
+      const key = String(current.id);
+      if (visited.has(key)) continue;
+      visited.add(key);
+      maxDepth = Math.max(maxDepth, current.depth);
+
+      (childrenByFather.get(key) || []).forEach(child => {
+        if (!visited.has(String(child.id))) {
+          queue.push({ id: child.id, depth: current.depth + 1 });
+        }
+      });
+    }
+
+    stats.generations.textContent = maxDepth.toLocaleString();
+  } catch (error) {
+    console.error("Homepage statistics could not be loaded:", error);
+    Object.values(stats).forEach(element => {
+      element.textContent = "—";
+      element.title = "Statistics could not be loaded. Please refresh the page later.";
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
