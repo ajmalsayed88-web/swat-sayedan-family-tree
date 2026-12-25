@@ -179,6 +179,20 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
 .about-art{min-height:350px}
 @media(max-width:800px){.hero{min-height:490px}.hero-content{padding:70px 0}.hero p{font-size:15px}.about{padding:64px 0}.about-grid{gap:30px}.about-copy{padding-left:16px}.about-art{min-height:250px}}
 @media(max-width:430px){.hero{min-height:510px}.hero h1{font-size:40px}.about-copy h2{font-size:34px}}
+
+/* Live family-event feature: fixed image frame with uncropped photographs. */
+.event-panel{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch;overflow:hidden}
+.event-photo{position:relative;display:grid;place-items:center;min-width:0;min-height:0;height:auto;aspect-ratio:16/10;background:#111;overflow:hidden}
+.event-photo img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;background:#111;padding:10px}
+.event-photo .event-photo-placeholder{display:grid;place-items:center;width:100%;height:100%;color:#c7a66a;font-size:46px;background:radial-gradient(circle at center,rgba(199,166,106,.12),transparent 55%),#17191b}
+.event-copy{min-width:0}
+.event-copy .home-event-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;color:#d5b77d;font:700 10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.event-copy .home-event-meta span{padding:7px 10px;border:1px solid rgba(199,166,106,.28);background:rgba(199,166,106,.08)}
+.event-copy h3{overflow-wrap:anywhere}
+.event-copy p{line-height:1.85}
+.event-copy .home-event-link{display:inline-flex;align-items:center;gap:9px;margin-top:8px;color:#d9bd83;text-decoration:none;font-size:11px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid rgba(199,166,106,.5);padding-bottom:7px}
+.event-copy .home-event-link:hover{color:#fff}
+@media(max-width:800px){.event-panel{grid-template-columns:1fr}.event-photo{aspect-ratio:16/9;min-height:0}.event-photo img{padding:8px}}
 </style>
 <meta name="description" content="Explore the Manglor Sadat family tree, ancestral history, family records, events and heritage preserved for future generations at Sadat Shajra.">
 <link rel="canonical" href="https://sadatshajra.com/">
@@ -301,9 +315,9 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
         <h2>Family events &amp; gatherings</h2>
         <p>Keep important family occasions and shared memories in one place.</p>
       </div>
-      <div class="event-panel">
-        <div class="event-photo" role="img" aria-label="Decorative gathering photograph placeholder"></div>
-        <div class="event-copy"><small>From the family archive</small><h3>Moments that bring us together</h3><p>Event photographs and details can be presented here. The image area stays at a fixed proportion on desktop and mobile, while each event can open its own detail page.</p><a class="btn outline" href="events.html">View family events</a></div>
+      <div class="event-panel" id="homeEventPanel">
+        <div class="event-photo" id="homeEventPhoto" role="img" aria-label="Featured family gathering photograph"></div>
+        <div class="event-copy" id="homeEventCopy"><small>From the family archive</small><h3>Family moments, preserved together</h3><p>Our gatherings and important occasions are collected in the family events archive.</p><a class="btn outline" href="events.html">View family events</a></div>
       </div>
     </div>
   </section>
@@ -417,6 +431,36 @@ navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
       element.textContent = "—";
       element.title = "Statistics could not be loaded. Please refresh the page later.";
     });
+  }
+})();
+</script>
+
+
+<script>
+// Show the newest published family gathering on the homepage using the existing events table.
+(async function loadHomepageFeaturedEvent(){
+  const photo=document.getElementById("homeEventPhoto");
+  const copy=document.getElementById("homeEventCopy");
+  if(!photo||!copy||!window.supabase)return;
+  const supabaseUrl="https://mkpgibnfftqihoztpnhy.supabase.co";
+  const supabaseKey="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
+  const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  try{
+    const db=window.supabase.createClient(supabaseUrl,supabaseKey);
+    const {data,error}=await db.from("family_events").select("*").order("event_date",{ascending:false}).order("created_at",{ascending:false}).limit(1).maybeSingle();
+    if(error)throw error;
+    if(!data){
+      photo.innerHTML='<div class="event-photo-placeholder" aria-hidden="true"><i class="fa-regular fa-calendar"></i></div>';
+      return;
+    }
+    const image=data.image_path?db.storage.from("family-gallery").getPublicUrl(data.image_path).data.publicUrl:"";
+    const date=data.event_date?new Date(data.event_date+"T00:00:00").toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"";
+    photo.innerHTML=image?'<img src="'+esc(image)+'" alt="'+esc(data.title)+'" loading="lazy">':'<div class="event-photo-placeholder" aria-hidden="true"><i class="fa-regular fa-calendar"></i></div>';
+    const description=String(data.description||"");
+    copy.innerHTML='<small>Featured family gathering</small><div class="home-event-meta">'+(date?'<span><i class="fa-regular fa-calendar"></i> '+esc(date)+'</span>':'')+(data.location?'<span><i class="fa-solid fa-location-dot"></i> '+esc(data.location)+'</span>':'')+'</div><h3>'+esc(data.title)+'</h3><p>'+esc(description.slice(0,210))+(description.length>210?"…":"")+'</p><a class="home-event-link" href="event-detail.html?id='+encodeURIComponent(data.id)+'">Explore this gathering <i class="fa-solid fa-arrow-right"></i></a><a class="btn outline" href="events.html">View all family events</a>';
+  }catch(error){
+    console.error("Homepage featured event could not be loaded:",error);
+    photo.innerHTML='<div class="event-photo-placeholder" aria-hidden="true"><i class="fa-regular fa-calendar"></i></div>';
   }
 })();
 </script>
