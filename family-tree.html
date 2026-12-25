@@ -4799,6 +4799,13 @@ async function start(){
 
  await checkAdmin();
  await loadMembers();
+
+ const requestedPanelAction = new URLSearchParams(window.location.search).get("panelAction");
+ if(requestedPanelAction === "login"){
+  document.getElementById("loginModal").classList.remove("hidden");
+  return;
+ }
+
  showFamilyTree();
 }
 
