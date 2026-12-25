@@ -63,21 +63,27 @@ section{padding:78px 0}
 .art-caption{position:absolute;left:28px;bottom:24px;font:italic 22px var(--serif);color:#f2e5c8}
 .discovery{padding-top:52px;padding-bottom:80px;background:#1d2022}
 .discovery .section-head{margin-bottom:27px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{position:relative;min-height:154px;padding:25px 24px;background:linear-gradient(145deg,#2a2e31,#222629);border:1px solid rgba(199,166,106,.27);transition:.2s}
-.card:hover{border-color:var(--gold);transform:translateY(-3px)}
-.card-num{font:italic 14px var(--serif);color:var(--gold)}
-.card h3{font:500 22px var(--serif);margin:11px 0 6px}
-.card p{font-size:12px;color:var(--muted);margin:0;max-width:290px}
-.card-arrow{position:absolute;right:22px;top:25px;color:var(--gold);font-size:20px}
-.stats{padding:44px 0 4px}
-.stats-title{text-align:center;color:var(--gold2);font-size:10px;letter-spacing:2.7px;text-transform:uppercase;margin-bottom:23px}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:850px;margin:auto}
-.stat{text-align:center}
-.stat strong{display:block;font:500 34px var(--serif);color:var(--ivory);letter-spacing:1px}
-.stat span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
-.stat-rule{height:2px;background:#3b3e3e;margin:13px auto 0;max-width:170px;overflow:hidden}
-.stat-rule i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#9b7947,var(--gold2))}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:218px;padding:28px 27px 26px;background:linear-gradient(145deg,rgba(48,51,52,.98),rgba(29,32,34,.98));border:1px solid rgba(199,166,106,.32);border-radius:3px;overflow:hidden;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.card:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-76px;top:-88px;border:1px solid rgba(224,197,142,.15);border-radius:50%;box-shadow:0 0 0 16px rgba(224,197,142,.025),0 0 0 34px rgba(224,197,142,.02)}
+.card:after{content:"";position:absolute;left:0;bottom:0;width:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .28s ease}
+.card:hover{border-color:var(--gold);transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,0,0,.22)}
+.card:hover:after{width:100%}
+.card-symbol{position:absolute;right:25px;top:22px;color:var(--gold2);font-size:27px;line-height:1;opacity:.9}
+.card-num{font-size:9px;letter-spacing:2.3px;color:var(--gold);font-weight:700}
+.card h3{font:500 clamp(20px,2vw,24px)/1.2 var(--serif);margin:15px 0 8px;color:var(--ivory)}
+.card p{font-size:12px;line-height:1.75;color:#c0bbb1;margin:0;max-width:290px}
+.card-arrow{position:absolute;right:26px;bottom:24px;color:var(--gold2);font-size:20px;transition:transform .2s ease}
+.card:hover .card-arrow{transform:translate(3px,-3px)}
+.stats{padding:55px 0 2px}
+.stats-title{text-align:center;color:var(--gold2);font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:29px}
+.stat-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:920px;margin:auto}
+.stat{position:relative;text-align:center;padding:8px 18px 13px}
+.stat+.stat{border-left:1px solid rgba(199,166,106,.22)}
+.stat strong{display:block;font:500 46px/.95 var(--serif);color:var(--ivory);letter-spacing:1px;margin-bottom:11px}
+.stat span{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+.stat-rule{position:relative;height:1px;background:rgba(199,166,106,.22);margin:18px auto 0;max-width:170px;overflow:visible}
+.stat-rule i{position:absolute;left:50%;top:50%;display:block;width:7px;height:7px;border:1px solid var(--gold2);background:#1d2022;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 5px rgba(199,166,106,.08)}
 .history{background:#17191b}
 .history-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .history-card{display:block;color:inherit;text-decoration:none;background:#222629;border:1px solid rgba(255,255,255,.07);overflow:hidden}
@@ -116,11 +122,13 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
  .about-grid{grid-template-columns:1fr;gap:28px}
  .about-art{min-height:245px;order:-1}
  .discovery{padding-top:38px}
- .cards{grid-template-columns:1fr;gap:11px}
- .card{min-height:132px;padding:21px}
- .stat-grid{gap:12px}
- .stat strong{font-size:29px}
+ .cards{grid-template-columns:1fr;gap:13px}
+ .card{min-height:174px;padding:24px}
+ .stat-grid{gap:0}
+ .stat{padding:15px 8px}
+ .stat strong{font-size:38px}
  .stat span{font-size:9px;letter-spacing:1px}
+ .stat+.stat{border-left:1px solid rgba(199,166,106,.18)}
  .history-grid{grid-template-columns:1fr;gap:14px}
  .history-img{height:190px}
  .event-panel{grid-template-columns:1fr}
@@ -137,9 +145,10 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
  .hero h1{font-size:39px}
  .actions{display:grid;grid-template-columns:1fr}
  .btn{width:100%}
- .stat-grid{grid-template-columns:1fr;gap:22px}
- .stat{display:grid;grid-template-columns:1fr;gap:2px}
- .stat-rule{margin-top:8px}
+ .stat-grid{grid-template-columns:1fr;gap:10px}
+ .stat{display:block;padding:17px 8px}
+ .stat+.stat{border-left:0;border-top:1px solid rgba(199,166,106,.18)}
+ .stat-rule{margin-top:13px}
  .hero:after{inset:9px}
 }
 /* Hero and about refresh */
@@ -230,16 +239,16 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
         <p>Choose a section to explore the family record.</p>
       </div>
       <div class="cards">
-        <a class="card" href="family-tree.html"><span class="card-num">01 / LINEAGE</span><span class="card-arrow">↗</span><h3>Family tree</h3><p>Explore family members and their ancestral connections.</p></a>
-        <a class="card" href="family-tree-view.html"><span class="card-num">02 / GENERATIONS</span><span class="card-arrow">↗</span><h3>Family tree and view</h3><p>See the family structure in a clear visual view.</p></a>
-        <a class="card" href="family-print.html"><span class="card-num">03 / DISCOVERY</span><span class="card-arrow">↗</span><h3>Family search and print</h3><p>Find family members and prepare a readable family record.</p></a>
+        <a class="card" href="family-tree.html"><span class="card-symbol" aria-hidden="true">✥</span><span class="card-num">01 / LINEAGE</span><span class="card-arrow" aria-hidden="true">↗</span><h3>Family tree</h3><p>Explore family members and their ancestral connections.</p></a>
+        <a class="card" href="family-tree-view.html"><span class="card-symbol" aria-hidden="true">⌘</span><span class="card-num">02 / GENERATIONS</span><span class="card-arrow" aria-hidden="true">↗</span><h3>Family tree and view</h3><p>See the family structure in a clear visual view.</p></a>
+        <a class="card" href="family-print.html"><span class="card-symbol" aria-hidden="true">⌕</span><span class="card-num">03 / DISCOVERY</span><span class="card-arrow" aria-hidden="true">↗</span><h3>Family search and print</h3><p>Find family members and prepare a readable family record.</p></a>
       </div>
       <div class="stats">
         <div class="stats-title">The family record at a glance</div>
         <div class="stat-grid">
-          <div class="stat"><strong>—</strong><span>Family members</span><div class="stat-rule"><i style="--w:72%"></i></div></div>
-          <div class="stat"><strong>—</strong><span>Generations</span><div class="stat-rule"><i style="--w:54%"></i></div></div>
-          <div class="stat"><strong>—</strong><span>Family branches</span><div class="stat-rule"><i style="--w:84%"></i></div></div>
+          <div class="stat"><strong>—</strong><span>Family members</span><div class="stat-rule" aria-hidden="true"><i></i></div></div>
+          <div class="stat"><strong>—</strong><span>Generations</span><div class="stat-rule" aria-hidden="true"><i></i></div></div>
+          <div class="stat"><strong>—</strong><span>Family branches</span><div class="stat-rule" aria-hidden="true"><i></i></div></div>
         </div>
       </div>
     </div>
