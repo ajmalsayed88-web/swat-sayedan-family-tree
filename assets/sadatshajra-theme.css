@@ -151,3 +151,80 @@ body{background:#111315!important}
  .family-panel,.person-card,.child-card{color:#111!important;background:#fff!important}
  .family-connector,.connector,.tree-line{background:#111!important;border-color:#111!important}
 }
+
+
+/* ===== White and green palette for interior pages only ===== */
+:root{
+  color-scheme:light;
+  --ss-bg:#ffffff;--ss-panel:#ffffff;--ss-panel-2:#edf5ef;
+  --ss-gold:#176344;--ss-gold-light:#176344;--ss-ivory:#193b2c;
+  --ss-muted:#53675b;--ss-line:#c5d8ca;
+  --ss-shadow:0 10px 28px rgba(23,99,68,.08);
+}
+html,body{background:#fff!important;color:#193b2c!important}
+body{font-family:Georgia,"Times New Roman",serif!important}
+header,.hero,.upper-section,.site-header,.header{
+  background:#edf5ef!important;color:#193b2c!important;border-bottom:1px solid #c5d8ca!important
+}
+h1,h2,h3,h4,.brand,.section-title,.event-title{color:#176344!important}
+p,label,small,.muted,.hint{color:#53675b!important}
+a{color:#176344}
+button,.button,.hero-button,.action-btn,.search-btn,.back,.secondary{
+  border:1px solid #176344!important;border-radius:6px!important;
+  background:#176344!important;color:#fff!important;
+  box-shadow:0 4px 14px rgba(23,99,68,.12)!important
+}
+button:hover,.button:hover,.hero-button:hover,.action-btn:hover,.search-btn:hover,.back:hover,.secondary:hover{
+  background:#104b33!important;color:#fff!important
+}
+input,textarea,select{
+  background:#fff!important;color:#193b2c!important;border:1px solid #a9c8b2!important;border-radius:6px!important
+}
+input::placeholder,textarea::placeholder{color:#829489!important}
+.card,.search-panel,.result-panel,.family-panel,.admin-box,.entry,.event-card,.featured,.article,.stat-card,.ancestors-legacy-card,
+.dashboard-panel,.login-card,.info-card,.heritage-showcase,.heritage-discover-card,.about-manglor-section{
+  background:#fff!important;color:#193b2c!important;border:1px solid #c5d8ca!important;
+  box-shadow:0 8px 24px rgba(23,99,68,.07)!important
+}
+.heritage-showcase-wrap,.home-stats,.heritage-stats-graph,.family-navigation-section{
+  background:#fff!important;color:#193b2c!important
+}
+.heritage-showcase{background:linear-gradient(135deg,#fff,#edf5ef)!important}
+.heritage-welcome,.heritage-showcase h1,.heritage-showcase h2,.heritage-showcase-lead{color:#193b2c!important}
+.heritage-kicker,.heritage-discover-label,.heritage-footnote,.heritage-photo-credit{color:#176344!important}
+.heritage-showcase-rule,.heritage-showcase-wrap hr{border-color:#c5d8ca!important;background:#c5d8ca!important}
+.heritage-discover-card,.heritage-stat-card,.ancestors-legacy-card{background:#edf5ef!important;border-color:#c5d8ca!important}
+.heritage-discover-icon,.heritage-discover-arrow{color:#176344!important}
+.heritage-stat-card strong,.heritage-stat-card .stat-number,.heritage-stat-copy strong{color:#176344!important}
+.heritage-zigzag-graph rect{fill:#176344!important}
+.about-manglor-section,.ancestors-legacy-section{background:#fff!important;border-color:#c5d8ca!important;color:#193b2c!important}
+.about-manglor-heading h2,.ancestors-legacy-heading h2,.family-navigation-intro h2{color:#176344!important}
+.about-manglor-section p,.ancestors-legacy-intro,.family-navigation-intro p{color:#53675b!important}
+.family-navigation-section .family-navigation-row .family-explore-card,.family-explore-card{
+  background:#edf5ef!important;border:1px solid #c5d8ca!important;border-top:3px solid #176344!important;color:#193b2c!important
+}
+.family-explore-copy strong{color:#176344!important}
+.family-explore-copy small{color:#53675b!important}
+.site-footer,footer{background:#edf5ef!important;color:#53675b!important;border-top:1px solid #c5d8ca!important}
+.site-footer a,footer a{color:#176344!important}
+.tree-controls,.tree-scroll,.tree-canvas,.tree-horizontal-scroll,#treeArea{background:#fff!important;color:#193b2c!important}
+.tree-node,.node,.member-card,.child-card{background:#edf5ef!important;color:#193b2c!important;border-color:#176344!important}
+.family-connector,.connector,.tree-line{border-color:#111!important;background:#111!important}
+#treeArea svg path,#treeArea svg line,.family-connector{stroke:#111!important}
+.featured-image{background:#edf5ef!important}
+.featured-image img{object-fit:contain!important}
+.event-card-body,.featured-copy,.content{background:#fff!important;color:#193b2c!important}
+.slide-btn{background:#176344!important;color:#fff!important}
+#featuredEvent .featured-image{background:#edf5ef!important;object-fit:contain!important}
+#featuredEvent .featured,#featuredEvent .featured-copy,.event-card .event-card-body{background:#fff!important}
+#featuredEvent .event-title,.event-card h3{color:#176344!important}
+#featuredEvent .event-description,.event-card p{color:#53675b!important}
+#featuredEvent .meta span,.event-card .meta span{background:#edf5ef!important;border-color:#c5d8ca!important;color:#176344!important}
+.top-links a{color:#176344!important;background:#edf5ef!important;border-color:#c5d8ca!important}
+.admin-tools{background:#edf5ef!important;border-color:#c5d8ca!important}
+@media print{
+  body{background:#fff!important;color:#111!important}
+  .family-panel,.person-card,.child-card{color:#111!important;background:#fff!important}
+  .family-connector,.connector,.tree-line{background:#111!important;border-color:#111!important}
+  #treeArea svg path,#treeArea svg line{stroke:#111!important}
+}
