@@ -1,58 +1,265 @@
-SadatShajra — Heritage Homepage Preview
-س
-SadatShajra
-A living record of heritage
-☰ Menu
-AboutFamilyHeritageEvents
-Explore the family record
-Preserving lineage • Honouring legacy
-Our roots tell the story
-of who we are.
-A thoughtful digital home for family lineage, ancestral history, memories and the stories passed from one generation to the next.
-Explore family heritage
-Discover our story
-Manglor Sayedan heritage archive
-About Manglor Sayedan
-A heritage preserved with care.
-Every family carries a history worth protecting. This platform brings together the family tree, remembered ancestors, photographs and important milestones in one carefully organised place.
-Our purpose is to preserve family knowledge with respect, clarity and accuracy — so future generations can learn about the people and stories that shaped their roots.
-Roots • Memory • Generations
-Explore the heritage archive
-Discover your family history
-Choose a section to explore the family record.
-01 / LINEAGE↗
-Family tree
-Explore family members and their ancestral connections.
-02 / GENERATIONS↗
-Family tree and view
-See the family structure in a clear visual view.
-03 / DISCOVERY↗
-Family search and print
-Find family members and prepare a readable family record.
-The family record at a glance
-—Family members
-—Generations
-—Family branches
-Stories that connect generations
-Ancestors & legacy
-Remembering the people, places and moments that form our shared history.
-Family history
-Our ancestral roots
-Preserving verified family history and the knowledge shared by elders.
-Biographies
-Lives worth remembering
-Stories and biographies that give each generation a human voice.
-Archive
-Memories & photographs
-A respectful place for family photographs and historical documents.
-Together across generations
-Family events & gatherings
-Keep important family occasions and shared memories in one place.
-From the family archive
-Moments that bring us together
-Event photographs and details can be presented here. The image area stays at a fixed proportion on desktop and mobile, while each event can open its own detail page.
-View family events
-SadatShajra
-Preserving heritage with accuracy, dignity and care.
-Homepage design preview • Not connected to live records
-Design preview only
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SadatShajra — Heritage Homepage Preview</title>
+<style>
+:root{
+  --bg:#17191b; --bg2:#202326; --panel:#25292c; --panel2:#2b3033;
+  --gold:#c7a66a; --gold2:#e0c58e; --ivory:#f3eee3; --muted:#b8b3a8;
+  --line:rgba(210,181,126,.25); --serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ivory);font-family:var(--sans);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+.topline{height:4px;background:linear-gradient(90deg,#7c6037,var(--gold2),#7c6037)}
+header{background:rgba(20,22,24,.96);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.emblem{width:45px;height:45px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-family:var(--serif);font-size:23px;flex:none;position:relative}
+.emblem:after{content:"";position:absolute;inset:4px;border:1px solid rgba(199,166,106,.45);border-radius:50%}
+.brand-title{font:600 22px var(--serif);letter-spacing:.5px;color:var(--ivory)}
+.brand-sub{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-top:1px}
+.navlinks{display:flex;align-items:center;gap:25px;color:#d4d0c7;font-size:13px}
+.navlinks a:hover{color:var(--gold2)}
+.nav-cta{border:1px solid var(--gold);padding:9px 16px;color:var(--gold2);border-radius:2px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ivory);padding:8px 11px;border-radius:3px}
+.hero{min-height:500px;display:flex;align-items:center;position:relative;overflow:hidden;background:
+ linear-gradient(90deg,rgba(15,17,18,.97) 0%,rgba(15,17,18,.88) 43%,rgba(15,17,18,.35) 100%),
+ linear-gradient(0deg,rgba(15,17,18,.48),rgba(15,17,18,.08)),
+ url("https://images.unsplash.com/photo-1518005020951-e5a8f258b4c3?auto=format&fit=crop&w=2000&q=85") center 48%/cover}
+.hero:after{content:"";position:absolute;inset:18px;border:1px solid rgba(215,185,128,.18);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:660px;padding:76px 0}
+.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600}
+.hero h1{font:500 clamp(38px,5.3vw,66px)/1.08 var(--serif);margin:18px 0 17px;max-width:650px}
+.hero h1 span{color:var(--gold2);font-style:italic}
+.hero p{max-width:560px;color:#d0ccc3;font-size:16px;margin:0 0 28px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid var(--gold);background:var(--gold);color:#1b1b19;font-weight:650;font-size:13px;letter-spacing:.2px;transition:.2s}
+.btn:hover{background:var(--gold2);border-color:var(--gold2);transform:translateY(-1px)}
+.btn.outline{background:transparent;color:var(--ivory);border-color:rgba(243,238,227,.45)}
+.btn.outline:hover{border-color:var(--gold2);color:var(--gold2)}
+.hero-note{margin-top:35px;display:flex;align-items:center;gap:12px;color:#bdb7ab;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
+.hero-note:before{content:"";height:1px;width:38px;background:var(--gold)}
+section{padding:78px 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 38px}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:700}
+.section-head h2{font:500 clamp(30px,4vw,43px)/1.15 var(--serif);margin:12px 0;color:var(--ivory)}
+.section-head p{color:var(--muted);margin:0;font-size:14px}
+.about{background:#1d2022}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.about-copy .kicker{text-align:left}
+.about-copy h2{font:500 clamp(30px,3.7vw,42px)/1.15 var(--serif);margin:12px 0 18px}
+.about-copy p{color:#c5c0b6;font-size:14px;line-height:1.9;margin:0 0 14px}
+.about-art{min-height:310px;position:relative;overflow:hidden;border:1px solid var(--line);background:
+ linear-gradient(0deg,rgba(20,22,23,.72),rgba(20,22,23,.08)),
+ url("https://images.unsplash.com/photo-1605648916361-9bc12ad6a569?auto=format&fit=crop&w=1100&q=85") center/cover}
+.about-art:before{content:"";position:absolute;inset:13px;border:1px solid rgba(224,197,142,.45)}
+.art-caption{position:absolute;left:28px;bottom:24px;font:italic 22px var(--serif);color:#f2e5c8}
+.discovery{padding-top:52px;padding-bottom:80px;background:#1d2022}
+.discovery .section-head{margin-bottom:27px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;min-height:154px;padding:25px 24px;background:linear-gradient(145deg,#2a2e31,#222629);border:1px solid rgba(199,166,106,.27);transition:.2s}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.card-num{font:italic 14px var(--serif);color:var(--gold)}
+.card h3{font:500 22px var(--serif);margin:11px 0 6px}
+.card p{font-size:12px;color:var(--muted);margin:0;max-width:290px}
+.card-arrow{position:absolute;right:22px;top:25px;color:var(--gold);font-size:20px}
+.stats{padding:44px 0 4px}
+.stats-title{text-align:center;color:var(--gold2);font-size:10px;letter-spacing:2.7px;text-transform:uppercase;margin-bottom:23px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:850px;margin:auto}
+.stat{text-align:center}
+.stat strong{display:block;font:500 34px var(--serif);color:var(--ivory);letter-spacing:1px}
+.stat span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.stat-rule{height:2px;background:#3b3e3e;margin:13px auto 0;max-width:170px;overflow:hidden}
+.stat-rule i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#9b7947,var(--gold2))}
+.history{background:#17191b}
+.history-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.history-card{background:#222629;border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.history-img{height:165px;background-size:cover;background-position:center}
+.history-card:nth-child(1) .history-img{background-image:url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80")}
+.history-card:nth-child(2) .history-img{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80")}
+.history-card:nth-child(3) .history-img{background-image:url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80")}
+.history-body{padding:19px 20px 21px}
+.history-body small{color:var(--gold);letter-spacing:1.6px;text-transform:uppercase;font-size:9px}
+.history-body h3{font:500 20px var(--serif);margin:7px 0}
+.history-body p{font-size:12px;color:var(--muted);margin:0}
+.events{background:#202326}
+.event-panel{display:grid;grid-template-columns:1.1fr .9fr;background:#292e31;border:1px solid var(--line)}
+.event-photo{min-height:270px;background:
+ linear-gradient(0deg,rgba(0,0,0,.18),rgba(0,0,0,.02)),
+ url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85") center/cover}
+.event-copy{padding:34px;display:flex;flex-direction:column;justify-content:center}
+.event-copy small{color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-size:10px}
+.event-copy h3{font:500 29px/1.15 var(--serif);margin:12px 0}
+.event-copy p{color:var(--muted);font-size:13px;margin:0 0 22px}
+footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:#aaa59a;font-size:11px}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.footer-brand{font:18px var(--serif);color:var(--gold2)}
+.preview-label{position:fixed;right:12px;bottom:12px;z-index:10;background:#c7a66a;color:#191a19;padding:7px 10px;font-size:10px;letter-spacing:1px;text-transform:uppercase;box-shadow:0 4px 20px #0006}
+@media(max-width:800px){
+ .wrap{width:min(100% - 34px,650px)}
+ .nav{min-height:72px}
+ .menu-btn{display:block}
+ .navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#17191b;border-bottom:1px solid var(--line);padding:18px 24px 22px;flex-direction:column;align-items:stretch;gap:16px}
+ .navlinks.open{display:flex}
+ .nav-cta{text-align:center}
+ .hero{min-height:465px;background-position:58% center}
+ .hero-content{padding:66px 0}
+ .hero p{font-size:14px}
+ section{padding:62px 0}
+ .about-grid{grid-template-columns:1fr;gap:28px}
+ .about-art{min-height:245px;order:-1}
+ .discovery{padding-top:38px}
+ .cards{grid-template-columns:1fr;gap:11px}
+ .card{min-height:132px;padding:21px}
+ .stat-grid{gap:12px}
+ .stat strong{font-size:29px}
+ .stat span{font-size:9px;letter-spacing:1px}
+ .history-grid{grid-template-columns:1fr;gap:14px}
+ .history-img{height:190px}
+ .event-panel{grid-template-columns:1fr}
+ .event-photo{min-height:220px}
+ .event-copy{padding:25px}
+ .footer-row{flex-direction:column;text-align:center}
+}
+@media(max-width:430px){
+ .wrap{width:calc(100% - 28px)}
+ .brand-title{font-size:19px}
+ .brand-sub{font-size:8px;letter-spacing:1.7px}
+ .emblem{width:40px;height:40px}
+ .hero{min-height:480px}
+ .hero h1{font-size:39px}
+ .actions{display:grid;grid-template-columns:1fr}
+ .btn{width:100%}
+ .stat-grid{grid-template-columns:1fr;gap:22px}
+ .stat{display:grid;grid-template-columns:1fr;gap:2px}
+ .stat-rule{margin-top:8px}
+ .hero:after{inset:9px}
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="SadatShajra home">
+      <div class="emblem">س</div>
+      <div><div class="brand-title">SadatShajra</div><div class="brand-sub">A living record of heritage</div></div>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+    <nav class="navlinks" id="navLinks">
+      <a href="#about">About</a><a href="#family">Family</a><a href="#history">Heritage</a><a href="#events">Events</a>
+      <a class="nav-cta" href="#family">Explore the family record</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="eyebrow">Preserving lineage • Honouring legacy</div>
+        <h1>Our roots tell the story<br>of <span>who we are.</span></h1>
+        <p>A thoughtful digital home for family lineage, ancestral history, memories and the stories passed from one generation to the next.</p>
+        <div class="actions">
+          <a class="btn" href="#family">Explore family heritage</a>
+          <a class="btn outline" href="#about">Discover our story</a>
+        </div>
+        <div class="hero-note">Manglor Sayedan heritage archive</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <div class="kicker">About Manglor Sayedan</div>
+        <h2>A heritage preserved with care.</h2>
+        <p>Every family carries a history worth protecting. This platform brings together the family tree, remembered ancestors, photographs and important milestones in one carefully organised place.</p>
+        <p>Our purpose is to preserve family knowledge with respect, clarity and accuracy — so future generations can learn about the people and stories that shaped their roots.</p>
+      </div>
+      <div class="about-art" role="img" aria-label="Decorative heritage architecture photograph">
+        <div class="art-caption">Roots • Memory • Generations</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="discovery" id="family">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Explore the heritage archive</div>
+        <h2>Discover your family history</h2>
+        <p>Choose a section to explore the family record.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="#family"><span class="card-num">01 / LINEAGE</span><span class="card-arrow">↗</span><h3>Family tree</h3><p>Explore family members and their ancestral connections.</p></a>
+        <a class="card" href="#family"><span class="card-num">02 / GENERATIONS</span><span class="card-arrow">↗</span><h3>Family tree and view</h3><p>See the family structure in a clear visual view.</p></a>
+        <a class="card" href="#family"><span class="card-num">03 / DISCOVERY</span><span class="card-arrow">↗</span><h3>Family search and print</h3><p>Find family members and prepare a readable family record.</p></a>
+      </div>
+      <div class="stats">
+        <div class="stats-title">The family record at a glance</div>
+        <div class="stat-grid">
+          <div class="stat"><strong>—</strong><span>Family members</span><div class="stat-rule"><i style="--w:72%"></i></div></div>
+          <div class="stat"><strong>—</strong><span>Generations</span><div class="stat-rule"><i style="--w:54%"></i></div></div>
+          <div class="stat"><strong>—</strong><span>Family branches</span><div class="stat-rule"><i style="--w:84%"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="history" id="history">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Stories that connect generations</div>
+        <h2>Ancestors &amp; legacy</h2>
+        <p>Remembering the people, places and moments that form our shared history.</p>
+      </div>
+      <div class="history-grid">
+        <article class="history-card"><div class="history-img"></div><div class="history-body"><small>Family history</small><h3>Our ancestral roots</h3><p>Preserving verified family history and the knowledge shared by elders.</p></div></article>
+        <article class="history-card"><div class="history-img"></div><div class="history-body"><small>Biographies</small><h3>Lives worth remembering</h3><p>Stories and biographies that give each generation a human voice.</p></div></article>
+        <article class="history-card"><div class="history-img"></div><div class="history-body"><small>Archive</small><h3>Memories &amp; photographs</h3><p>A respectful place for family photographs and historical documents.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="events" id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Together across generations</div>
+        <h2>Family events &amp; gatherings</h2>
+        <p>Keep important family occasions and shared memories in one place.</p>
+      </div>
+      <div class="event-panel">
+        <div class="event-photo" role="img" aria-label="Decorative gathering photograph placeholder"></div>
+        <div class="event-copy"><small>From the family archive</small><h3>Moments that bring us together</h3><p>Event photographs and details can be presented here. The image area stays at a fixed proportion on desktop and mobile, while each event can open its own detail page.</p><a class="btn outline" href="#events">View family events</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row"><div class="footer-brand">SadatShajra</div><div>Preserving heritage with accuracy, dignity and care.</div><div>Homepage design preview • Not connected to live records</div></div>
+</footer>
+<div class="preview-label">Design preview only</div>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{
+  const open=navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded',String(open));
+  menuBtn.textContent=open?'✕ Close':'☰ Menu';
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  navLinks.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded','false');
+  menuBtn.textContent='☰ Menu';
+}));
+</script>
+</body>
+</html>
