@@ -1,17 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manglor Sadat Heritage Articles | Sadat Shajra</title>
-<style>
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f5f3ed}
-iframe{display:block;width:100%;height:100%;border:0}
-</style>
-<meta name="description" content="Read articles about Manglor Sadat family heritage, history, traditions and ancestral stories.">
+<title>Biographies & Ancestor Stories | Sadat Shajra</title>
+<meta name="description" content="Explore published biographies and ancestral stories of Manglor Sadat, with photographs and histories preserved for future generations.">
 <link rel="canonical" href="https://sadatshajra.com/articles.html">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#17191b;--panel:#222629;--panel2:#292e31;--gold:#c7a66a;--gold2:#e0c58e;--ivory:#f3eee3;--muted:#b8b3a8;--line:rgba(210,181,126,.25)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ivory);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}.topline{height:4px;background:linear-gradient(90deg,#7c6037,var(--gold2),#7c6037)}
+header{background:#141618;border-bottom:1px solid var(--line);padding:22px 20px}
+.header-inner,.wrap{width:min(1080px,calc(100% - 40px));margin:auto}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font:22px Georgia,serif;color:var(--gold2)}.nav{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);padding:9px 15px;color:var(--gold2);background:transparent;font-size:13px;cursor:pointer}
+.btn:hover{background:var(--gold);color:#17191b}
+.hero{text-align:center;padding:62px 20px 40px;background:radial-gradient(ellipse at 50% 0%,rgba(199,166,106,.1),transparent 65%)}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1{font:500 clamp(32px,5vw,48px)/1.15 Georgia,serif;margin:12px 0;color:var(--ivory)}
+.hero p{color:var(--muted);max-width:650px;margin:0 auto}
+.wrap{padding-bottom:75px}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:12px 0 25px;flex-wrap:wrap}
+input{flex:1;min-width:220px;background:#202326;border:1px solid var(--line);padding:13px 15px;color:var(--ivory);font:inherit;outline:none}
+input:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid rgba(255,255,255,.08);transition:.25s;min-width:0}
+.card:hover{transform:translateY(-4px);border-color:rgba(199,166,106,.65);box-shadow:0 15px 32px #0004}
+.photo{height:205px;background:#303437;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}.no-photo{height:100%;display:grid;place-items:center;color:var(--gold2);font:44px Georgia,serif;background:linear-gradient(145deg,#303437,#1e2224)}
+.card-body{padding:20px;display:flex;flex-direction:column;flex:1}.card small{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.card h2{font:500 23px/1.25 Georgia,serif;margin:8px 0;color:var(--ivory);overflow-wrap:anywhere}
+.card h3{font-size:14px;color:var(--gold2);font-weight:500;margin:0 0 9px}
+.excerpt{font-size:13px;color:var(--muted);margin:0;line-height:1.8;white-space:pre-wrap}
+.read{margin-top:auto;padding-top:18px;color:var(--gold2);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.status{text-align:center;padding:55px 15px;color:var(--muted);border:1px solid var(--line);background:#202326}
+.detail{max-width:850px;margin:0 auto;background:var(--panel);border:1px solid var(--line);padding:clamp(20px,4vw,42px)}
+.detail h2{font:500 clamp(26px,4vw,38px)/1.2 Georgia,serif;margin:8px 0;color:var(--ivory)}
+.detail h3{font:500 18px Georgia,serif;color:var(--gold2);margin:0 0 20px}
+.detail img{display:block;max-width:100%;max-height:560px;object-fit:contain;margin:20px auto;border:1px solid var(--line)}
+.story{font-size:15px;line-height:2;color:#d5d0c6;white-space:pre-wrap;overflow-wrap:anywhere}
+.detail-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#928d83;font-size:11px}
+[dir=rtl]{text-align:right}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}.photo{height:220px}.header-inner{align-items:flex-start;flex-direction:column}.hero{padding:45px 15px 30px}.wrap{width:calc(100% - 28px)}.toolbar{align-items:stretch}.toolbar input{width:100%;flex:auto}}
+</style>
 </head>
 <body>
-<iframe title="Manglor Sayedan Family Articles" src="index.html?articles=1"></iframe>
+<div class="topline"></div>
+<header><div class="header-inner"><a class="brand" href="index.html">Sadat Shajra</a><nav class="nav"><a class="btn" href="index.html">← Home</a><a class="btn" href="ancestor-history.html">Ancestor histories</a><button class="btn" id="languageToggle" type="button">اردو</button></nav></div></header>
+<section class="hero"><div class="kicker">Manglor Sadat · Heritage & memories</div><h1 id="pageHeading">Biographies & ancestral stories</h1><p id="pageIntro">Discover the lives, memories and contributions recorded by our family. Select a biography to read its complete story.</p></section>
+<main class="wrap"><div id="listingView"><div class="toolbar"><input id="searchInput" type="search" placeholder="Search biographies by name or title..." aria-label="Search biographies"></div><div id="biographyList" class="grid"><div class="status">Loading published biographies…</div></div></div><section id="detailView" class="detail" hidden></section></main>
+<footer>Manglor Sadat Family Heritage</footer>
+<script>
+const SUPABASE_URL="https://mkpgibnfftqihoztpnhy.supabase.co";
+const SUPABASE_KEY="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let biographies=[];
+let language=localStorage.getItem("manglorLanguage")||"en";
+const params=new URLSearchParams(location.search);
+const selectedId=params.get("id");
+const $=id=>document.getElementById(id);
+function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function textFor(item,english,urdu){return language==="ur"?(item[urdu]||item[english]||""):(item[english]||item[urdu]||"");}
+function excerpt(value,max=190){const clean=String(value||"").trim();return clean.length>max?clean.slice(0,max).trim()+"…":clean;}
+function renderList(){
+ const term=$("searchInput").value.trim().toLocaleLowerCase();
+ const filtered=biographies.filter(item=>[item.ancestor_name,item.title,item.history,item.ancestor_name_ur,item.title_ur,item.history_ur].some(v=>String(v||"").toLocaleLowerCase().includes(term)));
+ const list=$("biographyList");
+ if(!filtered.length){list.innerHTML='<div class="status" style="grid-column:1/-1">No published biographies found.</div>';return;}
+ list.innerHTML=filtered.map(item=>{
+  const name=textFor(item,"ancestor_name","ancestor_name_ur");
+  const title=textFor(item,"title","title_ur");
+  const story=textFor(item,"history","history_ur");
+  const dir=language==="ur"?"rtl":"ltr";
+  const photo=item.photo_url?'<img loading="lazy" src="'+safe(item.photo_url)+'" alt="'+safe(name)+'">':'<div class="no-photo" aria-label="No photograph available">✦</div>';
+  return '<a class="card" href="articles.html?id='+encodeURIComponent(item.id)+'"><div class="photo">'+photo+'</div><div class="card-body"><small>Family biography</small><h2 dir="'+dir+'">'+safe(name)+'</h2>'+(title?'<h3 dir="'+dir+'">'+safe(title)+'</h3>':'')+'<p class="excerpt" dir="'+dir+'">'+safe(excerpt(story))+'</p><span class="read">Read full biography →</span></div></a>';
+ }).join("");
+}
+function renderDetail(item){
+ $("listingView").hidden=true;
+ const name=textFor(item,"ancestor_name","ancestor_name_ur");
+ const title=textFor(item,"title","title_ur");
+ let story=textFor(item,"history","history_ur");
+ const dir=(language==="ur"||(!item.history&&item.history_ur&&language==="en"))?"rtl":"ltr";
+ const isUrduFallback=language==="en"&&!item.history&&!!item.history_ur;
+ $("detailView").hidden=false;
+ $("detailView").innerHTML='<div class="detail-actions"><a class="btn" href="articles.html">← All biographies</a><a class="btn" href="ancestor-history.html">Ancestor histories</a></div><div class="kicker">Manglor Sadat · Family biography</div><h2 dir="'+(language==="ur"?"rtl":"ltr")+'">'+safe(name)+'</h2>'+(title?'<h3 dir="'+(language==="ur"?"rtl":"ltr")+'">'+safe(title)+'</h3>':'')+(item.photo_url?'<img src="'+safe(item.photo_url)+'" alt="'+safe(name)+'">':'')+(isUrduFallback?'<p class="excerpt">Original Urdu biography (English version not available).</p>':'')+'<div class="story" dir="'+dir+'">'+safe(story||"No biography text is available yet.")+'</div>';
+}
+async function start(){
+ $("languageToggle").textContent=language==="ur"?"English":"اردو";
+ $("searchInput").addEventListener("input",renderList);
+ $("languageToggle").addEventListener("click",()=>{
+  language=language==="en"?"ur":"en";localStorage.setItem("manglorLanguage",language);
+  $("languageToggle").textContent=language==="ur"?"English":"اردو";
+  if(selectedId){const item=biographies.find(x=>String(x.id)===selectedId);if(item)renderDetail(item);}
+  else renderList();
+ });
+ const {data,error}=await db.from("ancestor_histories").select("id,ancestor_name,title,history,ancestor_name_ur,title_ur,history_ur,photo_url").eq("published",true).order("ancestor_name");
+ if(error){console.error(error);$("biographyList").innerHTML='<div class="status" style="grid-column:1/-1">Biographies could not be loaded. Please refresh the page later.</div>';return;}
+ biographies=data||[];
+ if(selectedId){
+  const item=biographies.find(x=>String(x.id)===selectedId);
+  if(item)renderDetail(item);
+  else $("biographyList").innerHTML='<div class="status" style="grid-column:1/-1">This biography is unavailable or is no longer published. <a href="articles.html" style="color:var(--gold2)">View all biographies</a>.</div>';
+ }else renderList();
+}
+start();
+</script>
 </body>
 </html>
