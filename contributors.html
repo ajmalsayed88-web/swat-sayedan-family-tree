@@ -101,7 +101,8 @@ async function checkAdmin(){
  const {data,error}=await db.from("family_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
  if(error){$("adminStatus").textContent="Administrator check failed: "+error.message;return;}
  isAdmin=!!data;$("adminLoginBox").classList.toggle("hidden",isAdmin);$("adminEditor").classList.toggle("hidden",!isAdmin);
- if(isAdmin){$("adminStatus").textContent="Administrator signed in.";await loadContributions();}
+ if(isAdmin)$("adminStatus").textContent="Administrator signed in.";
+ await loadContributions();
 }
 $("loginButton").addEventListener("click",async()=>{ $("adminStatus").textContent="Signing in…";const {error}=await db.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});if(error){$("adminStatus").textContent="Login failed: "+error.message;return;}await checkAdmin();});
 $("logoutButton").addEventListener("click",async()=>{await db.auth.signOut();isAdmin=false;resetForm();await checkAdmin();$("adminStatus").textContent="Signed out.";});
@@ -120,7 +121,7 @@ $("contributionForm").addEventListener("submit",async event=>{
  if(result.error){$("adminStatus").textContent="Could not save contribution: "+result.error.message;$("saveButton").disabled=false;return;}
  $("adminStatus").textContent="Contribution saved.";resetForm();$("saveButton").disabled=false;await loadContributions();
 });
-loadContributions();
+checkAdmin();
 db.auth.onAuthStateChange(()=>{setTimeout(checkAdmin,0);});
 </script>
 </body>
