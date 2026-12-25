@@ -1,0 +1,25 @@
+/* Manglor Sadat global charcoal-and-gold side navigation */
+:root{--ms-nav-bg:#191b1d;--ms-nav-panel:#222629;--ms-nav-gold:#d5b779;--ms-nav-text:#f3eee3}
+.ms-menu-trigger{position:fixed;z-index:10020;top:18px;left:18px;width:50px;height:50px;display:grid;place-items:center;border:1px solid rgba(213,183,121,.72);border-radius:14px;background:rgba(25,27,29,.94);color:var(--ms-nav-gold);box-shadow:0 8px 26px #0005;cursor:pointer;backdrop-filter:blur(10px);transition:transform .2s,background .2s}
+.ms-menu-trigger:hover{background:#303234;transform:translateY(-1px)}
+.ms-menu-trigger svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+.ms-side-backdrop{position:fixed;inset:0;z-index:10021;background:rgba(0,0,0,.62);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.ms-side-panel{position:fixed;z-index:10022;inset:0 auto 0 0;width:min(350px,88vw);padding:25px 20px 28px;background:linear-gradient(160deg,#292d30,#191b1d 62%);border-right:1px solid rgba(213,183,121,.42);box-shadow:18px 0 55px #0008;transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility .28s;overflow-y:auto;color:var(--ms-nav-text);font-family:inherit}
+.ms-side-open .ms-side-backdrop{opacity:1;visibility:visible}
+.ms-side-open .ms-side-panel{transform:translateX(0);visibility:visible}
+.ms-side-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 22px;border-bottom:1px solid rgba(213,183,121,.25)}
+.ms-side-brand{font:600 23px Georgia,serif;color:var(--ms-nav-text);letter-spacing:.3px}
+.ms-side-tag{margin-top:4px;color:var(--ms-nav-gold);font-size:9px;letter-spacing:1.6px;text-transform:uppercase}
+.ms-side-close{width:38px;height:38px;border:1px solid rgba(213,183,121,.35);border-radius:10px;background:#17191b;color:#e8d3a5;font-size:24px;cursor:pointer}
+.ms-side-label{margin:23px 8px 9px;color:#bca779;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.ms-side-links{display:grid;gap:5px}
+.ms-side-links a{display:flex;align-items:center;gap:13px;min-height:48px;padding:9px 12px;border:1px solid transparent;border-radius:10px;color:#e8e3d9;text-decoration:none;font-size:13px;transition:background .18s,border-color .18s,color .18s}
+.ms-side-links a:hover,.ms-side-links a[aria-current=page]{background:rgba(213,183,121,.12);border-color:rgba(213,183,121,.3);color:#f2d99f}
+.ms-side-links svg{width:19px;height:19px;flex:none;stroke:var(--ms-nav-gold);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ms-side-foot{margin:25px 8px 0;padding-top:15px;border-top:1px solid rgba(213,183,121,.2);color:#a9a398;font-size:10px;letter-spacing:.5px}
+body.ms-side-open{overflow:hidden}
+@media(min-width:900px){.ms-menu-trigger{top:22px;left:22px}}
+@media print{.ms-menu-trigger,.ms-side-panel,.ms-side-backdrop{display:none!important}}
+
+/* Keep the homepage brand clear of the fixed menu control. */
+@media(min-width:0px){.nav .brand{margin-left:64px}.navlinks{display:none!important}}

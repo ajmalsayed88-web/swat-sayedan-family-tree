@@ -45,5 +45,7 @@ function date(v){const d=new Date(v+"T00:00:00");return Number.isNaN(d.getTime()
 async function load(){const id=new URLSearchParams(location.search).get("id");if(!id){document.getElementById("eventContent").innerHTML='<div class="status">Event not found. <a href="events.html">Return to events</a></div>';return;}const {data,error}=await db.from("family_events").select("*").eq("id",id).maybeSingle();if(error||!data){document.getElementById("eventContent").innerHTML='<div class="status">This event could not be found. <a href="events.html">Return to events</a></div>';return;}const image=data.image_path?db.storage.from("family-gallery").getPublicUrl(data.image_path).data.publicUrl:"";document.getElementById("eventContent").innerHTML=(image?'<img class="cover" src="'+esc(image)+'" alt="'+esc(data.title)+'">':'')+'<div class="content"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date(data.event_date)+'</span>'+(data.location?'<span><i class="fa-solid fa-location-dot"></i> '+esc(data.location)+'</span>':'')+'</div><h1>'+esc(data.title)+'</h1><div class="description">'+esc(data.description)+'</div></div>';document.title=data.title+" | Manglor Sadat Events";}
 load();
 </script>
+
+<script src="assets/manglor-side-navigation.js" defer></script>
 </body>
 </html>
