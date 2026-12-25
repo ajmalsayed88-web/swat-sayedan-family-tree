@@ -84,17 +84,30 @@ section{padding:78px 0}
 .stat span{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
 .stat-rule{position:relative;height:1px;background:rgba(199,166,106,.22);margin:18px auto 0;max-width:170px;overflow:visible}
 .stat-rule i{position:absolute;left:50%;top:50%;display:block;width:7px;height:7px;border:1px solid var(--gold2);background:#1d2022;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 5px rgba(199,166,106,.08)}
-.history{background:#17191b}
-.history-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.history-card{display:block;color:inherit;text-decoration:none;background:#222629;border:1px solid rgba(255,255,255,.07);overflow:hidden}
-.history-img{height:165px;background-size:cover;background-position:center}
-.history-card:nth-child(1) .history-img{background-image:url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80")}
-.history-card:nth-child(2) .history-img{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80")}
-.history-card:nth-child(3) .history-img{background-image:url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80")}
-.history-body{padding:19px 20px 21px}
+.history{background:radial-gradient(ellipse at 50% 0%,rgba(199,166,106,.075),transparent 48%),#17191b;position:relative;overflow:hidden}
+.history .section-head{max-width:680px;margin:0 auto 34px}
+.ancestor-feature{position:relative;display:grid;grid-template-columns:190px 1fr;align-items:center;gap:30px;margin:0 0 24px;padding:30px 38px;background:linear-gradient(110deg,#292b2b,#202426 62%,#29251f);border:1px solid rgba(199,166,106,.38);overflow:hidden}
+.ancestor-feature:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(199,166,106,.12);border-radius:50%;right:-75px;top:-120px;box-shadow:0 0 0 18px rgba(199,166,106,.025),0 0 0 38px rgba(199,166,106,.02);pointer-events:none}
+.ancestor-seal{width:148px;height:148px;margin:auto;display:grid;place-items:center;border:1px solid rgba(199,166,106,.65);border-radius:50%;color:var(--gold2);font:48px var(--serif);position:relative}
+.ancestor-seal:before,.ancestor-seal:after{content:"";position:absolute;inset:9px;border:1px solid rgba(199,166,106,.28);border-radius:50%}
+.ancestor-seal:after{inset:-8px;border-style:dashed;opacity:.5}
+.ancestor-feature small{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:9px}
+.ancestor-feature h3{font:500 clamp(22px,3vw,31px)/1.2 var(--serif);color:var(--ivory);margin:10px 0}
+.ancestor-feature p{font-size:13px;color:var(--muted);margin:0;max-width:620px;line-height:1.8}
+.ancestor-feature a{display:inline-flex;margin-top:17px;color:var(--gold2);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(199,166,106,.5);padding-bottom:5px}
+.history-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.history-card{display:flex;flex-direction:column;color:inherit;text-decoration:none;background:#222629;border:1px solid rgba(255,255,255,.08);overflow:hidden;min-width:0;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.history-card:hover{transform:translateY(-5px);border-color:rgba(199,166,106,.55);box-shadow:0 16px 34px rgba(0,0,0,.22)}
+.history-img{height:190px;background-size:cover;background-position:center;position:relative}
+.history-img:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,17,18,.48),transparent 70%)}
+.history-card:nth-child(1) .history-img{background-image:url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85")}
+.history-card:nth-child(2) .history-img{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85")}
+.history-card:nth-child(3) .history-img{background-image:url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85")}
+.history-body{padding:22px 22px 24px;flex:1}
 .history-body small{color:var(--gold);letter-spacing:1.6px;text-transform:uppercase;font-size:9px}
-.history-body h3{font:500 20px var(--serif);margin:7px 0}
-.history-body p{font-size:12px;color:var(--muted);margin:0}
+.history-body h3{font:500 21px/1.2 var(--serif);margin:9px 0;color:var(--ivory)}
+.history-body p{font-size:12px;color:var(--muted);margin:0;line-height:1.75}
+.history-link{display:inline-block;margin-top:17px;color:var(--gold2);font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
 .events{background:#202326}
 .event-panel{display:grid;grid-template-columns:1.1fr .9fr;background:#292e31;border:1px solid var(--line)}
 .event-photo{min-height:270px;background:
@@ -129,8 +142,10 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
  .stat strong{font-size:38px}
  .stat span{font-size:9px;letter-spacing:1px}
  .stat+.stat{border-left:1px solid rgba(199,166,106,.18)}
+ .ancestor-feature{grid-template-columns:1fr;gap:18px;padding:25px 22px;text-align:center}
+ .ancestor-seal{width:112px;height:112px;font-size:38px}
  .history-grid{grid-template-columns:1fr;gap:14px}
- .history-img{height:190px}
+ .history-img{height:205px}
  .event-panel{grid-template-columns:1fr}
  .event-photo{min-height:220px}
  .event-copy{padding:25px}
@@ -262,10 +277,19 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
         <h2>Ancestors &amp; legacy</h2>
         <p>Remembering the people, places and moments that form our shared history.</p>
       </div>
+      <div class="ancestor-feature">
+        <div class="ancestor-seal" aria-hidden="true">س</div>
+        <div>
+          <small>Honouring our ancestral roots</small>
+          <h3>Hazrat Syed Ali Tirmizi (رحمتہ اللہ علیہ) (Pir Baba)</h3>
+          <p>A featured place in the Manglor Sadat heritage archive, dedicated to remembering our ancestral roots with respect and care.</p>
+          <a href="ancestor-history.html">Explore ancestral history ↗</a>
+        </div>
+      </div>
       <div class="history-grid">
-        <a class="history-card" href="ancestor-history.html"><div class="history-img"></div><div class="history-body"><small>Family history</small><h3>Our ancestral roots</h3><p>Preserving verified family history and the knowledge shared by elders.</p></div></a>
-        <a class="history-card" href="articles.html"><div class="history-img"></div><div class="history-body"><small>Biographies</small><h3>Lives worth remembering</h3><p>Stories and biographies that give each generation a human voice.</p></div></a>
-        <a class="history-card" href="family-tree.html"><div class="history-img"></div><div class="history-body"><small>Archive</small><h3>Memories &amp; photographs</h3><p>A respectful place for family photographs and historical documents.</p></div></a>
+        <a class="history-card" href="ancestor-history.html"><div class="history-img" role="img" aria-label="Mountain landscape"></div><div class="history-body"><small>Family history</small><h3>Our ancestral roots</h3><p>Preserving verified family history and the knowledge shared by elders.</p><span class="history-link">Explore history ↗</span></div></a>
+        <a class="history-card" href="articles.html"><div class="history-img" role="img" aria-label="Historic landscape"></div><div class="history-body"><small>Biographies</small><h3>Lives worth remembering</h3><p>Stories and biographies that give each generation a human voice.</p><span class="history-link">Read biographies ↗</span></div></a>
+        <a class="history-card" href="family-tree.html"><div class="history-img" role="img" aria-label="Water and landscape"></div><div class="history-body"><small>Archive</small><h3>Memories &amp; photographs</h3><p>A respectful place for family photographs and historical documents.</p><span class="history-link">Explore archive ↗</span></div></a>
       </div>
     </div>
   </section>
