@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contributions & Achievements | Manglor Sadat — Sadat Shajra</title>
+<meta name="description" content="Recognising the people whose service, knowledge and dedication have made a meaningful contribution to Manglor Sadat.">
+<link rel="canonical" href="https://sadatshajra.com/contributors.html">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#17191b;--panel:#222629;--panel2:#292e31;--gold:#c7a66a;--gold2:#e0c58e;--ivory:#f3eee3;--muted:#b8b3a8;--line:rgba(210,181,126,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ivory);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
+.topline{height:4px;background:linear-gradient(90deg,#7c6037,var(--gold2),#7c6037)}
+header{background:#141618;border-bottom:1px solid var(--line);padding:20px}
+.header-inner,.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:23px Georgia,serif;color:var(--gold2)}.nav{display:flex;gap:9px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid var(--gold);color:var(--gold2);background:transparent;font-size:12px;cursor:pointer}.btn:hover,.btn.primary{background:var(--gold);color:#17191b}
+.hero{text-align:center;padding:72px 20px 46px;background:radial-gradient(ellipse at 50% 0%,rgba(199,166,106,.12),transparent 65%)}.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}h1{font:500 clamp(34px,5vw,52px)/1.12 Georgia,serif;margin:13px 0;color:var(--ivory)}.hero p{max-width:730px;margin:0 auto;color:var(--muted);font-size:14px}
+.wrap{padding-bottom:70px}.intro-note{max-width:850px;margin:0 auto 28px;padding:18px 22px;border-left:2px solid var(--gold);background:#202326;color:#c9c2b5;font-size:13px}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:20px 0 24px}.toolbar input,.toolbar select{min-height:46px;background:#202326;border:1px solid var(--line);padding:11px 14px;color:var(--ivory);outline:none}.toolbar input{flex:1;min-width:220px}.toolbar select{min-width:210px}.toolbar input:focus,.toolbar select:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.person-card{display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid rgba(255,255,255,.08);transition:.25s}.person-card:hover{transform:translateY(-4px);border-color:rgba(199,166,106,.65);box-shadow:0 15px 32px #0004}.portrait{height:230px;background:#303437;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover;display:block}.no-photo{height:100%;display:grid;place-items:center;color:var(--gold2);font:58px Georgia,serif;background:radial-gradient(circle,rgba(199,166,106,.14),transparent 58%),linear-gradient(145deg,#303437,#1e2224)}
+.person-body{padding:21px;display:flex;flex-direction:column;flex:1}.person-body small{font-size:9px;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase}.person-body h2{font:500 24px/1.2 Georgia,serif;margin:9px 0 4px;overflow-wrap:anywhere}.person-body h3{font-size:12px;font-weight:500;color:var(--gold2);margin:0 0 10px}.person-body p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 17px;white-space:pre-wrap}.read{margin-top:auto;padding-top:12px;color:var(--gold2);font-size:10px;letter-spacing:1.3px;text-transform:uppercase}
+.state{grid-column:1/-1;text-align:center;padding:48px 18px;color:var(--muted);border:1px solid var(--line);background:#202326}.detail{max-width:900px;margin:0 auto;background:var(--panel);border:1px solid var(--line)}.detail-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px;border-bottom:1px solid var(--line)}.detail-content{padding:clamp(22px,5vw,54px)}.detail-photo{display:block;width:100%;max-height:560px;object-fit:contain;background:#111;margin:0 auto 28px}.detail-category{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}.detail h2{font:500 clamp(30px,5vw,46px)/1.15 Georgia,serif;margin:10px 0 7px}.detail h3{font-size:15px;font-weight:500;color:var(--gold2);margin:0 0 25px}.detail h4{font:500 21px Georgia,serif;color:var(--gold2);margin:27px 0 9px}.story{font-size:15px;line-height:2;color:#d5d0c6;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-tools{margin:70px auto 0;padding:30px;background:linear-gradient(125deg,#111,#24211b);border:1px solid #6f6043;max-width:940px}.admin-tools h2{font:500 29px Georgia,serif;color:var(--gold2);margin:0 0 8px}.admin-tools>p{font-size:13px;color:#c3bbaa}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px}.admin-form label{display:block;color:#d9c69e;text-transform:uppercase;letter-spacing:.8px;font-size:10px;margin-bottom:7px}.admin-form input,.admin-form textarea,.admin-form select{width:100%;border:1px solid #6f6043;background:#f8f5ed;color:#171717;padding:13px;border-radius:0}.admin-form textarea{min-height:120px;resize:vertical}.wide{grid-column:1/-1}.admin-actions{display:flex;gap:10px;flex-wrap:wrap}.admin-actions button{min-height:42px}.hidden{display:none!important}#adminStatus{min-height:22px;color:var(--gold2);font-size:12px;margin-top:12px}#adminLoginBox{max-width:460px}#adminLoginBox input{display:block;width:100%;padding:12px;margin:9px 0;background:#f8f5ed;border:1px solid #6f6043;color:#171717}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#928d83;font-size:11px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.header-inner{align-items:flex-start;flex-direction:column}.hero{padding:48px 16px 32px}.wrap{width:calc(100% - 28px)}.grid{grid-template-columns:1fr}.portrait{height:240px}.toolbar{align-items:stretch}.toolbar input,.toolbar select{width:100%;flex:auto}.admin-tools{padding:23px 17px}.admin-form{grid-template-columns:1fr}.wide{grid-column:auto}.detail-top{padding:16px}}
+
+.admin-card-actions{display:flex;gap:8px;padding:0 20px 18px}.admin-card-actions .btn{flex:1}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="header-inner"><a class="brand" href="index.html">Sadat Shajra</a><nav class="nav"><a class="btn" href="index.html">← Home</a><a class="btn" href="ancestor-history.html">Heritage</a><a class="btn" href="events.html">Events archive</a></nav></div></header>
+<section class="hero"><div class="kicker">Manglor Sadat · Service & legacy</div><h1>Contributions &amp; Achievements</h1><p>Recognising the people whose service, knowledge, leadership and dedication have made a meaningful difference to our community.</p></section>
+<main class="wrap">
+<div class="intro-note">Every profile should reflect a real person's work and be supported by information shared or verified by the family. This showcase is dedicated to recognition, respect and an accurate community record.</div>
+<div id="listingView"><div class="toolbar"><input id="searchInput" type="search" placeholder="Search by person's name, contribution or achievement..." aria-label="Search contributions"><select id="categoryFilter" aria-label="Filter by contribution category"><option value="">All contribution categories</option><option>Education</option><option>Community Service</option><option>Leadership</option><option>Religious Service</option><option>Public Service</option><option>Arts &amp; Culture</option><option>Other</option></select></div><div id="contributionList" class="grid"><div class="state">Loading community contributions…</div></div></div>
+<section id="detailView" class="detail hidden"></section>
+<section class="admin-tools">
+<h2>Contribution Studio</h2><p>Authorised website administrators can add, update or remove contribution profiles. Only published profiles appear publicly.</p>
+<div id="adminLoginBox"><input id="adminEmail" type="email" placeholder="Administrator email" autocomplete="username"><input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password"><div class="admin-actions"><button class="btn primary" id="loginButton" type="button">Administrator login</button></div></div>
+<div id="adminEditor" class="hidden"><form id="contributionForm" class="admin-form">
+<input id="contributionId" type="hidden">
+<div><label for="personName">Person's full name *</label><input id="personName" maxlength="160" required></div>
+<div><label for="personCategory">Contribution category *</label><select id="personCategory" required><option value="">Choose a category</option><option>Education</option><option>Community Service</option><option>Leadership</option><option>Religious Service</option><option>Public Service</option><option>Arts &amp; Culture</option><option>Other</option></select></div>
+<div class="wide"><label for="personTitle">Role or recognition (optional)</label><input id="personTitle" maxlength="180" placeholder="For example: Teacher, community volunteer, public servant"></div>
+<div class="wide"><label for="personContribution">Contribution and background *</label><textarea id="personContribution" maxlength="12000" required placeholder="Describe the person's actual contribution to the community..."></textarea></div>
+<div class="wide"><label for="personAchievements">Achievements or notable work (optional)</label><textarea id="personAchievements" maxlength="8000" placeholder="Add verified achievements, projects or milestones..."></textarea></div>
+<div><label for="personPhoto">Photograph (JPG, PNG or WEBP; max 5 MB)</label><input id="personPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div>
+<div><label for="personPublished">Publication status</label><select id="personPublished"><option value="true">Published</option><option value="false">Draft — hidden from public</option></select></div>
+<div class="wide admin-actions"><button class="btn primary" id="saveButton" type="submit">Save contribution</button><button class="btn hidden" id="cancelButton" type="button">Cancel edit</button><button class="btn" id="logoutButton" type="button">Logout</button></div>
+</form></div><p id="adminStatus" role="status" aria-live="polite"></p>
+</section>
+</main>
+<footer>Manglor Sadat · Recognising service, preserving legacy</footer>
+<script>
+const SUPABASE_URL="https://mkpgibnfftqihoztpnhy.supabase.co";
+const SUPABASE_KEY="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+let contributions=[],isAdmin=false;
+const selectedId=new URLSearchParams(location.search).get("id");
+function photoUrl(path){return path?db.storage.from("family-gallery").getPublicUrl(path).data.publicUrl:"";}
+function excerpt(value,max=190){const clean=String(value||"").trim();return clean.length>max?clean.slice(0,max).trim()+"…":clean;}
+function filteredItems(){const term=$("searchInput").value.trim().toLocaleLowerCase();const category=$("categoryFilter").value;return contributions.filter(item=>(!category||item.category===category)&&[item.full_name,item.category,item.role_title,item.contribution,item.achievements].some(v=>String(v||"").toLocaleLowerCase().includes(term)));}
+function renderList(){
+ const items=filteredItems(),list=$("contributionList");
+ if(!items.length){list.innerHTML='<div class="state">No published contribution profiles match your search yet.</div>';return;}
+ list.innerHTML=items.map(item=>'<article class="person-card"><a href="contributors.html?id='+encodeURIComponent(item.id)+'"><div class="portrait">'+(item.photo_path?'<img loading="lazy" src="'+esc(photoUrl(item.photo_path))+'" alt="'+esc(item.full_name)+'">':'<div class="no-photo" aria-hidden="true">✦</div>')+'</div><div class="person-body"><small>'+esc(item.category)+'</small><h2>'+esc(item.full_name)+'</h2>'+(item.role_title?'<h3>'+esc(item.role_title)+'</h3>':'')+'<p>'+esc(excerpt(item.contribution))+'</p><span class="read">View contribution →</span></div></a>'+(isAdmin?'<div class="admin-card-actions"><button class="btn" type="button" data-edit="'+esc(item.id)+'">Edit</button><button class="btn" type="button" data-delete="'+esc(item.id)+'">Delete</button></div>':'')+'</article>').join("");
+ list.querySelectorAll("[data-edit]").forEach(button=>button.addEventListener("click",()=>startEdit(button.dataset.edit)));
+ list.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteContribution(button.dataset.delete)));
+}
+function renderDetail(item){
+ $("listingView").classList.add("hidden");const view=$("detailView");view.classList.remove("hidden");
+ view.innerHTML='<div class="detail-top"><a class="btn" href="contributors.html">← All contributions</a><a class="btn" href="events.html">Family events archive</a></div><div class="detail-content">'+(item.photo_path?'<img class="detail-photo" src="'+esc(photoUrl(item.photo_path))+'" alt="'+esc(item.full_name)+'">':'')+'<div class="detail-category">'+esc(item.category)+'</div><h2>'+esc(item.full_name)+'</h2>'+(item.role_title?'<h3>'+esc(item.role_title)+'</h3>':'')+'<h4>Contribution to the community</h4><div class="story">'+esc(item.contribution)+'</div>'+(item.achievements?'<h4>Achievements &amp; notable work</h4><div class="story">'+esc(item.achievements)+'</div>':'')+'</div>';
+ document.title=item.full_name+" — Contributions & Achievements | Sadat Shajra";
+}
+async function loadContributions(){
+ const {data,error}=await db.from("community_contributions").select("*").order("created_at",{ascending:false});
+ if(error){console.error(error);$("contributionList").innerHTML='<div class="state">Contributions could not be loaded. The contribution database setup may still be required.</div>';return;}
+ contributions=data||[];
+ if(selectedId){const item=contributions.find(x=>String(x.id)===selectedId);if(item)renderDetail(item);else $("contributionList").innerHTML='<div class="state">This profile is unavailable or is not published. <a href="contributors.html" style="color:var(--gold2)">View all contributions</a>.</div>';}
+ else renderList();
+}
+function resetForm(){ $("contributionForm").reset();$("contributionId").value="";$("cancelButton").classList.add("hidden");$("saveButton").textContent="Save contribution"; }
+function startEdit(id){
+ if(!isAdmin)return;const item=contributions.find(x=>String(x.id)===String(id));if(!item)return;
+ $("contributionId").value=item.id;$("personName").value=item.full_name||"";$("personCategory").value=item.category||"";$("personTitle").value=item.role_title||"";$("personContribution").value=item.contribution||"";$("personAchievements").value=item.achievements||"";$("personPublished").value=String(!!item.published);$("personPhoto").value="";
+ $("cancelButton").classList.remove("hidden");$("saveButton").textContent="Update contribution";$("adminStatus").textContent="Editing "+item.full_name; $("adminEditor").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function deleteContribution(id){
+ if(!isAdmin||!confirm("Delete this contribution profile?"))return;
+ const {error}=await db.from("community_contributions").delete().eq("id",id);
+ if(error){$("adminStatus").textContent="Delete failed: "+error.message;return;}
+ $("adminStatus").textContent="Contribution removed.";await loadContributions();
+}
+async function checkAdmin(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){isAdmin=false;$("adminLoginBox").classList.remove("hidden");$("adminEditor").classList.add("hidden");await loadContributions();return;}
+ const {data,error}=await db.from("family_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
+ if(error){$("adminStatus").textContent="Administrator check failed: "+error.message;return;}
+ isAdmin=!!data;$("adminLoginBox").classList.toggle("hidden",isAdmin);$("adminEditor").classList.toggle("hidden",!isAdmin);
+ if(isAdmin)$("adminStatus").textContent="Administrator signed in.";
+ await loadContributions();
+}
+$("loginButton").addEventListener("click",async()=>{ $("adminStatus").textContent="Signing in…";const {error}=await db.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});if(error){$("adminStatus").textContent="Login failed: "+error.message;return;}await checkAdmin();});
+$("logoutButton").addEventListener("click",async()=>{await db.auth.signOut();isAdmin=false;resetForm();await checkAdmin();$("adminStatus").textContent="Signed out.";});
+$("cancelButton").addEventListener("click",()=>resetForm());
+$("searchInput").addEventListener("input",renderList);$("categoryFilter").addEventListener("change",renderList);
+$("contributionForm").addEventListener("submit",async event=>{
+ event.preventDefault();if(!isAdmin)return;
+ const id=$("contributionId").value;const file=$("personPhoto").files[0];const full_name=$("personName").value.trim(),category=$("personCategory").value,contribution=$("personContribution").value.trim();
+ if(!full_name||!category||!contribution){$("adminStatus").textContent="Please complete the name, category and contribution.";return;}
+ if(file&&(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)){$("adminStatus").textContent="Choose a JPG, PNG or WEBP image smaller than 5 MB.";return;}
+ $("saveButton").disabled=true;$("adminStatus").textContent="Saving contribution…";
+ let image_path=contributions.find(x=>String(x.id)===String(id))?.photo_path||null;
+ if(file){const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";const path="contributions/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await db.storage.from("family-gallery").upload(path,file,{contentType:file.type,upsert:false});if(uploadError){$("adminStatus").textContent="Photograph upload failed: "+uploadError.message;$("saveButton").disabled=false;return;}image_path=path;}
+ const payload={full_name,category,role_title:$("personTitle").value.trim()||null,contribution,achievements:$("personAchievements").value.trim()||null,image_path,published:$("personPublished").value==="true"};
+ let result;if(id)result=await db.from("community_contributions").update(payload).eq("id",id);else result=await db.from("community_contributions").insert({...payload,created_by:(await db.auth.getUser()).data.user.id});
+ if(result.error){$("adminStatus").textContent="Could not save contribution: "+result.error.message;$("saveButton").disabled=false;return;}
+ $("adminStatus").textContent="Contribution saved.";resetForm();$("saveButton").disabled=false;await loadContributions();
+});
+checkAdmin();
+db.auth.onAuthStateChange(()=>{setTimeout(checkAdmin,0);});
+</script>
+</body>
+</html>

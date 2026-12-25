@@ -193,8 +193,26 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
 .event-copy .home-event-link{display:inline-flex;align-items:center;gap:9px;margin-top:8px;color:#d9bd83;text-decoration:none;font-size:11px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid rgba(199,166,106,.5);padding-bottom:7px}
 .event-copy .home-event-link:hover{color:#fff}
 @media(max-width:800px){.event-panel{grid-template-columns:1fr}.event-photo{aspect-ratio:16/9;min-height:0}.event-photo img{padding:8px}}
+
+/* Community contributions showcase */
+.contributions{background:radial-gradient(ellipse at 50% 0%,rgba(199,166,106,.08),transparent 58%),#202326}
+.contribution-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.contribution-home-card{min-width:0;display:flex;flex-direction:column;background:#17191b;border:1px solid rgba(199,166,106,.28);overflow:hidden;transition:transform .25s,border-color .25s}
+.contribution-home-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.contribution-home-card>img{width:100%;height:210px;object-fit:cover;background:#292e31}
+.contribution-home-symbol{height:210px;display:grid;place-items:center;background:radial-gradient(circle,rgba(199,166,106,.15),transparent 58%),#17191b;color:var(--gold2);font:64px Georgia,serif}
+.contribution-home-body{padding:22px;display:flex;flex:1;flex-direction:column}
+.contribution-home-body small{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold)}
+.contribution-home-body h3{font:500 24px/1.2 Georgia,serif;margin:9px 0 5px;color:var(--ivory)}
+.contribution-home-body h4{font-size:12px;font-weight:500;color:var(--gold2);margin:0 0 10px}
+.contribution-home-body p{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 18px;white-space:pre-wrap}
+.contribution-home-body a{margin-top:auto;color:var(--gold2);font-size:10px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid rgba(199,166,106,.4);padding-bottom:7px;align-self:flex-start}
+.contribution-home-empty{grid-column:1/-1;text-align:center;padding:36px 20px;border:1px solid var(--line);background:#17191b;color:var(--muted)}
+.contribution-home-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+@media(max-width:800px){.contribution-home-grid{grid-template-columns:1fr;gap:14px}.contribution-home-card{display:grid;grid-template-columns:35% 1fr}.contribution-home-card>img,.contribution-home-symbol{height:100%;min-height:210px}.contribution-home-body{padding:18px}}
+@media(max-width:520px){.contribution-home-card{grid-template-columns:1fr}.contribution-home-card>img,.contribution-home-symbol{height:190px;min-height:0}}
 </style>
-<meta name="description" content="Explore the Manglor Sadat family tree, ancestral history, family records, events and heritage preserved for future generations at Sadat Shajra.">
+<meta name="description" content="Explore the Manglor Sadat family tree, ancestral history, biographies, photographs and community contributions preserved for future generations at Sadat Shajra.">
 <link rel="canonical" href="https://sadatshajra.com/">
 <script type="application/ld+json">
 {
@@ -225,7 +243,7 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
     <nav class="navlinks" id="navLinks">
-      <a href="#about">About</a><a href="family-tree.html">Family</a><a href="ancestor-history.html">Heritage</a><a href="events.html">Events</a>
+      <a href="#about">About</a><a href="family-tree.html">Family</a><a href="ancestor-history.html">Heritage</a><a href="contributors.html">Contributions</a><a href="events.html">Events archive</a>
       <a class="nav-cta" href="family-tree.html">Explore the family record</a>
     </nav>
   </div>
@@ -308,16 +326,19 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
     </div>
   </section>
 
-  <section class="events" id="events">
+  <section class="events contributions" id="contributions">
     <div class="wrap">
       <div class="section-head">
-        <div class="kicker">Together across generations</div>
-        <h2>Family events &amp; gatherings</h2>
-        <p>Keep important family occasions and shared memories in one place.</p>
+        <div class="kicker">Recognising service • Celebrating impact</div>
+        <h2>Contributions &amp; Achievements</h2>
+        <p>Honouring the people whose service, knowledge and dedication have made a meaningful difference to Manglor Sadat.</p>
       </div>
-      <div class="event-panel" id="homeEventPanel">
-        <div class="event-photo" id="homeEventPhoto" role="img" aria-label="Featured family gathering photograph"></div>
-        <div class="event-copy" id="homeEventCopy"><small>From the family archive</small><h3>Family moments, preserved together</h3><p>Our gatherings and important occasions are collected in the family events archive.</p><a class="btn outline" href="events.html">View family events</a></div>
+      <div class="contribution-home-grid" id="homeContributionGrid" aria-live="polite">
+        <div class="contribution-home-empty">Loading community contributions…</div>
+      </div>
+      <div class="contribution-home-actions">
+        <a class="btn" href="contributors.html">Explore all contributions</a>
+        <a class="btn outline" href="events.html">Family events archive</a>
       </div>
     </div>
   </section>
@@ -437,30 +458,28 @@ navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
 
 
 <script>
-// Show the newest published family gathering on the homepage using the existing events table.
-(async function loadHomepageFeaturedEvent(){
-  const photo=document.getElementById("homeEventPhoto");
-  const copy=document.getElementById("homeEventCopy");
-  if(!photo||!copy||!window.supabase)return;
+// Show the latest published community contributors without changing the separate family-events archive.
+(async function loadHomepageContributions(){
+  const grid=document.getElementById("homeContributionGrid");
+  if(!grid||!window.supabase)return;
   const supabaseUrl="https://mkpgibnfftqihoztpnhy.supabase.co";
   const supabaseKey="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
   const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   try{
     const db=window.supabase.createClient(supabaseUrl,supabaseKey);
-    const {data,error}=await db.from("family_events").select("*").order("event_date",{ascending:false}).order("created_at",{ascending:false}).limit(1).maybeSingle();
+    const {data,error}=await db.from("community_contributions").select("id,full_name,category,role_title,contribution,photo_path").eq("published",true).order("created_at",{ascending:false}).limit(3);
     if(error)throw error;
-    if(!data){
-      photo.innerHTML='<div class="event-photo-placeholder" aria-hidden="true"><i class="fa-regular fa-calendar"></i></div>';
+    if(!data||!data.length){
+      grid.innerHTML='<div class="contribution-home-empty">Community contributions will be featured here as verified profiles are added.</div>';
       return;
     }
-    const image=data.image_path?db.storage.from("family-gallery").getPublicUrl(data.image_path).data.publicUrl:"";
-    const date=data.event_date?new Date(data.event_date+"T00:00:00").toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"";
-    photo.innerHTML=image?'<img src="'+esc(image)+'" alt="'+esc(data.title)+'" loading="lazy">':'<div class="event-photo-placeholder" aria-hidden="true"><i class="fa-regular fa-calendar"></i></div>';
-    const description=String(data.description||"");
-    copy.innerHTML='<small>Featured family gathering</small><div class="home-event-meta">'+(date?'<span><i class="fa-regular fa-calendar"></i> '+esc(date)+'</span>':'')+(data.location?'<span><i class="fa-solid fa-location-dot"></i> '+esc(data.location)+'</span>':'')+'</div><h3>'+esc(data.title)+'</h3><p>'+esc(description.slice(0,210))+(description.length>210?"…":"")+'</p><a class="home-event-link" href="event-detail.html?id='+encodeURIComponent(data.id)+'">Explore this gathering <i class="fa-solid fa-arrow-right"></i></a><a class="btn outline" href="events.html">View all family events</a>';
+    grid.innerHTML=data.map(item=>{
+      const image=item.photo_path?db.storage.from("family-gallery").getPublicUrl(item.photo_path).data.publicUrl:"";
+      return '<article class="contribution-home-card">'+(image?'<img src="'+esc(image)+'" alt="'+esc(item.full_name)+'" loading="lazy">':'<div class="contribution-home-symbol" aria-hidden="true">✦</div>')+'<div class="contribution-home-body"><small>'+esc(item.category)+'</small><h3>'+esc(item.full_name)+'</h3>'+(item.role_title?'<h4>'+esc(item.role_title)+'</h4>':'')+'<p>'+esc(String(item.contribution||"").slice(0,150))+(String(item.contribution||"").length>150?"…":"")+'</p><a href="contributors.html?id='+encodeURIComponent(item.id)+'">Read their contribution ↗</a></div></article>';
+    }).join("");
   }catch(error){
-    console.error("Homepage featured event could not be loaded:",error);
-    photo.innerHTML='<div class="event-photo-placeholder" aria-hidden="true"><i class="fa-regular fa-calendar"></i></div>';
+    console.error("Homepage contributions could not be loaded:",error);
+    grid.innerHTML='<div class="contribution-home-empty">The contributions showcase is being prepared. Please visit again soon.</div>';
   }
 })();
 </script>
