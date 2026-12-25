@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore photographs and memories preserved by Manglor Sadat families.">
+<title>Memories &amp; Photographs | Sadat Shajra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#111315;--panel:#191c1f;--panel2:#202428;--gold:#c7a66a;--gold2:#e1c58e;--text:#f3f0e9;--muted:#aaa79f;--line:rgba(199,166,106,.22)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);background:rgba(17,19,21,.94)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-family:"Playfair Display",serif;font-size:24px;color:var(--gold2);letter-spacing:.3px}.nav a.back{color:var(--muted);font-size:14px}.nav a.back:hover{color:var(--gold2)}
+.hero{padding:76px 0 42px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(199,166,106,.13),transparent 62%)}.eyebrow{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}.hero h1{font:600 clamp(36px,6vw,58px)/1.12 "Playfair Display",serif;margin:14px 0;color:var(--text)}.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:16px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:28px 0 24px}.count{font-size:13px;color:var(--muted)}.search{width:min(340px,100%);padding:12px 15px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;outline:none}.search:focus{border-color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:80px}.photo-card{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:transform .25s,border-color .25s;cursor:pointer}.photo-card:hover{transform:translateY(-4px);border-color:rgba(225,197,142,.65)}.photo-card img{display:block;width:100%;height:260px;object-fit:cover;background:var(--panel2)}.photo-copy{padding:16px 18px 18px}.photo-copy h2{font:600 20px "Playfair Display",serif;margin:0 0 5px}.photo-copy p{font-size:13px;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.photo-date{font-size:11px;color:var(--gold);margin-bottom:7px;letter-spacing:.4px}
+.state{grid-column:1/-1;text-align:center;padding:54px 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted)}.state strong{display:block;color:var(--text);font:600 22px "Playfair Display",serif;margin-bottom:8px}.state.error{border-color:rgba(210,120,100,.4)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px;text-align:center}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10;display:none;align-items:center;justify-content:center;padding:24px}.viewer.open{display:flex}.viewer-inner{max-width:min(1050px,100%);max-height:100%;text-align:center}.viewer img{max-width:100%;max-height:75vh;object-fit:contain;border-radius:8px}.viewer h2{font:600 24px "Playfair Display",serif;margin:12px 0 2px}.viewer p{color:var(--muted);margin:0}.close{position:fixed;top:18px;right:22px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
+@media(max-width:850px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.hero{padding:56px 0 28px}.toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.gallery{grid-template-columns:1fr;gap:16px}.photo-card img{height:245px}.nav{min-height:66px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">SadatShajra</a><a class="back" href="index.html">← Back to homepage</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Roots · Memory · Generations</div><h1>Memories &amp; Photographs</h1><p>A collection of family moments, photographs and memories, preserved with care for the generations to come.</p></section>
+<div class="toolbar"><div class="count" id="photoCount">Loading family photographs…</div><input class="search" id="photoSearch" type="search" placeholder="Search photographs…" aria-label="Search photographs"></div>
+<section class="gallery" id="photoGallery" aria-live="polite"><div class="state"><strong>Opening the family archive</strong>Please wait while photographs are loaded.</div></section>
+</main>
+<footer><div class="wrap">Preserving the heritage and memories of Manglor Sadat.</div></footer>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photograph viewer"><button class="close" id="closeViewer" aria-label="Close">×</button><div class="viewer-inner"><img id="viewerImage" alt=""><h2 id="viewerTitle"></h2><p id="viewerDescription"></p></div></div>
+<script>
+const SUPABASE_URL="https://mkpgibnfftqihoztpnhy.supabase.co";
+const SUPABASE_KEY="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const gallery=document.getElementById("photoGallery");
+const count=document.getElementById("photoCount");
+let photos=[];
+function firstValue(row,keys){for(const key of keys){const value=row?.[key];if(typeof value==="string"&&value.trim())return value.trim();}return "";}
+function imageUrl(row){
+ const direct=firstValue(row,["photo_url","image_url","public_url","url","photo","image"]);
+ if(direct&&/^https?:\/\//i.test(direct))return direct;
+ const path=firstValue(row,["image_path","photo_path","file_path","storage_path","path","file_name","filename"]);
+ if(!path)return "";
+ const bucket=firstValue(row,["bucket","bucket_name"])||"family-gallery";
+ return db.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+}
+function normalise(row,index){
+ const title=firstValue(row,["caption","title","photo_title","name","description","description_ur","caption_ur"])||"Family memory";
+ const description=firstValue(row,["description","details","notes","caption","caption_ur"]);
+ const date=firstValue(row,["photo_date","taken_at","created_at","date"]);
+ return {id:row.id??index,url:imageUrl(row),title,description,date};
+}
+function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ const term=document.getElementById("photoSearch").value.trim().toLowerCase();
+ const filtered=photos.filter(p=>(p.title+" "+p.description).toLowerCase().includes(term));
+ count.textContent=filtered.length+" photograph"+(filtered.length===1?"":"s")+" in the archive";
+ if(!filtered.length){gallery.innerHTML='<div class="state"><strong>'+(photos.length?"No matching photographs":"The gallery is ready for family memories")+'</strong>'+(photos.length?"Try another search.":"No photographs are currently available in the public family gallery.")+'</div>';return;}
+ gallery.innerHTML=filtered.map((p,i)=>'<article class="photo-card" tabindex="0" role="button" data-index="'+i+'" aria-label="View '+safe(p.title)+'"><img src="'+safe(p.url)+'" alt="'+safe(p.title)+'" loading="lazy"><div class="photo-copy">'+(p.date?'<div class="photo-date">'+safe(new Date(p.date).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}))+'</div>':'')+'<h2>'+safe(p.title)+'</h2>'+(p.description&&p.description!==p.title?'<p>'+safe(p.description)+'</p>':'')+'</div></article>').join("");
+ gallery.querySelectorAll(".photo-card").forEach(card=>{const open=()=>showPhoto(filtered[Number(card.dataset.index)]);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
+}
+function showPhoto(p){document.getElementById("viewerImage").src=p.url;document.getElementById("viewerImage").alt=p.title;document.getElementById("viewerTitle").textContent=p.title;document.getElementById("viewerDescription").textContent=p.description||"";document.getElementById("viewer").classList.add("open");}
+function closeViewer(){document.getElementById("viewer").classList.remove("open");document.getElementById("viewerImage").src="";}
+document.getElementById("closeViewer").addEventListener("click",closeViewer);
+document.getElementById("viewer").addEventListener("click",e=>{if(e.target.id==="viewer")closeViewer();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeViewer();});
+document.getElementById("photoSearch").addEventListener("input",render);
+async function loadPhotos(){
+ const {data,error}=await db.from("family_gallery").select("*");
+ if(error){gallery.innerHTML='<div class="state error"><strong>Unable to load the family gallery</strong>The gallery records could not be read. Please check the public access settings for the family_gallery table.</div>';count.textContent="Gallery connection unavailable";console.error("family_gallery:",error);return;}
+ photos=(data||[]).map(normalise).filter(p=>p.url);
+ photos.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ render();
+}
+loadPhotos();
+</script>
+</body>
+</html>
