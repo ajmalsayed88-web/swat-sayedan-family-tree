@@ -230,6 +230,28 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
 @media(max-width:520px){.contribution-feature-photo .contribution-slide{min-height:215px}.contribution-slider-controls{left:16px;right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){.contribution-feature-photo .contribution-slide{transition:none}}
 
+
+/* Homepage administrator login dialog */
+.home-login-backdrop{position:fixed;inset:0;z-index:11000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+.home-login-backdrop.is-open{display:flex}
+.home-login-dialog{position:relative;width:min(100%,390px);padding:30px 28px 26px;background:linear-gradient(155deg,#292e31,#191c1e 72%);border:1px solid rgba(224,197,142,.62);box-shadow:0 24px 80px #000a;color:var(--ivory)}
+.home-login-dialog:before{content:"";position:absolute;inset:8px;border:1px solid rgba(224,197,142,.16);pointer-events:none}
+.home-login-close{position:absolute;z-index:1;right:17px;top:14px;width:34px;height:34px;border:1px solid rgba(224,197,142,.4);background:#17191b;color:var(--gold2);font-size:23px;line-height:1;cursor:pointer}
+.home-login-mark{width:46px;height:46px;margin:0 auto 13px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:24px Georgia,serif}
+.home-login-dialog h2{margin:0;text-align:center;color:var(--ivory);font:500 27px/1.2 Georgia,serif}
+.home-login-subtitle{margin:7px 0 22px;text-align:center;color:var(--gold2);font-size:10px;letter-spacing:1.6px;text-transform:uppercase}
+.home-login-form label{display:block;margin:12px 0 5px;color:#d7c9aa;font-size:11px;letter-spacing:.5px}
+.home-login-form input{display:block;width:100%;height:45px;padding:0 12px;border:1px solid rgba(224,197,142,.35);border-radius:2px;background:#121516;color:#f3eee3;font:14px var(--sans);outline:none}
+.home-login-form input:focus{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(224,197,142,.12)}
+.home-login-submit{width:100%;min-height:45px;margin-top:18px;border:1px solid var(--gold2);background:var(--gold);color:#191a18;font-weight:700;cursor:pointer}
+.home-login-submit:disabled{opacity:.65;cursor:wait}
+.home-login-forgot{display:block;margin:14px auto 0;padding:4px;border:0;background:none;color:var(--gold2);font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.home-login-status{min-height:20px;margin:13px 0 0;color:#e3c98f;text-align:center;font-size:12px;overflow-wrap:anywhere}
+.home-login-status.is-error{color:#ffb4a9}
+.home-login-status.is-success{color:#b8dfc2}
+body.home-login-open{overflow:hidden}
+@media(max-width:430px){.home-login-dialog{padding:27px 21px 23px}}
+
 </style>
 <meta name="description" content="Explore the Manglor Sadat family tree, ancestral history, biographies, photographs and community contributions preserved for future generations at Sadat Shajra.">
 <link rel="canonical" href="https://sadatshajra.com/">
@@ -378,6 +400,25 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
     </div>
   </section>
 </main>
+
+
+<div class="home-login-backdrop" id="homeLoginBackdrop" aria-hidden="true">
+ <section class="home-login-dialog" role="dialog" aria-modal="true" aria-labelledby="homeLoginTitle">
+  <button class="home-login-close" type="button" aria-label="Close login" onclick="closeHomepageLogin()">×</button>
+  <div class="home-login-mark" aria-hidden="true">م</div>
+  <h2 id="homeLoginTitle">Administrator Login</h2>
+  <p class="home-login-subtitle">Manglor Sadat · Secure access</p>
+  <form class="home-login-form" id="homeLoginForm">
+   <label for="homeLoginEmail">Administrator email</label>
+   <input id="homeLoginEmail" type="email" autocomplete="username" placeholder="Enter your email" required>
+   <label for="homeLoginPassword">Password</label>
+   <input id="homeLoginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+   <button class="home-login-submit" id="homeLoginSubmit" type="submit">Login</button>
+   <button class="home-login-forgot" id="homeLoginForgot" type="button">Forgot password?</button>
+   <p class="home-login-status" id="homeLoginStatus" role="status" aria-live="polite"></p>
+  </form>
+ </section>
+</div>
 
 <footer>
   <div class="wrap footer-row"><div class="footer-brand">SadatShajra</div><div>Preserving heritage with accuracy, dignity and care.</div><div>Preserving heritage with accuracy, dignity and care.</div></div>
@@ -531,6 +572,82 @@ navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   slider.addEventListener('focusout',event=>{if(!slider.contains(event.relatedTarget)) start();});
   show(0);
   start();
+})();
+</script>
+
+
+<script>
+/* Homepage login uses the same Supabase project and administrator allow-list as family-tree.html. */
+(function(){
+ const SUPABASE_URL="https://mkpgibnfftqihoztpnhy.supabase.co";
+ const SUPABASE_KEY="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
+ const OWNER_ID="699210e6-0eba-4ea8-b5eb-55d89518431b";
+ let authClient=null;
+ const backdrop=document.getElementById("homeLoginBackdrop");
+ const form=document.getElementById("homeLoginForm");
+ const status=document.getElementById("homeLoginStatus");
+ const submit=document.getElementById("homeLoginSubmit");
+ function setStatus(message,type){
+  status.textContent=message;
+  status.className="home-login-status"+(type?" is-"+type:"");
+ }
+ window.openHomepageLogin=function(){
+  backdrop.classList.add("is-open");
+  backdrop.setAttribute("aria-hidden","false");
+  document.body.classList.add("home-login-open");
+  window.setTimeout(()=>document.getElementById("homeLoginEmail").focus(),40);
+ };
+ window.closeHomepageLogin=function(){
+  backdrop.classList.remove("is-open");
+  backdrop.setAttribute("aria-hidden","true");
+  document.body.classList.remove("home-login-open");
+ };
+ backdrop.addEventListener("click",event=>{if(event.target===backdrop)window.closeHomepageLogin();});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&backdrop.classList.contains("is-open"))window.closeHomepageLogin();});
+ function getClient(){
+  if(!window.supabase||!window.supabase.createClient)throw new Error("Secure login service is unavailable. Please refresh the page.");
+  if(!authClient)authClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  return authClient;
+ }
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const email=document.getElementById("homeLoginEmail").value.trim();
+  const password=document.getElementById("homeLoginPassword").value;
+  if(!email||!password)return;
+  submit.disabled=true;submit.textContent="Signing in…";setStatus("Checking administrator access…");
+  try{
+   const db=getClient();
+   const {data,error}=await db.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   const user=data.user;
+   const {data:admin,error:adminError}=await db.from("family_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+   if(adminError)throw adminError;
+   if(!admin){
+    await db.auth.signOut();
+    setStatus("This account is not registered as a family administrator.","error");
+    return;
+   }
+   setStatus("Administrator login successful. You can now open Administration from the menu.","success");
+   document.getElementById("homeLoginPassword").value="";
+   submit.textContent="Signed in";
+   // Keep the homepage visible; the authenticated Supabase session is shared with family-tree.html.
+   window.setTimeout(()=>window.closeHomepageLogin(),1400);
+  }catch(error){
+   setStatus(error.message||"Login failed. Please try again.","error");
+  }finally{
+   submit.disabled=false;
+   if(submit.textContent!=="Signed in")submit.textContent="Login";
+  }
+ });
+ document.getElementById("homeLoginForgot").addEventListener("click",async()=>{
+  const email=document.getElementById("homeLoginEmail").value.trim();
+  if(!email){setStatus("Enter your administrator email first.","error");return;}
+  try{
+   const {error}=await getClient().auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+"/family-tree.html"});
+   if(error)throw error;
+   setStatus("Password reset link sent. Please check your email.","success");
+  }catch(error){setStatus(error.message||"Could not send password reset email.","error");}
+ });
 })();
 </script>
 
