@@ -224,7 +224,6 @@ button:hover { background:var(--dark); }
   color:white;
 }
 
-
 .children-row {
   display:flex;
   flex-direction:row;
@@ -454,7 +453,6 @@ button:hover { background:var(--dark); }
     overflow-wrap: anywhere !important;
   }
 }
-
 
 /* MOBILE FAMILY TREE VIEW — touch-friendly layout */
 @media (max-width: 600px) {
@@ -728,7 +726,6 @@ window.addEventListener("mouseup", function() {
 let currentPath = [];
 let childCache = new Map();
 let expandedBranches = new Set();
-
 
 function printFamilyTree(orientation) {
   if (!treeCanvas) {
@@ -1198,8 +1195,6 @@ async function renderPerson(member,host,pathIndex) {
   await renderChildren(member,branch,nextMember,pathIndex+1);
 }
 
-
-
 async function renderChildren(parent,host,nextPathMember,nextPathIndex) {
   const children = await getChildren(parent.id);
 
@@ -1244,6 +1239,5 @@ async function renderChildren(parent,host,nextPathMember,nextPathIndex) {
 
 </script>
 
-<script src="assets/manglor-side-navigation.js" defer></script>
 </body>
 </html>
