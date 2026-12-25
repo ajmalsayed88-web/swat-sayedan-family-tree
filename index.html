@@ -6732,6 +6732,7 @@ html.articles-mode .community-article-composer-close{position:absolute!important
 }
 </style>
 <script>if(new URLSearchParams(window.location.search).get("articles")==="1"){document.documentElement.classList.add("articles-mode");}</script>
+  <link rel="stylesheet" href="assets/sadatshajra-theme.css">
 </head>
 
 <body>
@@ -6765,29 +6766,7 @@ html.articles-mode .community-article-composer-close{position:absolute!important
           <i class="fa-solid fa-arrow-up-right-from-square heritage-discover-arrow" aria-hidden="true"></i>
         </a>
       </div>
-      <section class="home-stats heritage-stats-graph" aria-label="Family statistics">
-        <article class="stat-card heritage-stat-card">
-          <div class="heritage-stat-copy"><strong id="totalMembers">0</strong><span class="lang-en">Total Members</span><span class="lang-ur">کل افراد</span></div>
-          <svg class="heritage-zigzag-graph" viewBox="0 0 100 58" role="img" aria-label="Rising zigzag arrow">
-            <polyline points="5,49 20,38 34,42 49,26 63,31 79,13 91,17" />
-            <path d="M82 7 L92 16 L80 19" />
-          </svg>
-        </article>
-        <article class="stat-card heritage-stat-card">
-          <div class="heritage-stat-copy"><strong id="totalGenerations">0</strong><span class="lang-en">Generations</span><span class="lang-ur">نسلیں</span></div>
-          <svg class="heritage-zigzag-graph" viewBox="0 0 100 58" role="img" aria-label="Rising zigzag arrow">
-            <polyline points="5,49 20,38 34,42 49,26 63,31 79,13 91,17" />
-            <path d="M82 7 L92 16 L80 19" />
-          </svg>
-        </article>
-        <article class="stat-card heritage-stat-card">
-          <div class="heritage-stat-copy"><strong id="connectedMembers">0</strong><span class="lang-en">Family Roots</span><span class="lang-ur">خاندانی شاخیں</span></div>
-          <svg class="heritage-zigzag-graph" viewBox="0 0 100 58" role="img" aria-label="Rising zigzag arrow">
-            <polyline points="5,49 20,38 34,42 49,26 63,31 79,13 91,17" />
-            <path d="M82 7 L92 16 L80 19" />
-          </svg>
-        </article>
-      </section>
+      
 
       <p class="heritage-footnote"><span class="lang-en">HONOURING OUR PAST · CONNECTING OUR PRESENT · INSPIRING OUR FUTURE</span><span class="lang-ur">ماضی کا احترام · حال کا رشتہ · مستقبل کی پہچان</span></p>
       <p class="heritage-photo-credit"><span class="lang-en">Photograph: <a href="https://commons.wikimedia.org/wiki/File:Enroute_to_Janabad_-_Swat.jpg" target="_blank" rel="noopener">Pancontinental / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></span><span class="lang-ur">تصویر: Pancontinental / Wikimedia Commons · CC BY-SA 3.0</span></p>
@@ -6864,6 +6843,21 @@ onclick="window.location.href='family-print.html'">
 </button>
     </div>
   </section>
+
+<section class="home-stats heritage-stats-graph" aria-label="Family statistics">
+        <article class="stat-card heritage-stat-card">
+          <div class="heritage-stat-copy"><strong id="totalMembers">0</strong><span class="lang-en">Total Members</span><span class="lang-ur">کل افراد</span></div>
+          <svg class="heritage-zigzag-graph" viewBox="0 0 100 58" role="img" aria-label="Member totals represented as a simple bar chart"><line x1="3" y1="53" x2="97" y2="53" stroke="currentColor" stroke-opacity=".25" stroke-width="1"/><rect x="8" y="34" width="14" height="18" rx="2"/><rect x="31" y="24" width="14" height="28" rx="2"/><rect x="54" y="12" width="14" height="40" rx="2"/><rect x="77" y="4" width="14" height="48" rx="2"/></svg>
+        </article>
+        <article class="stat-card heritage-stat-card">
+          <div class="heritage-stat-copy"><strong id="totalGenerations">0</strong><span class="lang-en">Generations</span><span class="lang-ur">نسلیں</span></div>
+          <svg class="heritage-zigzag-graph" viewBox="0 0 100 58" role="img" aria-label="Generations represented as a simple bar chart"><line x1="3" y1="53" x2="97" y2="53" stroke="currentColor" stroke-opacity=".25" stroke-width="1"/><rect x="8" y="39" width="14" height="13" rx="2"/><rect x="31" y="29" width="14" height="23" rx="2"/><rect x="54" y="19" width="14" height="33" rx="2"/><rect x="77" y="9" width="14" height="43" rx="2"/></svg>
+        </article>
+        <article class="stat-card heritage-stat-card">
+          <div class="heritage-stat-copy"><strong id="connectedMembers">0</strong><span class="lang-en">Family Roots</span><span class="lang-ur">خاندانی شاخیں</span></div>
+          <svg class="heritage-zigzag-graph" viewBox="0 0 100 58" role="img" aria-label="Family roots represented as a simple bar chart"><line x1="3" y1="53" x2="97" y2="53" stroke="currentColor" stroke-opacity=".25" stroke-width="1"/><rect x="8" y="42" width="14" height="10" rx="2"/><rect x="31" y="31" width="14" height="21" rx="2"/><rect x="54" y="17" width="14" height="35" rx="2"/><rect x="77" y="6" width="14" height="46" rx="2"/></svg>
+        </article>
+      </section>
 
 <section class="card hidden" id="familyTreeSection">
     
