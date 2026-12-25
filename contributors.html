@@ -85,6 +85,20 @@ async function loadContributions(){
  const {data,error}=await db.from("community_contributions").select("*").order("created_at",{ascending:false});
  if(error){console.error(error);$("contributionList").innerHTML='<div class="state">Contributions could not be loaded. The contribution database setup may still be required.</div>';return;}
  contributions=data||[];
+ // Featured founder profile; a published database record can replace this placeholder later.
+ const founderProfile={
+  id:"featured-ajmal-sayed",
+  full_name:"Ajmal Sayed",
+  category:"Leadership",
+  role_title:"Founder & Digital Heritage Architect",
+  contribution:"Ajmal Sayed is the founder and driving force behind the Manglor Sadat digital heritage preservation initiative. Recognising the importance of protecting ancestral identity and passing historical knowledge to future generations, he conceived and developed a dedicated digital platform to bring the community's family heritage into the modern age. The initiative brings together family-tree records, ancestral histories, biographies, photographs and family memories in one accessible place. It also provides tools for exploring family connections, searching family records and viewing or printing the family tree. His work is a continuing commitment to documenting heritage, connecting generations and helping ensure that the history of Manglor Sadat remains accessible to those who come after us.",
+  achievements:"• Conceived and developed the Manglor Sadat digital family heritage platform.\n• Created a digital space for family-tree records, ancestral histories and biographies.\n• Established facilities for preserving family photographs and historical memories.\n• Developed family search, tree-viewing and printing features to make heritage easier to explore.\n• Built an evolving resource intended to connect family members and preserve community history for future generations.",
+  photo_path:null,
+  published:true
+ };
+ if(!contributions.some(item=>String(item.full_name||"").trim().toLowerCase()==="ajmal sayed")){
+  contributions.unshift(founderProfile);
+ }
  if(selectedId){const item=contributions.find(x=>String(x.id)===selectedId);if(item)renderDetail(item);else $("contributionList").innerHTML='<div class="state">This profile is unavailable or is not published. <a href="contributors.html" style="color:var(--gold2)">View all contributions</a>.</div>';}
  else renderList();
 }
