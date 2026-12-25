@@ -24,6 +24,8 @@ header{background:#141618;border-bottom:1px solid var(--line);padding:20px}
 footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#928d83;font-size:11px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.header-inner{align-items:flex-start;flex-direction:column}.hero{padding:48px 16px 32px}.wrap{width:calc(100% - 28px)}.grid{grid-template-columns:1fr}.portrait{height:240px}.toolbar{align-items:stretch}.toolbar input,.toolbar select{width:100%;flex:auto}.admin-tools{padding:23px 17px}.admin-form{grid-template-columns:1fr}.wide{grid-column:auto}.detail-top{padding:16px}}
+
+.admin-card-actions{display:flex;gap:8px;padding:0 20px 18px}.admin-card-actions .btn{flex:1}
 </style>
 </head>
 <body>
@@ -65,7 +67,9 @@ function filteredItems(){const term=$("searchInput").value.trim().toLocaleLowerC
 function renderList(){
  const items=filteredItems(),list=$("contributionList");
  if(!items.length){list.innerHTML='<div class="state">No published contribution profiles match your search yet.</div>';return;}
- list.innerHTML=items.map(item=>'<a class="person-card" href="contributors.html?id='+encodeURIComponent(item.id)+'"><div class="portrait">'+(item.photo_path?'<img loading="lazy" src="'+esc(photoUrl(item.photo_path))+'" alt="'+esc(item.full_name)+'">':'<div class="no-photo" aria-hidden="true">✦</div>')+'</div><div class="person-body"><small>'+esc(item.category)+'</small><h2>'+esc(item.full_name)+'</h2>'+(item.role_title?'<h3>'+esc(item.role_title)+'</h3>':'')+'<p>'+esc(excerpt(item.contribution))+'</p><span class="read">View contribution →</span>'+(isAdmin?'<span class="read">Administrator: use Studio below to edit or remove</span>':'')+'</div></a>').join("");
+ list.innerHTML=items.map(item=>'<article class="person-card"><a href="contributors.html?id='+encodeURIComponent(item.id)+'"><div class="portrait">'+(item.photo_path?'<img loading="lazy" src="'+esc(photoUrl(item.photo_path))+'" alt="'+esc(item.full_name)+'">':'<div class="no-photo" aria-hidden="true">✦</div>')+'</div><div class="person-body"><small>'+esc(item.category)+'</small><h2>'+esc(item.full_name)+'</h2>'+(item.role_title?'<h3>'+esc(item.role_title)+'</h3>':'')+'<p>'+esc(excerpt(item.contribution))+'</p><span class="read">View contribution →</span></div></a>'+(isAdmin?'<div class="admin-card-actions"><button class="btn" type="button" data-edit="'+esc(item.id)+'">Edit</button><button class="btn" type="button" data-delete="'+esc(item.id)+'">Delete</button></div>':'')+'</article>').join("");
+ list.querySelectorAll("[data-edit]").forEach(button=>button.addEventListener("click",()=>startEdit(button.dataset.edit)));
+ list.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteContribution(button.dataset.delete)));
 }
 function renderDetail(item){
  $("listingView").classList.add("hidden");const view=$("detailView");view.classList.remove("hidden");
@@ -84,6 +88,12 @@ function startEdit(id){
  if(!isAdmin)return;const item=contributions.find(x=>String(x.id)===String(id));if(!item)return;
  $("contributionId").value=item.id;$("personName").value=item.full_name||"";$("personCategory").value=item.category||"";$("personTitle").value=item.role_title||"";$("personContribution").value=item.contribution||"";$("personAchievements").value=item.achievements||"";$("personPublished").value=String(!!item.published);$("personPhoto").value="";
  $("cancelButton").classList.remove("hidden");$("saveButton").textContent="Update contribution";$("adminStatus").textContent="Editing "+item.full_name; $("adminEditor").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function deleteContribution(id){
+ if(!isAdmin||!confirm("Delete this contribution profile?"))return;
+ const {error}=await db.from("community_contributions").delete().eq("id",id);
+ if(error){$("adminStatus").textContent="Delete failed: "+error.message;return;}
+ $("adminStatus").textContent="Contribution removed.";await loadContributions();
 }
 async function checkAdmin(){
  const {data:{session}}=await db.auth.getSession();
