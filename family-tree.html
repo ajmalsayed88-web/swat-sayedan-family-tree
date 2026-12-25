@@ -3423,6 +3423,7 @@ function showAdmin(value,owner=false){
   document.getElementById("dashboardRecentlyDeleted").classList.toggle("hidden",!value);
   document.getElementById("dashboardRecentlyDeleted").classList.remove("hidden");
   document.getElementById("dashboardManageAdmins").classList.toggle("hidden",!(value&&owner));
+  document.getElementById("ownerInviteBox").classList.toggle("hidden",!(value&&owner));
 }
 
 async function login(){
@@ -3597,12 +3598,22 @@ async function loadAdministrators(){
   const row=document.createElement("div");
   row.style.cssText="padding:10px 0;border-bottom:1px solid #ddd";
 
+  const identity=document.createElement("span");
+  identity.textContent=admin.email||admin.user_id;
+  identity.style.cssText="display:block;margin-bottom:6px;font-weight:600";
+  row.appendChild(identity);
+
   if(!admin.is_owner){
    const btn=document.createElement("button");
    btn.className="danger";
    btn.textContent="Remove Access";
-   btn.onclick=()=>removeAdministrator(admin.user_id,admin.email);
+   btn.onclick=()=>removeAdministrator(admin.user_id,admin.email||admin.user_id);
    row.appendChild(btn);
+  }else{
+   const ownerLabel=document.createElement("span");
+   ownerLabel.textContent="Website owner";
+   ownerLabel.style.cssText="font-size:12px;opacity:.75";
+   row.appendChild(ownerLabel);
   }
 
   list.appendChild(row);
