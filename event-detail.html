@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Event Details | Manglor Sayedan</title>
+<title>Family Event Details | Sadat Shajra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
@@ -11,12 +11,29 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f1ea;color:#191919;font-family:Arial,Helvetica,sans-serif}.header{padding:24px 5vw;background:#111;color:#ead9b8;border-bottom:2px solid #c7a66a}.header a{color:#ead9b8;text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase}.wrap{width:min(980px,calc(100% - 32px));margin:45px auto 75px}.eyebrow{color:#9a8050;font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}.article{background:#fffefa;box-shadow:0 18px 55px rgba(0,0,0,.09)}.cover{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;object-position:center;background:#ded7c9}.content{padding:clamp(24px,5vw,58px)}.meta{color:#9a8050;font-size:11px;letter-spacing:1px;text-transform:uppercase;display:flex;gap:18px;flex-wrap:wrap}.content h1{font:500 clamp(32px,5vw,54px)/1.12 Georgia,serif;margin:20px 0;color:#171717}.description{font:16px/2;color:#514d45;white-space:pre-wrap;overflow-wrap:anywhere}.status{padding:50px;text-align:center;color:#716b60}.footer{text-align:center;background:#111;color:#c9b17e;padding:25px;font-size:11px;letter-spacing:1px}html[lang="ur"] body{font-family:"Noto Nastaliq Urdu",serif}html[lang="ur"] .content h1{line-height:1.8}html[lang="ur"] .description{line-height:2.5}
+
+/* Consistent family-event detail presentation with a fixed, uncropped photo frame. */
+body{background:#17191b;color:#f3eee4}
+.header{position:relative;background:linear-gradient(110deg,#101112,#25231e);padding:24px max(5vw,22px);border-bottom:1px solid #c7a66a}
+.header a{display:inline-flex;align-items:center;gap:10px;color:#e8d8b7;letter-spacing:1.2px}
+.wrap{width:min(1080px,calc(100% - 36px));margin:48px auto 76px}
+.eyebrow{margin:0 0 14px;color:#c7a66a;letter-spacing:2.3px;line-height:1.8}
+.article{overflow:hidden;background:#fffefa;border:1px solid rgba(199,166,106,.35);box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.cover{width:100%;height:clamp(260px,48vw,590px);max-height:none;object-fit:contain;object-position:center;background:#111;padding:12px}
+.content{padding:clamp(25px,5vw,64px)}
+.meta{gap:10px}
+.meta span{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;background:#f4efe5;border:1px solid #e5dac4;border-radius:2px}
+.content h1{font-size:clamp(34px,5.5vw,62px);letter-spacing:-.8px}
+.description{font-size:16px;line-height:2.05;color:#514d45}
+.status{padding:60px 24px}
+.footer{background:#101112;border-top:1px solid #9d804b;color:#c9b17e}
+@media(max-width:580px){.wrap{margin:30px auto 48px}.cover{height:250px;padding:8px}.content h1{line-height:1.15}}
 </style>
   <link rel="stylesheet" href="assets/sadatshajra-theme.css">
 </head>
 <body>
-<header class="header"><a href="events.html"><i class="fa-solid fa-arrow-left"></i> <span class="lang-en">Back to all events</span><span class="lang-ur">تمام تقریبات پر واپس جائیں</span></a></header>
-<main class="wrap"><div class="eyebrow">Manglor Sayedan · Family archive</div><article id="eventContent" class="article"><div class="status">Loading event…</div></article></main>
+<header class="header"><a href="events.html"><i class="fa-solid fa-arrow-left"></i> <span class="lang-en">Back to family events</span><span class="lang-ur">تمام تقریبات پر واپس جائیں</span></a></header>
+<main class="wrap"><div class="eyebrow">Manglor Sadat · Family events archive</div><article id="eventContent" class="article"><div class="status">Loading event…</div></article></main>
 <footer class="footer">© 2026 Ajmal Sayed — Copyright &amp; Ownership</footer>
 <script>
 const SUPABASE_URL="https://mkpgibnfftqihoztpnhy.supabase.co";
@@ -25,7 +42,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const lang=localStorage.getItem("manglorLanguage")==="ur"?"ur":"en";document.documentElement.lang=lang;document.documentElement.dir=lang==="ur"?"rtl":"ltr";document.querySelectorAll(".lang-en").forEach(el=>el.style.display=lang==="en"?"":"none");document.querySelectorAll(".lang-ur").forEach(el=>el.style.display=lang==="ur"?"":"none");
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function date(v){const d=new Date(v+"T00:00:00");return Number.isNaN(d.getTime())?esc(v):esc(d.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}));}
-async function load(){const id=new URLSearchParams(location.search).get("id");if(!id){document.getElementById("eventContent").innerHTML='<div class="status">Event not found. <a href="events.html">Return to events</a></div>';return;}const {data,error}=await db.from("family_events").select("*").eq("id",id).maybeSingle();if(error||!data){document.getElementById("eventContent").innerHTML='<div class="status">This event could not be found. <a href="events.html">Return to events</a></div>';return;}const image=data.image_path?db.storage.from("family-gallery").getPublicUrl(data.image_path).data.publicUrl:"";document.getElementById("eventContent").innerHTML=(image?'<img class="cover" src="'+esc(image)+'" alt="'+esc(data.title)+'">':'')+'<div class="content"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date(data.event_date)+'</span>'+(data.location?'<span><i class="fa-solid fa-location-dot"></i> '+esc(data.location)+'</span>':'')+'</div><h1>'+esc(data.title)+'</h1><div class="description">'+esc(data.description)+'</div></div>';document.title=data.title+" | Manglor Sayedan";}
+async function load(){const id=new URLSearchParams(location.search).get("id");if(!id){document.getElementById("eventContent").innerHTML='<div class="status">Event not found. <a href="events.html">Return to events</a></div>';return;}const {data,error}=await db.from("family_events").select("*").eq("id",id).maybeSingle();if(error||!data){document.getElementById("eventContent").innerHTML='<div class="status">This event could not be found. <a href="events.html">Return to events</a></div>';return;}const image=data.image_path?db.storage.from("family-gallery").getPublicUrl(data.image_path).data.publicUrl:"";document.getElementById("eventContent").innerHTML=(image?'<img class="cover" src="'+esc(image)+'" alt="'+esc(data.title)+'">':'')+'<div class="content"><div class="meta"><span><i class="fa-regular fa-calendar"></i> '+date(data.event_date)+'</span>'+(data.location?'<span><i class="fa-solid fa-location-dot"></i> '+esc(data.location)+'</span>':'')+'</div><h1>'+esc(data.title)+'</h1><div class="description">'+esc(data.description)+'</div></div>';document.title=data.title+" | Manglor Sadat Events";}
 load();
 </script>
 </body>
