@@ -110,7 +110,6 @@ header p{
  }
 }
 
-
 @media(max-width:600px){
 
   .hero{
@@ -419,8 +418,6 @@ treeArea.style.cursor = "grab";
  margin:0
 }
 
-
-
 .tree-scroll {
   width: 100%;
       height: 76vh;
@@ -494,7 +491,6 @@ width:calc(100% - 36px);
  padding:10px 5px;
 }
 
-
 .family-node{
  display:flex;
  flex-direction:column;
@@ -502,7 +498,6 @@ width:calc(100% - 36px);
  flex:0 0 auto;
  position:relative
 }
-
 
 .person{
  width:var(--person-width);
@@ -916,7 +911,6 @@ box-shadow:none;
  letter-spacing:1.5px;
 }
 
-
 /* Full-width mobile layout */
 html{
  width:100%;
@@ -1176,7 +1170,6 @@ margin-left: 0;
         min-height: 350px;
     }
 }
-
 
 /* UPPER SECTION - NO INTERNAL SCROLLING */
 .upper-section {
@@ -1943,8 +1936,6 @@ height:22px;
     position: relative !important;
 }
 
-
-
 #familyTreeSection > button:first-child {
     position: static !important;
     display: block !important;
@@ -1957,7 +1948,6 @@ height:22px;
     line-height: 1 !important;
     box-shadow: 0 3px 12px rgba(0,0,0,0.15);
 }
-
 
 /* PROFESSIONAL URDU PAGE LAYOUT */
 html[lang="ur"] body {
@@ -2687,7 +2677,6 @@ onclick="window.location.href='family-print.html'">
   🖨 Family Search & Print
 </button>
 
-
  <div class="dashboard-divider"></div>
 
  <p class="dashboard-section-title">Administration</p>
@@ -2704,15 +2693,10 @@ onclick="window.location.href='family-print.html'">
 <button id="dashboardRecentlyDeleted" class="dashboard-item hidden"
  onclick="loadRecentlyDeleted()">Recently Deleted</button>
 
-
-
 <button id="dashboardManageAdmins" class="dashboard-item hidden"
  onclick="dashboardGo('manage')">Manage Administrators</button>
 
-
 </nav>
-
-
 
 <div id="loginModal" class="login-modal hidden">
 <section class="card login-card">
@@ -2807,8 +2791,6 @@ onclick="window.location.href='family-print.html'">
 <button onclick="saveMember()">Save Member</button>
 <button class="secondary hidden" id="cancelEdit" onclick="cancelEditing()">Cancel Edit</button>
 </section>
-
-
 
 <section class="card" id="familyTreeSection">
     
@@ -3124,7 +3106,6 @@ const verifiedUrduNames = {
   "mian shaudin": "میاں شاودین"
 };
 
-
 // English-to-Urdu website translations.
 const websiteTranslations = {
     "☰ Dashboard": "☰ ڈیش بورڈ",
@@ -3257,7 +3238,6 @@ function translatePage() {
     if (toggle) toggle.textContent = "English";
 }
 
-
 function transliterateNameToUrdu(name) {
     if (!name) return "";
 
@@ -3365,7 +3345,6 @@ function displayMemberName(member) {
     return transliterateNameToUrdu(member.name);
 }
 
-
 function toggleLanguage() {
     currentLanguage = currentLanguage === "en" ? "ur" : "en";
 
@@ -3431,7 +3410,6 @@ async function checkAdmin(){
 
  if(data)await ensureRoot();
 }
-
 
 function showAdmin(value,owner=false){
   isAdmin=value;
@@ -3687,7 +3665,6 @@ async function ensureRoot(){
 window.loadAdministrators=loadAdministrators;
 window.removeAdministrator=removeAdministrator;
 
-
 function loadFatherOptions(){
  const select=document.getElementById("father");
  const previous=select.value;
@@ -3707,7 +3684,6 @@ function loadFatherOptions(){
   select.value=previous;
  }
 }
-
 
 function toggleBranch(id){
  const viewport=document.getElementById("treeScroll");
@@ -3904,8 +3880,6 @@ card.appendChild(name);
  node.appendChild(card);
  return node;
 }
-
-
 
 let generationEdges = [];
 
@@ -4185,7 +4159,6 @@ function renderTree(rootOverride=null){
 
  requestAnimationFrame(()=>updateConnectorLines());
 }
-
 
 function searchFamily(){
     const input = document.getElementById("searchInput");
@@ -4626,7 +4599,6 @@ document.getElementById("cancelEdit").textContent="Cancel Edit";
   document.getElementById("addBox").classList.add("hidden");
 }
 
-
 async function loadRecentlyDeleted(){
  if(!isAdmin)return;
 
@@ -4719,7 +4691,6 @@ async function deleteMember(id){
  await loadMembers();
 }
 
-
 function toggleDashboard(){
  const panel=document.getElementById("dashboardPanel");
  const backdrop=document.getElementById("dashboardBackdrop");
@@ -4771,7 +4742,6 @@ function showHome() {
     window.location.href = "index.html";
 }
 
-
 function dashboardGo(destination){
     closeDashboard();
 
@@ -4821,7 +4791,6 @@ else if(destination === "branches"){
     }
 }
 
-
 async function start(){
  if(SUPABASE_URL.includes("PASTE_")||SUPABASE_KEY.includes("PASTE_")){
   status("Please add your Supabase Project URL and Publishable key in the code.");
@@ -4837,6 +4806,5 @@ window.__familyTreeReady = start();
 </script>
   
 
-<script src="assets/manglor-side-navigation.js" defer></script>
 </body>
 </html>
