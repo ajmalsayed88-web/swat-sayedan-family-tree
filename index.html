@@ -355,17 +355,22 @@ body.home-login-open{overflow:hidden}
     The coarse-pointer condition avoids changing laptop layouts at high browser zoom. */
  @media (max-width:600px) and (hover:none) and (pointer:coarse){
    .nav{
+     position:relative;
      display:flex;
      flex-wrap:nowrap;
-     justify-content:space-between;
+     justify-content:center;
      align-items:center;
      gap:8px;
+     min-height:72px;
    }
    .nav .brand{
-     flex:1 1 auto;
+     flex:0 1 auto;
      width:auto;
      min-width:0;
+     max-width:calc(100% - 100px);
+     justify-content:center;
      gap:9px;
+     margin:0 auto;
    }
    .nav .brand > div{min-width:0}
    .nav .brand-title{
@@ -379,8 +384,12 @@ body.home-login-open{overflow:hidden}
    }
    .nav .menu-btn{
      display:block;
+     position:absolute;
+     right:0;
+     top:50%;
+     transform:translateY(-50%);
      flex:0 0 auto;
-     margin-left:8px;
+     margin:0;
      white-space:nowrap;
    }
  }
