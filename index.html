@@ -470,6 +470,12 @@ body.home-login-open{overflow:hidden}
 }
 
 
+
+/* Mobile only: raise the complete top showcase content without changing desktop. */
+@media (max-width:800px) and (hover:none) and (pointer:coarse){
+  .hero-content{transform:translateY(-24px)}
+}
+
 /* Mobile only: hide the entire decorative About photograph block. */
 @media (max-width:800px) and (hover:none) and (pointer:coarse){.about-art{display:none!important}}
 @media (max-width:800px) and (hover:none) and (pointer:coarse){
