@@ -301,19 +301,21 @@ body.home-login-open{overflow:hidden}
 }
 
 
-/* Laptop navigation: keep the full link row visible even when browser zoom
-   reduces the CSS viewport below the mobile breakpoint. */
+/* Laptop navigation: retain the brand at the left and keep all links visible
+   when browser zoom reduces the CSS viewport below the mobile breakpoint. */
 @media (hover: hover) and (pointer: fine){
   .nav{
     min-height:0;
     flex-wrap:wrap;
-    justify-content:center;
+    justify-content:space-between;
+    align-items:center;
     gap:8px 16px;
     padding:12px 0;
   }
   .brand{
-    width:100%;
-    justify-content:center;
+    width:auto;
+    flex:0 0 auto;
+    justify-content:flex-start;
   }
   .menu-btn{
     display:none !important;
@@ -322,8 +324,9 @@ body.home-login-open{overflow:hidden}
     display:flex !important;
     position:static;
     inset:auto;
-    width:100%;
-    justify-content:center;
+    flex:1 1 560px;
+    width:auto;
+    justify-content:flex-end;
     flex-direction:row;
     flex-wrap:wrap;
     align-items:center;
