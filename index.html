@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/jpeg" href="/decc4d6d-60b2-4efb-9ec2-e3eba2320502.jfif">
 <link rel="apple-touch-icon" href="/decc4d6d-60b2-4efb-9ec2-e3eba2320502.jfif">
 <title>Manglor Sadat | Sadat Shajra, Family Tree &amp; Nasab</title>
@@ -28,7 +31,31 @@ header{background:rgba(20,22,24,.96);border-bottom:1px solid var(--line);positio
 .brand-title{font:600 22px var(--serif);letter-spacing:.5px;color:var(--ivory)}
 .brand-sub{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-top:1px}
 .navlinks{display:flex;align-items:center;gap:25px;color:#d4d0c7;font-size:13px}
-.navlinks a:hover{color:var(--gold2)}
+.navlinks a:hover,.nav-action:hover{color:var(--gold2)}
+.navlinks{gap:16px;flex-wrap:wrap}
+.nav-action,.language-toggle{appearance:none;background:transparent;border:0;color:#d4d0c7;padding:5px 0;font:inherit;font-size:13px;cursor:pointer}
+.language-toggle{border:1px solid var(--gold);color:var(--gold2);padding:7px 12px;border-radius:2px;white-space:nowrap}
+.contact-wrap{position:relative}
+.contact-menu{position:absolute;top:calc(100% + 14px);right:0;z-index:20;min-width:225px;padding:15px;background:#202326;border:1px solid var(--line);box-shadow:0 14px 35px #0008;display:grid;gap:11px;font-size:12px}
+.contact-menu[hidden]{display:none}
+.contact-menu strong{color:var(--gold2);font:16px var(--serif)}
+.contact-menu a{color:var(--ivory);white-space:nowrap}
+.announcement-backdrop{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:20px}
+.announcement-backdrop[hidden]{display:none}
+.announcement-dialog{position:relative;width:min(620px,100%);max-height:min(82vh,760px);overflow:auto;background:#202326;border:1px solid var(--gold);padding:34px;color:var(--ivory);box-shadow:0 24px 70px #0009}
+.announcement-dialog h2{font:500 32px var(--serif);margin:7px 0 10px}
+.announcement-intro{color:var(--muted);font-size:13px}
+.announcement-close{position:absolute;right:13px;top:9px;border:0;background:transparent;color:var(--ivory);font-size:28px;cursor:pointer}
+.announcement-list{display:grid;gap:12px;margin:22px 0}
+.announcement-item{padding:15px;background:#292e31;border-left:2px solid var(--gold)}
+.announcement-item h3{margin:0 0 7px;color:var(--gold2);font:500 19px var(--serif)}
+.announcement-item p{margin:0;color:#d4d0c7;font-size:13px;white-space:pre-wrap}
+.announcement-item time{display:block;margin-top:9px;color:var(--muted);font-size:10px}
+body.lang-ur{font-family:'Noto Nastaliq Urdu',serif}
+body.lang-ur .brand-title,body.lang-ur .hero-brand-title,body.lang-ur h2,body.lang-ur h3{font-family:'Noto Nastaliq Urdu',serif;letter-spacing:0}
+body.lang-ur .nav,body.lang-ur .navlinks{direction:rtl}
+body.lang-ur .announcement-item{border-left:0;border-right:2px solid var(--gold)}
+body.lang-ur .announcement-dialog,body.lang-ur .about-copy,body.lang-ur .contribution-feature-copy,body.lang-ur .history-body{text-align:right}
 .nav-cta{border:1px solid var(--gold);padding:9px 16px;color:var(--gold2);border-radius:2px}
 .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ivory);padding:8px 11px;border-radius:3px}
 .hero{min-height:500px;display:flex;align-items:center;position:relative;overflow:hidden;background:
@@ -131,7 +158,8 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
  .wrap{width:min(100% - 34px,650px)}
  .nav{min-height:72px}
  .menu-btn{display:block}
- .navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#17191b;border-bottom:1px solid var(--line);padding:18px 24px 22px;flex-direction:column;align-items:stretch;gap:16px}
+ .navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#17191b;border-bottom:1px solid var(--line);padding:18px 24px 22px;flex-direction:column;align-items:stretch;gap:16px;max-height:calc(100vh - 90px);overflow:auto}
+  .contact-wrap{width:100%}.contact-menu{position:static;margin-top:10px;width:100%;box-shadow:none}.language-toggle{align-self:flex-start}.nav-action{text-align:left}
  .navlinks.open{display:flex}
  .nav-cta{text-align:center}
  .hero{min-height:465px;background-position:58% center}
@@ -286,12 +314,37 @@ body.home-login-open{overflow:hidden}
       <div><div class="brand-title">SadatShajra</div><div class="brand-sub">A living record of heritage</div></div>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
-    <nav class="navlinks" id="navLinks">
-      <a href="#about">About</a><a href="family-tree.html">Family</a><a href="ancestor-history.html">Heritage</a><a href="contributors.html">Contributions</a><a href="events.html">Events archive</a>
-      <a class="nav-cta" href="family-tree.html">Explore the family record</a>
+    <nav class="navlinks" id="navLinks" aria-label="Main navigation">
+      <a href="#home" data-i18n="Home">Home</a>
+      <a href="#about" data-i18n="About">About</a>
+      <a href="family-tree.html" data-i18n="Family Tree">Family Tree</a>
+      <a href="ancestor-history.html" data-i18n="Ancestors">Ancestors</a>
+      <button class="nav-action" type="button" id="announcementsOpen" data-i18n="Announcements">Announcements</button>
+      <a href="events.html" data-i18n="Events">Events</a>
+      <a href="articles.html" data-i18n="Articles">Articles</a>
+      <div class="contact-wrap">
+        <button class="nav-action" type="button" id="contactToggle" aria-expanded="false" data-i18n="Contact">Contact</button>
+        <div class="contact-menu" id="contactMenu" hidden>
+          <strong data-i18n="Contact Us">Contact Us</strong>
+          <a href="tel:+923435646768">📞 +92 343 5646768</a>
+          <a href="mailto:mr.ajmalsayed@gmail.com">✉️ <span data-i18n="Email Us">Email Us</span></a>
+          <a href="https://wa.me/923435646768" target="_blank" rel="noopener">WhatsApp Message</a>
+        </div>
+      </div>
+      <button class="language-toggle" type="button" id="languageToggle" aria-label="Switch language">اردو</button>
     </nav>
   </div>
 </header>
+<section class="announcement-backdrop" id="announcementBackdrop" hidden aria-hidden="true">
+  <div class="announcement-dialog" role="dialog" aria-modal="true" aria-labelledby="announcementTitle">
+    <button class="announcement-close" type="button" id="announcementClose" aria-label="Close">×</button>
+    <div class="kicker" data-i18n="Family news">Family news</div>
+    <h2 id="announcementTitle" data-i18n="Announcements">Announcements</h2>
+    <p class="announcement-intro" data-i18n="Latest news and updates from the Manglor Sadat family.">Latest news and updates from the Manglor Sadat family.</p>
+    <div id="announcementList" class="announcement-list" aria-live="polite"><p>Loading announcements…</p></div>
+    <a class="btn outline" href="events.html" data-i18n="View family events">View family events</a>
+  </div>
+</section>
 
 <main id="home">
   <section class="hero">
@@ -441,6 +494,36 @@ navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   menuBtn.setAttribute('aria-expanded','false');
   menuBtn.textContent='☰ Menu';
 }));
+const homeTranslations={"Preserving lineage • Honouring legacy":"نسب کو محفوظ رکھنا • ورثے کا احترام","Our roots tell the story":"ہماری جڑیں ہماری کہانی سناتی ہیں","of ":"کی","who we are.":"ہم کون ہیں۔","Discover the lineage, memories and ancestral stories of Manglor Sadat — preserved today for the generations of tomorrow.":"منگلور سادات کے نسب، یادوں اور آبائی کہانیوں کو دریافت کریں، جنہیں آنے والی نسلوں کے لیے محفوظ کیا جا رہا ہے۔","Explore family heritage":"خاندانی ورثہ دیکھیں","Discover our story":"ہماری کہانی جانیں","Manglor Sadat heritage archive":"منگلور سادات کا ورثے کا ذخیرہ","Photograph:":"تصویر:","Loading announcements…":"اعلانات لوڈ ہو رہے ہیں…","No announcements have been published yet.":"ابھی تک کوئی اعلان شائع نہیں کیا گیا۔","Announcements are temporarily unavailable. Please try again later.":"اعلانات عارضی طور پر دستیاب نہیں۔ براہِ کرم کچھ دیر بعد دوبارہ کوشش کریں۔",
+"Home":"ہوم","About":"تعارف","Family Tree":"شجرۂ نسب","Ancestors":"آباؤ اجداد","Announcements":"اعلانات","Events":"تقریبات","Articles":"مضامین","Contact":"رابطہ","Contact Us":"ہم سے رابطہ کریں","Email Us":"ای میل کریں","WhatsApp Message":"واٹس ایپ پیغام","Family news":"خاندانی خبریں","Latest news and updates from the Manglor Sadat family.":"منگلور سادات خاندان کی تازہ خبریں اور اعلانات۔","View family events":"خاندانی تقریبات دیکھیں","A living record of heritage":"ورثے کا ایک زندہ ریکارڈ","About Manglor Sadat":"منگلور سادات کا تعارف","Keeping our family history alive.":"اپنی خاندانی تاریخ کو زندہ رکھنا۔","Manglor Sadat carries a heritage worth remembering. This digital archive brings together our family tree, ancestral histories, photographs and shared memories in one place.":"منگلور سادات ایک قابلِ قدر ورثہ رکھتے ہیں۔ یہ ڈیجیٹل ذخیرہ ہمارے شجرۂ نسب، بزرگوں کی تاریخ، تصاویر اور مشترکہ یادوں کو ایک جگہ جمع کرتا ہے۔","People may also search for this heritage using the names Manglor Sayedan, Sayedan, Sadat Shajra or Sadat Nasab. This archive brings those searches back to the family lineage and history of Manglor Sadat.":"لوگ اس ورثے کو منگلور سیدان، سیدان، سادات شجرہ یا سادات نسب کے ناموں سے بھی تلاش کرتے ہیں۔ یہ ذخیرہ ان تمام تلاشوں کو منگلور سادات کے خاندانی شجرے اور تاریخ سے جوڑتا ہے۔","Our purpose is to preserve these connections with respect and accuracy, helping every generation discover where they belong and honour those who came before them.":"ہمارا مقصد ان رشتوں کو احترام اور درستگی کے ساتھ محفوظ رکھنا ہے تاکہ ہر نسل اپنی پہچان جان سکے اور اپنے بزرگوں کو خراجِ عقیدت پیش کرے۔","Roots • Memory • Generations":"جڑیں • یادیں • نسلیں","Explore the heritage archive":"ورثے کے ذخیرے کو دیکھیں","Discover your family history":"اپنی خاندانی تاریخ دریافت کریں","Choose a section to explore the family record.":"خاندانی ریکارڈ دیکھنے کے لیے ایک حصہ منتخب کریں۔","01 / LINEAGE":"۰۱ / شجرۂ نسب","Family tree":"خاندانی شجرہ","Explore family members and their ancestral connections.":"خاندان کے افراد اور ان کے آبائی رشتوں کو دیکھیں۔","02 / GENERATIONS":"۰۲ / نسلیں","Family tree and view":"خاندانی شجرے کا منظر","See the family structure in a clear visual view.":"خاندان کی ساخت کو واضح تصویری انداز میں دیکھیں۔","03 / DISCOVERY":"۰۳ / تلاش","Family search and print":"خاندانی تلاش اور پرنٹ","Find family members and prepare a readable family record.":"خاندان کے افراد تلاش کریں اور قابلِ مطالعہ ریکارڈ تیار کریں۔","The family record at a glance":"خاندانی ریکارڈ ایک نظر میں","Family members":"خاندان کے افراد","Generations":"نسلیں","Family branches":"خاندانی شاخیں","Stories that connect generations":"نسلوں کو جوڑنے والی کہانیاں","Ancestors & legacy":"آباؤ اجداد اور ورثہ","Remembering the people, places and moments that form our shared history.":"ان لوگوں، مقامات اور لمحات کو یاد رکھنا جو ہماری مشترکہ تاریخ بناتے ہیں۔","Honouring our ancestral roots":"اپنی آبائی جڑوں کو خراجِ عقیدت","A featured place in the Manglor Sadat heritage archive, dedicated to remembering our ancestral roots with respect and care.":"منگلور سادات کے ورثے کے ذخیرے میں ایک نمایاں مقام، جو ہماری آبائی جڑوں کو احترام اور محبت سے یاد رکھنے کے لیے مخصوص ہے۔","Explore ancestral history ↗":"آباؤ اجداد کی تاریخ دیکھیں ↗","Family history":"خاندانی تاریخ","Our ancestral roots":"ہماری آبائی جڑیں","Preserving verified family history and the knowledge shared by elders.":"مستند خاندانی تاریخ اور بزرگوں کے فراہم کردہ علم کو محفوظ رکھنا۔","Explore history ↗":"تاریخ دیکھیں ↗","Biographies":"سوانح عمریاں","Lives worth remembering":"یاد رکھنے کے قابل زندگیاں","Stories and biographies that give each generation a human voice.":"کہانیاں اور سوانح عمریاں جو ہر نسل کی آواز محفوظ رکھتی ہیں۔","Read biographies ↗":"سوانح عمریاں پڑھیں ↗","Photo archive":"تصویری ذخیرہ","Memories & photographs":"یادیں اور تصاویر","A respectful place for family photographs and historical documents.":"خاندانی تصاویر اور تاریخی دستاویزات کے لیے ایک باوقار جگہ۔","Explore archive ↗":"ذخیرہ دیکھیں ↗","Recognising service • Celebrating impact":"خدمت کا اعتراف • اثرات کا جشن","Contributions & Achievements":"خدمات اور کامیابیاں","Honouring the people who make a difference.":"ان لوگوں کو خراجِ تحسین جو مثبت تبدیلی لاتے ہیں۔","Celebrating Manglor Sadat individuals whose knowledge, leadership, service and dedication strengthen our community and inspire future generations. Discover their stories and meaningful contributions.":"منگلور سادات کے ان افراد کو خراجِ تحسین جن کا علم، قیادت، خدمت اور لگن ہماری برادری کو مضبوط بناتے اور آنے والی نسلوں کو متاثر کرتے ہیں۔ ان کی کہانیاں اور خدمات جانیں۔","Explore all contributions ↗":"تمام خدمات دیکھیں ↗","Family events archive ↗":"خاندانی تقریبات کا ذخیرہ ↗","Preserving heritage with accuracy, dignity and care.":"ورثے کو درستگی، وقار اور احتیاط کے ساتھ محفوظ رکھنا۔"};
+let currentHomeLanguage=localStorage.getItem('manglorLanguage')||'en';
+function applyHomeLanguage(){
+ const isUrdu=currentHomeLanguage==='ur';
+ document.documentElement.lang=isUrdu?'ur':'en';document.documentElement.dir=isUrdu?'rtl':'ltr';document.body.classList.toggle('lang-ur',isUrdu);document.body.dir=isUrdu?'rtl':'ltr';
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+ while((node=walker.nextNode())){if(!node.__englishText)node.__englishText=node.nodeValue;const original=node.__englishText;const key=original.trim();if(isUrdu&&homeTranslations[key])node.nodeValue=original.replace(key,homeTranslations[key]);else node.nodeValue=original;}
+ document.getElementById('languageToggle').textContent=isUrdu?'English':'اردو';
+ menuBtn.textContent=navLinks.classList.contains('open')?(isUrdu?'✕ بند کریں':'✕ Close'):(isUrdu?'☰ مینو':'☰ Menu');
+}
+document.getElementById('languageToggle').addEventListener('click',()=>{currentHomeLanguage=currentHomeLanguage==='en'?'ur':'en';localStorage.setItem('manglorLanguage',currentHomeLanguage);applyHomeLanguage();});
+applyHomeLanguage();
+const announcementBackdrop=document.getElementById('announcementBackdrop'),announcementList=document.getElementById('announcementList'),contactToggle=document.getElementById('contactToggle'),contactMenu=document.getElementById('contactMenu');
+contactToggle.addEventListener('click',()=>{const opening=contactMenu.hidden;contactMenu.hidden=!opening;contactToggle.setAttribute('aria-expanded',String(opening));});
+document.addEventListener('click',event=>{if(!event.target.closest('.contact-wrap')){contactMenu.hidden=true;contactToggle.setAttribute('aria-expanded','false');}});
+function closeAnnouncements(){announcementBackdrop.hidden=true;announcementBackdrop.setAttribute('aria-hidden','true');}
+document.getElementById('announcementsOpen').addEventListener('click',async()=>{
+ announcementBackdrop.hidden=false;announcementBackdrop.setAttribute('aria-hidden','false');announcementList.textContent=currentHomeLanguage==='ur'?'اعلانات لوڈ ہو رہے ہیں…':'Loading announcements…';
+ try{
+  const client=window.supabase.createClient('https://mkpgibnfftqihoztpnhy.supabase.co','sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc');
+  const {data,error}=await client.from('family_announcements').select('id,title,message,created_at').order('created_at',{ascending:false});if(error)throw error;
+  announcementList.replaceChildren();
+  if(!data||!data.length){announcementList.textContent=currentHomeLanguage==='ur'?'ابھی تک کوئی اعلان شائع نہیں کیا گیا۔':'No announcements have been published yet.';return;}
+  data.forEach(item=>{const card=document.createElement('article');card.className='announcement-item';const title=document.createElement('h3');title.textContent=item.title||'';const message=document.createElement('p');message.textContent=item.message||'';const date=document.createElement('time');date.dateTime=item.created_at||'';date.textContent=item.created_at?new Date(item.created_at).toLocaleDateString(currentHomeLanguage==='ur'?'ur-PK':'en-PK',{year:'numeric',month:'short',day:'numeric'}):'';card.append(title,message,date);announcementList.append(card);});
+ }catch(error){announcementList.textContent=currentHomeLanguage==='ur'?'اعلانات عارضی طور پر دستیاب نہیں۔ براہِ کرم کچھ دیر بعد دوبارہ کوشش کریں۔':'Announcements are temporarily unavailable. Please try again later.';}
+});
+document.getElementById('announcementClose').addEventListener('click',closeAnnouncements);
+announcementBackdrop.addEventListener('click',event=>{if(event.target===announcementBackdrop)closeAnnouncements();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!announcementBackdrop.hidden)closeAnnouncements();});
 </script>
 
 <script>
