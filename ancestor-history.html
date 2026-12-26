@@ -153,6 +153,19 @@ body{font-family:Georgia,"Times New Roman",serif!important;line-height:1.7}
 header{background:linear-gradient(135deg,#edf5ef,#fff)!important;color:var(--pir-deep)!important;border-bottom:1px solid var(--pir-line)!important;padding:42px 18px 36px!important}
 header h1{color:var(--pir-deep)!important;font-size:clamp(29px,4vw,44px)!important;line-height:1.2!important}
 header p{color:var(--pir-muted)!important;font-size:15px!important}
+header .search-box.header-search{
+ max-width:560px!important;margin:22px auto 0!important;padding:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+header .search-box.header-search input{
+ display:block!important;width:100%!important;min-height:50px!important;margin:0!important;
+ padding:13px 18px!important;background:#fff!important;color:var(--pir-ink)!important;
+ border:1px solid #bfd2c4!important;border-radius:10px!important;
+ box-shadow:0 5px 16px rgba(18,75,52,.08)!important;font:15px Arial,sans-serif!important;
+}
+header .search-box.header-search input:focus{
+ outline:2px solid rgba(23,99,68,.22)!important;border-color:var(--pir-green)!important;
+}
 .container{max-width:1120px!important;margin:30px auto 64px!important;padding:0 22px!important}
 .top-actions{margin-bottom:22px!important;gap:12px!important}
 button{background:var(--pir-green)!important;color:#fff!important;border:1px solid var(--pir-green)!important;border-radius:7px!important;box-shadow:none!important;font-weight:600!important}
@@ -197,6 +210,8 @@ footer{background:#edf5ef!important;color:var(--pir-muted)!important;border-top:
  .pir-section{padding:19px!important}
  .pir-intro{font-size:15px!important}
  .search-box,.admin-box{padding:16px!important}
+ header .search-box.header-search{margin-top:18px!important;padding:0!important}
+ header .search-box.header-search input{min-height:48px!important;font-size:16px!important}
 }
 
 
@@ -237,15 +252,14 @@ footer{background:#edf5ef!important;color:var(--pir-muted)!important;border-top:
 <header>
  <h1>Honouring Our Ancestral Roots</h1>
  <p>Manglor Sadat Heritage Archive · Preserving history, memories and legacy</p>
-</header>
-
-<div class="container">
-
- <div class="search-box">
+ <div class="search-box header-search">
   <input id="searchInput" type="search"
    placeholder="Search ancestor name or history..."
    oninput="renderHistories()">
  </div>
+</header>
+
+<div class="container">
 
  <section id="loginBox" class="admin-box hidden">
   <h3>Administrator Login</h3>
