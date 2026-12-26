@@ -29,5 +29,5 @@ body.ms-side-open{overflow:hidden}
 @media(max-width:800px){
   .navlinks{display:none!important}
   /* Restore the dashboard launcher to its original top-left position. */
-  .ms-menu-trigger{top:18px;right:auto;bottom:auto;left:18px}
+  .ms-menu-trigger{position:fixed!important;top:18px!important;right:auto!important;bottom:auto!important;left:18px!important}
 }
