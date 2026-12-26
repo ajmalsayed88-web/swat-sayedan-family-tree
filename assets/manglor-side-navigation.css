@@ -28,4 +28,6 @@ body.ms-side-open{overflow:hidden}
 }
 @media(max-width:800px){
   .navlinks{display:none!important}
+  /* Keep the floating dashboard launcher clear of the homepage brand/logo. */
+  .ms-menu-trigger{top:auto;bottom:18px;left:18px}
 }
