@@ -23,7 +23,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit}
 .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
 .topline{height:4px;background:linear-gradient(90deg,#7c6037,var(--gold2),#7c6037)}
-header{background:rgba(20,22,24,.96);border-bottom:1px solid var(--line);position:relative;z-index:5}
+header{background:rgba(20,22,24,.97);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10010;backdrop-filter:blur(12px)}
 .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:13px;min-width:0}
 .emblem{width:45px;height:45px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-family:var(--serif);font-size:23px;flex:none;position:relative}
@@ -53,7 +53,7 @@ header{background:rgba(20,22,24,.96);border-bottom:1px solid var(--line);positio
 .announcement-item time{display:block;margin-top:9px;color:var(--muted);font-size:10px}
 body.lang-ur{font-family:'Noto Nastaliq Urdu',serif}
 body.lang-ur .brand-title,body.lang-ur .hero-brand-title,body.lang-ur h2,body.lang-ur h3{font-family:'Noto Nastaliq Urdu',serif;letter-spacing:0}
-body.lang-ur .nav,body.lang-ur .navlinks{direction:rtl}
+.nav,.navlinks{direction:ltr} .nav .brand-title{font-family:var(--serif);letter-spacing:.5px} .nav .brand-sub,.navlinks,.navlinks *{font-family:var(--sans)}
 body.lang-ur .announcement-item{border-left:0;border-right:2px solid var(--gold)}
 body.lang-ur .announcement-dialog,body.lang-ur .about-copy,body.lang-ur .contribution-feature-copy,body.lang-ur .history-body{text-align:right}
 .nav-cta{border:1px solid var(--gold);padding:9px 16px;color:var(--gold2);border-radius:2px}
@@ -568,9 +568,9 @@ function applyHomeLanguage(){
  const isUrdu=currentHomeLanguage==='ur';
  document.documentElement.lang=isUrdu?'ur':'en';document.documentElement.dir=isUrdu?'rtl':'ltr';document.body.classList.toggle('lang-ur',isUrdu);document.body.dir=isUrdu?'rtl':'ltr';
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
- while((node=walker.nextNode())){if(!node.__englishText)node.__englishText=node.nodeValue;const original=node.__englishText;const key=original.trim();if(isUrdu&&homeTranslations[key])node.nodeValue=original.replace(key,homeTranslations[key]);else node.nodeValue=original;}
+ while((node=walker.nextNode())){if(!node.__englishText)node.__englishText=node.nodeValue;const original=node.__englishText;if(node.parentElement?.closest('.brand,#navLinks,#menuBtn')){node.nodeValue=original;continue;}const key=original.trim();if(isUrdu&&homeTranslations[key])node.nodeValue=original.replace(key,homeTranslations[key]);else node.nodeValue=original;}
  document.getElementById('languageToggle').textContent=isUrdu?'English':'اردو';
- menuBtn.textContent=navLinks.classList.contains('open')?(isUrdu?'✕ بند کریں':'✕ Close'):(isUrdu?'☰ مینو':'☰ Menu');
+ menuBtn.textContent=navLinks.classList.contains('open')?'✕ Close':'☰ Menu';
 }
 document.getElementById('languageToggle').addEventListener('click',()=>{currentHomeLanguage=currentHomeLanguage==='en'?'ur':'en';localStorage.setItem('manglorLanguage',currentHomeLanguage);applyHomeLanguage();});
 applyHomeLanguage();
