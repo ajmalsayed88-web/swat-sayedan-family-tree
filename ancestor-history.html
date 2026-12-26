@@ -144,6 +144,61 @@ footer{background:#141618;border-top:1px solid rgba(199,166,106,.2);color:#aaa49
  .pir-intro{font-size:15px}
 }
 
+
+/* Approved Pir Baba page refinement: white and heritage green */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&display=swap');
+:root{--pir-green:#176344;--pir-deep:#124b34;--pir-pale:#edf5ef;--pir-line:#d5e4d9;--pir-ink:#20392c;--pir-muted:#5d7064}
+html,body{background:#fff!important;color:var(--pir-ink)!important}
+body{font-family:Georgia,"Times New Roman",serif!important;line-height:1.7}
+header{background:linear-gradient(135deg,#edf5ef,#fff)!important;color:var(--pir-deep)!important;border-bottom:1px solid var(--pir-line)!important;padding:42px 18px 36px!important}
+header h1{color:var(--pir-deep)!important;font-size:clamp(29px,4vw,44px)!important;line-height:1.2!important}
+header p{color:var(--pir-muted)!important;font-size:15px!important}
+.container{max-width:1120px!important;margin:30px auto 64px!important;padding:0 22px!important}
+.top-actions{margin-bottom:22px!important;gap:12px!important}
+button{background:var(--pir-green)!important;color:#fff!important;border:1px solid var(--pir-green)!important;border-radius:7px!important;box-shadow:none!important;font-weight:600!important}
+button.back{background:#fff!important;color:var(--pir-green)!important;border:1px solid var(--pir-line)!important}
+.search-box,.admin-box{background:#fff!important;border:1px solid var(--pir-line)!important;border-radius:12px!important;box-shadow:0 8px 24px rgba(23,99,68,.06)!important;padding:22px!important}
+.search-box h3,.admin-box h3{color:var(--pir-green)!important;font:600 22px Georgia,serif!important}
+input,textarea{background:#fff!important;color:var(--pir-ink)!important;border:1px solid #bfd2c4!important;border-radius:7px!important}
+.entry#pir-baba{background:#fff!important;border:1px solid var(--pir-line)!important;border-radius:16px!important;overflow:hidden!important;box-shadow:0 14px 38px rgba(23,99,68,.09)!important;margin:26px 0 34px!important}
+.pir-hero{margin:0!important;background:var(--pir-pale)!important;border:0!important;border-bottom:1px solid var(--pir-line)!important}
+.pir-hero img{width:100%!important;height:clamp(260px,43vw,470px)!important;object-fit:contain!important;object-position:center!important;background:#f7faf8!important;padding:12px!important}
+.pir-hero figcaption{background:#edf5ef!important;color:#53675b!important;padding:12px 20px!important;font-size:13px!important}
+.pir-hero figcaption a,.pir-sources a{color:var(--pir-green)!important}
+.pir-article{padding:clamp(22px,4.5vw,52px)!important}
+.pir-eyebrow{color:var(--pir-green)!important;letter-spacing:2px!important;font-size:11px!important}
+.entry h2,.pir-article h2{color:var(--pir-deep)!important;font:500 clamp(27px,3.5vw,39px)/1.3 Georgia,serif!important;margin:0 0 10px!important}
+.entry h3,.pir-article h3{color:var(--pir-green)!important}
+.pir-intro{color:#405b4b!important;font-size:17px!important;line-height:1.9!important;max-width:900px!important}
+.pir-sections{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;margin:30px 0!important}
+.pir-section{background:#f7faf8!important;border:1px solid var(--pir-line)!important;border-top:3px solid var(--pir-green)!important;border-radius:10px!important;padding:23px!important}
+.pir-section h3{color:var(--pir-green)!important;font:600 21px Georgia,serif!important}
+.pir-section p{color:#52685b!important;font-size:15px!important;line-height:1.9!important}
+.pir-note{background:#edf5ef!important;border-left:4px solid var(--pir-green)!important;border-radius:0 8px 8px 0!important;color:#405b4b!important;padding:20px 22px!important}
+.pir-sources{color:var(--pir-muted)!important;margin-top:24px!important;line-height:1.8!important}
+#pirBabaUrdu{font-family:'Noto Nastaliq Urdu',serif!important;line-height:2.3!important}
+#pirBabaUrdu .pir-eyebrow{text-align:right}
+#pirBabaUrdu .pir-intro,#pirBabaUrdu .pir-section p,#pirBabaUrdu .pir-note{color:#405b4b!important;text-align:right!important;line-height:2.35!important}
+#pirBabaUrdu .pir-section h3{text-align:right!important}
+#pirBabaUrdu .pir-section{border-top:3px solid var(--pir-green)!important}
+#pirBabaUrdu .pir-note{border:0!important;border-right:4px solid var(--pir-green)!important;border-radius:8px 0 0 8px!important}
+#historyList .entry{background:#fff!important;color:var(--pir-ink)!important;border:1px solid var(--pir-line)!important;border-radius:12px!important;padding:24px!important;box-shadow:0 8px 24px rgba(23,99,68,.06)!important}
+#historyList .entry h2{color:var(--pir-green)!important}
+#historyList .history-text{color:#405b4b!important;line-height:1.9!important}
+.empty{color:var(--pir-muted)!important}
+footer{background:#edf5ef!important;color:var(--pir-muted)!important;border-top:1px solid var(--pir-line)!important}
+@media(max-width:700px){
+ .container{padding:0 13px!important;margin-top:18px!important}
+ .top-actions{display:grid!important;grid-template-columns:1fr 1fr!important}
+ .top-actions button:first-child{grid-column:1/-1!important}
+ .pir-hero img{height:270px!important;padding:8px!important}
+ .pir-article{padding:22px 17px!important}
+ .pir-sections{grid-template-columns:1fr!important;gap:13px!important}
+ .pir-section{padding:19px!important}
+ .pir-intro{font-size:15px!important}
+ .search-box,.admin-box{padding:16px!important}
+}
+
 </style>
   <link rel="stylesheet" href="assets/sadatshajra-theme.css">
 <meta name="description" content="Explore Manglor Sadat ancestral history, including Hazrat Syed Ali Tirmizi (Pir Baba), also searched as Peer Baba, and preserve the stories of our ancestors.">
@@ -154,8 +209,8 @@ footer{background:#141618;border-top:1px solid rgba(199,166,106,.2);color:#aaa49
 <body>
 
 <header>
- <h1>Manglor Sadat Ancestors History</h1>
- <p>Preserving the lives, memories and legacy of Manglor Sadat — explore Pir Baba, also searched as Peer Baba.</p>
+ <h1>Honouring Our Ancestral Roots</h1>
+ <p>Manglor Sadat Heritage Archive · Preserving history, memories and legacy</p>
 </header>
 
 <div class="container">
