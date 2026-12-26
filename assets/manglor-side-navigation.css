@@ -21,5 +21,11 @@ body.ms-side-open{overflow:hidden}
 @media(min-width:900px){.ms-menu-trigger{top:22px;left:22px}}
 @media print{.ms-menu-trigger,.ms-side-panel,.ms-side-backdrop{display:none!important}}
 
-/* Keep the homepage brand clear of the fixed menu control. */
-@media(min-width:0px){.nav .brand{margin-left:64px}.navlinks{display:none!important}}
+/* Keep the homepage header navigation visible after this stylesheet loads. */
+@media(min-width:801px){
+  .nav .brand{margin-left:64px}
+  .navlinks{display:flex!important}
+}
+@media(max-width:800px){
+  .navlinks{display:none!important}
+}
