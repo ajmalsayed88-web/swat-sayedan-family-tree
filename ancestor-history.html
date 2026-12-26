@@ -199,6 +199,24 @@ footer{background:#edf5ef!important;color:var(--pir-muted)!important;border-top:
  .search-box,.admin-box{padding:16px!important}
 }
 
+
+
+/* Pir Baba page: keep the main navigation controls at the very top */
+.top-actions.page-topbar{
+ position:sticky!important;top:0!important;z-index:1000!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:wrap!important;gap:10px!important;margin:0!important;padding:10px clamp(14px,3vw,32px)!important;
+ background:#fff!important;border-bottom:1px solid var(--pir-line)!important;
+ box-shadow:0 3px 12px rgba(18,75,52,.07)!important;
+}
+.page-topbar .top-controls-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.page-topbar button{min-height:40px!important}
+@media(max-width:480px){
+ .top-actions.page-topbar{padding:8px 10px!important;gap:8px!important}
+ .page-topbar .top-controls-right{gap:7px}
+ .page-topbar button{padding:9px 11px!important;font-size:13px!important}
+}
+
 </style>
   <link rel="stylesheet" href="assets/sadatshajra-theme.css">
 <meta name="description" content="Explore Manglor Sadat ancestral history, including Hazrat Syed Ali Tirmizi (Pir Baba), also searched as Peer Baba, and preserve the stories of our ancestors.">
@@ -208,18 +226,20 @@ footer{background:#edf5ef!important;color:var(--pir-muted)!important;border-top:
 
 <body>
 
+<div class="top-actions page-topbar">
+ <button class="back" onclick="location.href='index.html'">← Back to Home</button>
+ <div class="top-controls-right">
+  <button id="loginToggle" onclick="showLogin()">Admin Login</button>
+  <button id="languageToggle" onclick="toggleHistoryLanguage()">اردو</button>
+ </div>
+</div>
+
 <header>
  <h1>Honouring Our Ancestral Roots</h1>
  <p>Manglor Sadat Heritage Archive · Preserving history, memories and legacy</p>
 </header>
 
 <div class="container">
-
- <div class="top-actions">
-  <button class="back" onclick="location.href='index.html'">← Back to Home</button>
-  <button id="languageToggle" onclick="toggleHistoryLanguage()">اردو</button>
-  <button id="loginToggle" onclick="showLogin()">Admin Login</button>
-</div>
 
  <div class="search-box">
   <h3>Search Ancestors History</h3>
