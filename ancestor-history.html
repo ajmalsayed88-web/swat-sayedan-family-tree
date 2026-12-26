@@ -92,10 +92,62 @@ footer{text-align:center;padding:25px;color:#758078}
  .entry-actions button{flex-basis:100%}
 }
 
+
+/* Pir Baba heritage page — charcoal and gold visual system */
+:root{--heritage-bg:#17191b;--heritage-panel:#222629;--heritage-gold:#c7a66a;--heritage-ivory:#f3eee3;--heritage-muted:#c2bdb3}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--heritage-bg);color:var(--heritage-ivory);font-family:Inter,Arial,sans-serif;line-height:1.75}
+header{background:linear-gradient(115deg,rgba(20,22,24,.98),rgba(39,39,35,.96));border-bottom:1px solid rgba(199,166,106,.35);padding:52px 20px 44px}
+header h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(30px,4vw,46px);letter-spacing:.2px;color:var(--heritage-ivory)}
+header p{max-width:760px;margin:0 auto;color:#d2c8b5;font-size:15px}
+.container{max-width:1120px;margin:28px auto 65px;padding:0 22px}
+.top-actions{align-items:center;margin-bottom:24px}
+button{background:var(--heritage-gold);color:#201f1b;border:1px solid var(--heritage-gold);border-radius:3px;font-weight:650;transition:background .2s ease,transform .2s ease}
+button:hover{background:#e0c58e;transform:translateY(-1px);opacity:1}
+button.back{background:transparent;color:var(--heritage-ivory);border-color:rgba(243,238,227,.35)}
+.search-box,.admin-box,.entry{background:var(--heritage-panel);border:1px solid rgba(199,166,106,.2);border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,.16)}
+.search-box h3,.admin-box h3{color:var(--heritage-gold);font-family:Georgia,serif;font-size:22px;font-weight:500}
+input,textarea{background:#171a1c;color:var(--heritage-ivory);border:1px solid #4a4b46;border-radius:3px}
+input::placeholder,textarea::placeholder{color:#aaa49a}
+.entry{padding:0;overflow:hidden}
+.entry h2{color:var(--heritage-ivory);font-family:Georgia,serif;font-weight:500;font-size:clamp(25px,3vw,36px);line-height:1.3}
+.entry h3{color:var(--heritage-gold);font-size:15px}
+.pir-hero{margin:0 0 28px;position:relative;background:#111;border-bottom:1px solid rgba(199,166,106,.4)}
+.pir-hero img{display:block;width:100%;height:clamp(250px,48vw,510px);object-fit:cover;object-position:center 43%}
+.pir-hero figcaption{padding:11px 16px;color:#c9c2b6;background:#1d2022;font-size:12px}
+.pir-hero figcaption a{color:var(--heritage-gold);text-decoration:underline;text-underline-offset:3px}
+.pir-article{padding:clamp(22px,4vw,44px)}
+.pir-eyebrow{color:var(--heritage-gold);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.pir-intro{font-size:16px;color:#e2ddd3;line-height:1.9;max-width:900px}
+.pir-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}
+.pir-section{padding:21px 22px;background:#1a1e20;border:1px solid rgba(199,166,106,.18);border-top:2px solid rgba(199,166,106,.65)}
+.pir-section h3{margin:0 0 9px;color:var(--heritage-gold);font:500 20px Georgia,serif}
+.pir-section p{margin:0;color:#d0cbc1;font-size:14px;line-height:1.9}
+.pir-note{padding:18px 20px;border-left:3px solid var(--heritage-gold);background:#292a27;color:#d5cfc3;font-size:13px;line-height:1.8}
+.pir-sources{margin-top:22px;color:#aaa49a;font-size:12px}
+.pir-sources a{color:var(--heritage-gold);text-decoration:underline;text-underline-offset:3px}
+#pirBabaUrdu{font-family:'Noto Nastaliq Urdu',serif;line-height:2.25}
+#pirBabaUrdu .pir-intro,#pirBabaUrdu .pir-section p,#pirBabaUrdu .pir-note{text-align:right;line-height:2.35}
+#pirBabaUrdu .pir-section h3{text-align:right}
+#pirBabaUrdu .pir-note{border-left:0;border-right:3px solid var(--heritage-gold)}
+.empty{color:#c2bdb3}
+footer{background:#141618;border-top:1px solid rgba(199,166,106,.2);color:#aaa49a}
+.entry-actions button:last-child{background:#873d3d;border-color:#873d3d;color:white}
+@media(max-width:700px){
+ header{padding:35px 16px 30px}
+ .container{padding:0 13px;margin-top:18px}
+ .top-actions{display:grid;grid-template-columns:1fr 1fr}
+ .top-actions button:first-child{grid-column:1/-1}
+ .pir-hero img{height:270px}
+ .pir-sections{grid-template-columns:1fr}
+ .pir-article{padding:20px 16px}
+ .pir-intro{font-size:15px}
+}
+
 </style>
   <link rel="stylesheet" href="assets/sadatshajra-theme.css">
 <meta name="description" content="Explore Manglor Sadat ancestral history, including Hazrat Syed Ali Tirmizi (Pir Baba), also searched as Peer Baba, and preserve the stories of our ancestors.">
-<meta name="keywords" content="Manglor Sadat ancestors, Manglor Sayedan history, Peer Baba, Pir Baba, Hazrat Syed Ali Tirmizi, Sadat history">
+<meta name="keywords" content="Manglor Sadat heritage, Pir Baba, Peer Baba, Hazrat Syed Ali Tirmizi, Buner history, ancestral history">
 <link rel="canonical" href="https://sadatshajra.com/ancestor-history.html">
 </head>
 
@@ -154,34 +206,69 @@ footer{text-align:center;padding:25px;color:#758078}
  </section>
 
  <section class="entry" id="pir-baba" aria-labelledby="pirBabaTitle">
-  <div id="pirBabaEnglish">
-   <h2 id="pirBabaTitle">Hazrat Syed Ali Tirmizi (رحمتہ اللہ علیہ) — Pir Baba</h2>
-   <h3>A respected Sufi figure in the history of Buner</h3>
-   <div class="history-text">
-Hazrat Syed Ali Tirmizi, widely known as Pir Baba, is remembered as an important Sufi religious figure associated with the history of present-day Khyber Pakhtunkhwa. Historical and biographical traditions connect his origins with Tirmiz in Central Asia and his later life with Pacha in Buner, where his shrine remains a place of remembrance and devotion.
-
-Pir Baba lived during the sixteenth century, a period of significant religious and social change in the region. Historical writing discusses his religious influence and the intellectual disagreements of his time, including those involving Bayazid Ansari. These accounts form part of the wider history of the region and should be read in their historical context.
-
-For the Manglor Sadat heritage archive, Pir Baba is honoured as a significant figure in the region's spiritual memory and ancestral tradition. His name continues to be remembered with respect by generations of visitors and families.
-
-Historical note: Published accounts do not agree on every biographical detail, including exact dates and aspects of family origin. Where records differ, this archive treats such details as historical traditions rather than confirmed facts.
+  <figure class="pir-hero">
+   <img src="https://upload.wikimedia.org/wikipedia/commons/d/de/Pirbaba_Mazar.jpg" alt="Historic entrance of the shrine of Hazrat Syed Ali Tirmizi, known as Pir Baba, in Buner" loading="eager">
+   <figcaption>
+    The shrine of Pir Baba at Pacha, Buner, Khyber Pakhtunkhwa.
+    Photograph: <a href="https://commons.wikimedia.org/wiki/File:Pirbaba_Mazar.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.
+   </figcaption>
+  </figure>
+  <div class="pir-article">
+   <div id="pirBabaEnglish">
+    <div class="pir-eyebrow">Ancestral roots · Buner · Khyber Pakhtunkhwa</div>
+    <h2 id="pirBabaTitle">Hazrat Syed Ali Tirmizi (رحمتہ اللہ علیہ) — Pir Baba</h2>
+    <h3>A respected Sufi figure remembered in the history of Buner</h3>
+    <p class="pir-intro">Hazrat Syed Ali Tirmizi, widely known as Pir Baba, is remembered as an important Sufi religious figure associated with the history of Buner and the wider region of present-day Khyber Pakhtunkhwa. His shrine at Pacha remains a recognised place of remembrance and devotion.</p>
+    <div class="pir-sections">
+     <article class="pir-section">
+      <h3>Origins and name</h3>
+      <p>Historical and biographical traditions connect his name and origins with Tirmiz in Central Asia. Accounts of his early life and family background are not identical, so details that are not firmly established should be treated with care.</p>
+     </article>
+     <article class="pir-section">
+      <h3>Life in Buner</h3>
+      <p>Traditions place Pir Baba's later life at Pacha in Buner, where he became known as a religious teacher and spiritual guide. His shrine is located near Pacha village and is documented as a historic tomb by the Khyber Pakhtunkhwa Directorate of Archaeology and Museums.</p>
+     </article>
+     <article class="pir-section">
+      <h3>Sixteenth-century setting</h3>
+      <p>Pir Baba is generally associated with the sixteenth century, a period of major religious, political and social change in the region. Historical accounts discuss his religious influence and the intellectual disagreements of that era, including those involving the Roshani movement.</p>
+     </article>
+     <article class="pir-section">
+      <h3>Continuing remembrance</h3>
+      <p>For generations, visitors have travelled to Pacha to remember Pir Baba. His name remains part of the spiritual and cultural memory of Buner and the surrounding communities. This page records that regional heritage with respect.</p>
+     </article>
+    </div>
+    <div class="pir-note"><strong>Historical note:</strong> Published accounts differ on some biographical details, including exact dates and aspects of family origin. This archive distinguishes documented location and historical context from details preserved mainly through tradition; it does not present disputed dates as certain.</div>
+    <div class="pir-sources">Reference: <a href="https://doam.gov.pk/public/sites/2540" target="_blank" rel="noopener">Directorate of Archaeology &amp; Museums, Government of Khyber Pakhtunkhwa — Pir Baba monument record</a>.</div>
    </div>
-  </div>
-  <div id="pirBabaUrdu" class="hidden" lang="ur" dir="rtl">
-   <h2>حضرت سید علی ترمذی رحمۃ اللہ علیہ — پیر بابا</h2>
-   <h3>بونیر کی تاریخ کی ایک قابلِ احترام صوفی شخصیت</h3>
-   <div class="history-text">
-حضرت سید علی ترمذی رحمۃ اللہ علیہ، جو پیر بابا کے نام سے مشہور ہیں، موجودہ خیبر پختونخوا کی تاریخ سے وابستہ ایک اہم صوفی اور دینی شخصیت کے طور پر یاد کیے جاتے ہیں۔ تاریخی اور سوانحی روایات آپ کے آبائی تعلق کو وسطی ایشیا کے علاقے ترمذ سے جوڑتی ہیں، جبکہ آپ کی زندگی کے بعد کے دور کا تعلق بونیر کے علاقے پچا سے بیان کیا جاتا ہے، جہاں آپ کا مزار آج بھی عقیدت اور یاد کا مرکز ہے۔
 
-پیر بابا کا زمانہ سولہویں صدی کا تھا، جو اس خطے میں دینی اور سماجی تبدیلیوں کا ایک اہم دور تھا۔ تاریخی تحریروں میں آپ کے دینی اثرات اور اُس زمانے کے فکری اختلافات کا ذکر ملتا ہے، جن میں بایزید انصاری کے ساتھ اختلافات بھی شامل ہیں۔ یہ روایات اس خطے کی وسیع تاریخ کا حصہ ہیں اور انہیں اپنے تاریخی پس منظر میں سمجھنا چاہیے۔
-
-منگلور سادات کے ورثے کے اس ذخیرے میں پیر بابا کو خطے کی روحانی یادداشت اور آبائی روایات کی ایک اہم شخصیت کے طور پر احترام کے ساتھ یاد کیا جاتا ہے۔ نسل در نسل عقیدت مند اور خاندان آپ کے نام کو عزت و احترام سے یاد کرتے آئے ہیں۔
-
-تاریخی وضاحت: شائع شدہ تاریخی بیانات میں آپ کی سوانح کے تمام پہلوؤں، خصوصاً درست تاریخوں اور خاندانی پس منظر، پر مکمل اتفاق نہیں ملتا۔ جہاں روایات میں اختلاف ہو، وہاں اس ذخیرے میں انہیں مصدقہ حقائق کے بجائے تاریخی روایات کے طور پر پیش کیا گیا ہے۔
+   <div id="pirBabaUrdu" class="hidden" lang="ur" dir="rtl">
+    <div class="pir-eyebrow">آبائی ورثہ · بونیر · خیبر پختونخوا</div>
+    <h2>حضرت سید علی ترمذی رحمۃ اللہ علیہ — پیر بابا</h2>
+    <h3>بونیر کی تاریخ میں یاد کی جانے والی ایک قابلِ احترام صوفی شخصیت</h3>
+    <p class="pir-intro">حضرت سید علی ترمذی رحمۃ اللہ علیہ، جو پیر بابا کے نام سے مشہور ہیں، بونیر اور موجودہ خیبر پختونخوا کی تاریخ سے وابستہ ایک اہم صوفی اور دینی شخصیت کے طور پر یاد کیے جاتے ہیں۔ پچا میں واقع آپ کا مزار آج بھی عقیدت اور یاد کا ایک معروف مقام ہے۔</p>
+    <div class="pir-sections">
+     <article class="pir-section">
+      <h3>نام اور آبائی تعلق</h3>
+      <p>تاریخی اور سوانحی روایات آپ کے نام اور آبائی تعلق کو وسطی ایشیا کے علاقے ترمذ سے جوڑتی ہیں۔ آپ کی ابتدائی زندگی اور خاندانی پس منظر کے بارے میں مختلف بیانات ملتے ہیں، اس لیے غیر یقینی تفصیلات کو احتیاط کے ساتھ بیان کرنا ضروری ہے۔</p>
+     </article>
+     <article class="pir-section">
+      <h3>بونیر میں زندگی</h3>
+      <p>روایات کے مطابق پیر بابا نے اپنی زندگی کا ایک اہم حصہ بونیر کے علاقے پچا میں گزارا، جہاں آپ ایک دینی استاد اور روحانی رہنما کے طور پر معروف ہوئے۔ خیبر پختونخوا محکمہ آثارِ قدیمہ و عجائب گھر نے پچا کے قریب واقع آپ کے مزار کو ایک تاریخی مقبرے کے طور پر درج کیا ہے۔</p>
+     </article>
+     <article class="pir-section">
+      <h3>سولہویں صدی کا تاریخی پس منظر</h3>
+      <p>پیر بابا کا زمانہ عموماً سولہویں صدی سے وابستہ کیا جاتا ہے۔ یہ خطے میں دینی، سیاسی اور سماجی تبدیلیوں کا اہم دور تھا۔ تاریخی تحریروں میں آپ کے دینی اثرات اور اُس زمانے کی فکری بحثوں، بشمول روشنائی تحریک سے متعلق اختلافات، کا ذکر ملتا ہے۔</p>
+     </article>
+     <article class="pir-section">
+      <h3>آج بھی جاری یاد</h3>
+      <p>نسل در نسل لوگ پیر بابا کو یاد کرنے اور عقیدت پیش کرنے کے لیے پچا آتے رہے ہیں۔ آپ کا نام بونیر اور آس پاس کی آبادیوں کی روحانی اور ثقافتی یادداشت کا حصہ ہے۔ یہ صفحہ اسی علاقائی ورثے کو احترام کے ساتھ محفوظ کرنے کی ایک کوشش ہے۔</p>
+     </article>
+    </div>
+    <div class="pir-note"><strong>تاریخی وضاحت:</strong> شائع شدہ تاریخی بیانات میں آپ کی سوانح کے بعض پہلوؤں، خصوصاً درست تاریخوں اور خاندانی پس منظر، پر اختلاف پایا جاتا ہے۔ اس لیے اس ذخیرے میں دستاویزی معلومات اور تاریخی روایات میں فرق رکھا گیا ہے اور اختلافی تاریخوں کو قطعی حقیقت کے طور پر پیش نہیں کیا گیا۔</div>
+    <div class="pir-sources">حوالہ: <a href="https://doam.gov.pk/public/sites/2540" target="_blank" rel="noopener">محکمہ آثارِ قدیمہ و عجائب گھر، حکومتِ خیبر پختونخوا — پیر بابا کا تاریخی اندراج</a>۔</div>
    </div>
   </div>
  </section>
-
  <div id="historyList">
   <div class="empty">Loading ancestors history...</div>
  </div>
