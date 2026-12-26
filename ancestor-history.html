@@ -153,6 +153,35 @@ footer{text-align:center;padding:25px;color:#758078}
   <p id="status" role="status"></p>
  </section>
 
+ <section class="entry" id="pir-baba" aria-labelledby="pirBabaTitle">
+  <div id="pirBabaEnglish">
+   <h2 id="pirBabaTitle">Hazrat Syed Ali Tirmizi (رحمتہ اللہ علیہ) — Pir Baba</h2>
+   <h3>A respected Sufi figure in the history of Buner</h3>
+   <div class="history-text">
+Hazrat Syed Ali Tirmizi, widely known as Pir Baba, is remembered as an important Sufi religious figure associated with the history of present-day Khyber Pakhtunkhwa. Historical and biographical traditions connect his origins with Tirmiz in Central Asia and his later life with Pacha in Buner, where his shrine remains a place of remembrance and devotion.
+
+Pir Baba lived during the sixteenth century, a period of significant religious and social change in the region. Historical writing discusses his religious influence and the intellectual disagreements of his time, including those involving Bayazid Ansari. These accounts form part of the wider history of the region and should be read in their historical context.
+
+For the Manglor Sadat heritage archive, Pir Baba is honoured as a significant figure in the region's spiritual memory and ancestral tradition. His name continues to be remembered with respect by generations of visitors and families.
+
+Historical note: Published accounts do not agree on every biographical detail, including exact dates and aspects of family origin. Where records differ, this archive treats such details as historical traditions rather than confirmed facts.
+   </div>
+  </div>
+  <div id="pirBabaUrdu" class="hidden" lang="ur" dir="rtl">
+   <h2>حضرت سید علی ترمذی رحمۃ اللہ علیہ — پیر بابا</h2>
+   <h3>بونیر کی تاریخ کی ایک قابلِ احترام صوفی شخصیت</h3>
+   <div class="history-text">
+حضرت سید علی ترمذی رحمۃ اللہ علیہ، جو پیر بابا کے نام سے مشہور ہیں، موجودہ خیبر پختونخوا کی تاریخ سے وابستہ ایک اہم صوفی اور دینی شخصیت کے طور پر یاد کیے جاتے ہیں۔ تاریخی اور سوانحی روایات آپ کے آبائی تعلق کو وسطی ایشیا کے علاقے ترمذ سے جوڑتی ہیں، جبکہ آپ کی زندگی کے بعد کے دور کا تعلق بونیر کے علاقے پچا سے بیان کیا جاتا ہے، جہاں آپ کا مزار آج بھی عقیدت اور یاد کا مرکز ہے۔
+
+پیر بابا کا زمانہ سولہویں صدی کا تھا، جو اس خطے میں دینی اور سماجی تبدیلیوں کا ایک اہم دور تھا۔ تاریخی تحریروں میں آپ کے دینی اثرات اور اُس زمانے کے فکری اختلافات کا ذکر ملتا ہے، جن میں بایزید انصاری کے ساتھ اختلافات بھی شامل ہیں۔ یہ روایات اس خطے کی وسیع تاریخ کا حصہ ہیں اور انہیں اپنے تاریخی پس منظر میں سمجھنا چاہیے۔
+
+منگلور سادات کے ورثے کے اس ذخیرے میں پیر بابا کو خطے کی روحانی یادداشت اور آبائی روایات کی ایک اہم شخصیت کے طور پر احترام کے ساتھ یاد کیا جاتا ہے۔ نسل در نسل عقیدت مند اور خاندان آپ کے نام کو عزت و احترام سے یاد کرتے آئے ہیں۔
+
+تاریخی وضاحت: شائع شدہ تاریخی بیانات میں آپ کی سوانح کے تمام پہلوؤں، خصوصاً درست تاریخوں اور خاندانی پس منظر، پر مکمل اتفاق نہیں ملتا۔ جہاں روایات میں اختلاف ہو، وہاں اس ذخیرے میں انہیں مصدقہ حقائق کے بجائے تاریخی روایات کے طور پر پیش کیا گیا ہے۔
+   </div>
+  </div>
+ </section>
+
  <div id="historyList">
   <div class="empty">Loading ancestors history...</div>
  </div>
@@ -315,11 +344,17 @@ function translateHistoryPage(){
  document.getElementById("languageToggle").textContent =
   isUrdu ? "English" : "اردو";
 }
+function renderPirBabaLanguage(){
+ const isUrdu = currentLanguage === "ur";
+ document.getElementById("pirBabaEnglish").classList.toggle("hidden",isUrdu);
+ document.getElementById("pirBabaUrdu").classList.toggle("hidden",!isUrdu);
+}
 function toggleHistoryLanguage(){
  currentLanguage = currentLanguage === "en" ? "ur" : "en";
  localStorage.setItem("manglorLanguage", currentLanguage);
 
  renderHistories();
+ renderPirBabaLanguage();
  translateHistoryPage();
 }
 function showLogin(){
@@ -572,7 +607,8 @@ async function saveHistory(){
 
  message("History saved successfully.");
  clearForm();
- await loadHistories();
+ await renderPirBabaLanguage();
+loadHistories();
 }
 
 function editHistory(id){
