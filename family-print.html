@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manglor Sadat Family Search & Print | Sadat Shajra</title>
+<title>Manglor Sadat Shajra Nasab | Family Search &amp; Print</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
@@ -488,14 +488,15 @@ footer{text-align:center;color:#718078;margin:22px 0}
 
 </style>
   <link rel="stylesheet" href="assets/sadatshajra-theme.css">
-<meta name="description" content="Search the Manglor Sadat family record and prepare family lineage details for printing and preservation.">
+<meta name="description" content="Search, view and print the Manglor Sadat Shajra and Sadat Nasab family record, including the Manglor Sayedan name used in some searches.">
+<meta name="keywords" content="Manglor Sadat family search, Sadat Nasab, Sadat Shajra, Manglor Sayedan, Sayedan family tree">
 <link rel="canonical" href="https://sadatshajra.com/family-print.html">
 </head>
 <body>
 <div class="container">
 
 <header>
-  <h1>Manglor Sayedan Family Tree</h1>
+  <h1>Manglor Sadat Family Tree</h1>
   <p>Family Lineage Search &amp; Printing</p>
   <button type="button" onclick="window.location.href='index.html'">
   ← Back to Home
@@ -520,7 +521,7 @@ footer{text-align:center;color:#718078;margin:22px 0}
 <section class="family-panel" id="familyPanel" style="display:none">
 
   <div class="print-heading">
-    <span class="english-title">SAYEDAN FAMILY TREE</span>
+    <span class="english-title">MANGLOR SADAT FAMILY TREE</span>
     <span class="urdu-title">شجرۂ نسب سادات</span>
   </div>
 
@@ -536,7 +537,7 @@ footer{text-align:center;color:#718078;margin:22px 0}
   </div>
 </section>
 
-<footer>Manglor Sayedan Family Record</footer>
+<footer>Manglor Sadat Family Record</footer>
 </div>
 
 <script>
@@ -660,7 +661,7 @@ function transliterateNameToUrdu(name) {
   
 const currentLanguage = localStorage.getItem("manglorLanguage") || "en";
   document.body.classList.toggle("urdu-print", currentLanguage === "ur");
-document.querySelector("header h1").textContent = currentLanguage === "ur" ? "منگلور سیدان کا شجرہ نسب" : "Manglor Sayedan Family Tree";
+document.querySelector("header h1").textContent = currentLanguage === "ur" ? "منگلور سیدان کا شجرہ نسب" : "Manglor Sadat Family Tree";
 function memberNameHTML(member) {
   const english = String((member.name || "").trim().toLowerCase() === "peer baba" ? "Hazrat Syed Ali Tirmizi (Pir Baba) (رحمتہ اللہ علیہ)" : (member.name || ""));
 
