@@ -282,6 +282,24 @@ footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:
 body.home-login-open{overflow:hidden}
 @media(max-width:430px){.home-login-dialog{padding:27px 21px 23px}}
 
+
+/* Keep the full navigation visible on laptop-sized viewports, including browser zoom. */
+@media (min-width:601px) and (max-width:800px){
+  .nav{min-height:0;flex-wrap:wrap;justify-content:center;gap:8px 16px;padding:12px 0}
+  .brand{width:100%;justify-content:center}
+  .menu-btn{display:none}
+  .navlinks{
+    display:flex;position:static;inset:auto;width:100%;justify-content:center;
+    flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 15px;
+    background:transparent;border:0;padding:8px 0 10px;
+    max-height:none;overflow:visible
+  }
+  .contact-wrap{width:auto}
+  .contact-menu{position:absolute;top:calc(100% + 10px);right:0;width:auto;margin:0;box-shadow:0 14px 35px #0008}
+  .language-toggle{align-self:auto}
+  .nav-action{text-align:center}
+}
+
 </style>
 <meta name="description" content="Explore Manglor Sadat, also searched as Manglor Sayedan, through the Sadat Shajra family tree, Sadat Nasab, ancestral histories, Pir Baba and family heritage.">
 <meta name="keywords" content="Manglor, Manglor Sadat, Manglor Sayedan, Sadat Shajra, Sadat Nasab, Sayedan, Sadat, Shajra, Peer Baba, Pir Baba">
