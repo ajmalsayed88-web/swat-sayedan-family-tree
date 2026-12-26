@@ -953,17 +953,20 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!announceme
 </script>
 
 <script>
-/* Keep the live statistics in their original desktop position; relocate them into the mobile hero. */
+/* Keep live statistics in their desktop position; place them just below the hero buttons on mobile. */
 (function(){
   const stats=document.querySelector('.discovery .stats');
-  const heroWrap=document.querySelector('.hero > .wrap');
-  if(!stats||!heroWrap)return;
+  const heroContent=document.querySelector('.hero .hero-content');
+  const heroNote=heroContent&&heroContent.querySelector('.hero-note');
+  if(!stats||!heroContent||!heroNote)return;
   const originalParent=stats.parentNode;
   const originalNext=stats.nextSibling;
   const mobile=window.matchMedia('(max-width:800px) and (hover:none) and (pointer:coarse)');
   function placeStats(){
     if(mobile.matches){
-      if(stats.parentNode!==heroWrap)heroWrap.appendChild(stats);
+      if(stats.parentNode!==heroContent||stats.nextElementSibling!==heroNote){
+        heroContent.insertBefore(stats,heroNote);
+      }
     }else if(stats.parentNode!==originalParent){
       originalParent.insertBefore(stats,originalNext&&originalNext.parentNode===originalParent?originalNext:null);
     }
