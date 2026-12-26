@@ -3426,6 +3426,8 @@ function showAdmin(value,owner=false){
   document.getElementById("ownerInviteBox").classList.toggle("hidden",!(value&&owner));
 }
 
+let pendingAdminDestination = null;
+
 async function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
@@ -3448,6 +3450,11 @@ async function login(){
    document.getElementById("loginModal").classList.add("hidden");
    status("Administrator login successful.");
    await loadMembers();
+   if(pendingAdminDestination){
+     const destination=pendingAdminDestination;
+     pendingAdminDestination=null;
+     dashboardGo(destination);
+   }
  }else{
   status("This account is not an administrator.");
  }
@@ -4793,9 +4800,12 @@ else if(destination === "branches"){
             destination === "admin" ||
             destination === "manage"){
 
-        document.getElementById("loginModal")
-            .classList.remove("hidden");
-
+        if(destination === "login"){
+            pendingAdminDestination=null;
+        }else if(!isAdmin){
+            pendingAdminDestination=destination;
+        }
+        document.getElementById("loginModal").classList.remove("hidden");
         if(destination === "manage" && isAdmin){
             loadAdministrators();
         }
@@ -4812,8 +4822,8 @@ async function start(){
  await loadMembers();
 
  const requestedPanelAction = new URLSearchParams(window.location.search).get("panelAction");
- if(requestedPanelAction === "login"){
-  document.getElementById("loginModal").classList.remove("hidden");
+ if(["login","admin","manage"].includes(requestedPanelAction)){
+  dashboardGo(requestedPanelAction);
   return;
  }
 
