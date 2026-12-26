@@ -395,32 +395,73 @@ body.home-login-open{overflow:hidden}
  }
 
 
-/* Mobile-only: keep the main navigation dropdown anchored to the header
-   and above page content when the right-side Menu button is opened. */
+/* Mobile-only: compact, right-aligned navigation dropdown.
+   Keep it attached to the Menu button instead of covering the full header/page. */
 @media (max-width:800px) and (hover:none) and (pointer:coarse){
   header{overflow:visible}
   .nav{position:relative}
   .navlinks{
     display:none;
     position:absolute;
-    top:100%;
-    left:0;
+    top:calc(100% + 9px);
+    left:auto;
     right:0;
     z-index:10020;
-    width:100%;
-    max-height:calc(100dvh - 90px);
+    width:min(276px, calc(100vw - 34px));
+    max-height:calc(100dvh - 110px);
     overflow-y:auto;
     overscroll-behavior:contain;
-    background:#17191b;
-    border:1px solid var(--line);
-    border-top:0;
-    box-shadow:0 16px 32px rgba(0,0,0,.45);
-    padding:18px 24px 22px;
+    background:linear-gradient(155deg,#24292a,#17191b 78%);
+    border:1px solid rgba(199,166,106,.38);
+    border-radius:15px;
+    box-shadow:0 18px 42px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.035);
+    padding:11px;
     flex-direction:column;
     align-items:stretch;
-    gap:16px;
+    gap:4px;
   }
   .navlinks.open{display:flex!important}
+  .navlinks > a,
+  .navlinks > .nav-action,
+  .navlinks .contact-wrap > .nav-action{
+    display:flex;
+    align-items:center;
+    width:100%;
+    min-height:40px;
+    padding:10px 12px;
+    border:1px solid transparent;
+    border-radius:9px;
+    background:transparent;
+    color:#e9e3d8;
+    font-size:13px;
+    text-align:left;
+    text-decoration:none;
+  }
+  .navlinks > a:hover,
+  .navlinks > .nav-action:hover,
+  .navlinks .contact-wrap > .nav-action:hover{
+    background:rgba(199,166,106,.11);
+    border-color:rgba(199,166,106,.2);
+    color:var(--gold2);
+  }
+  .navlinks .contact-wrap{width:100%}
+  .navlinks .contact-menu{
+    position:static;
+    width:100%;
+    margin:4px 0 2px;
+    padding:10px;
+    border-radius:9px;
+    box-shadow:none;
+  }
+  .navlinks .language-toggle{
+    align-self:stretch;
+    min-height:38px;
+    margin-top:5px;
+    border-radius:9px;
+    border:1px solid rgba(199,166,106,.28);
+    background:rgba(199,166,106,.09);
+    color:var(--gold2);
+  }
 }
 
 </style>
