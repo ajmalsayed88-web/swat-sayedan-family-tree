@@ -28,10 +28,6 @@ body.ms-side-open{overflow:hidden}
 }
 @media(max-width:800px){
   .navlinks{display:none!important}
-  /* Keep the floating dashboard launcher clear of the homepage brand/logo. */
-  .ms-menu-trigger{top:auto;bottom:18px;left:18px}
-}
-/* On phones, move the dashboard launcher to the opposite corner from the brand. */
-@media(max-width:600px) and (hover:none) and (pointer:coarse){
-  .ms-menu-trigger{top:auto;right:18px;bottom:18px;left:auto}
+  /* Restore the dashboard launcher to its original top-left position. */
+  .ms-menu-trigger{top:18px;right:auto;bottom:auto;left:18px}
 }
