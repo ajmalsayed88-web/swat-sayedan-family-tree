@@ -349,6 +349,41 @@ body.home-login-open{overflow:hidden}
   .language-toggle{align-self:auto}
   .nav-action{text-align:center}
 }
+ 
+ /* Phone-only header layout: keep the brand and hamburger in separate flex areas.
+    The coarse-pointer condition avoids changing laptop layouts at high browser zoom. */
+ @media (max-width:600px) and (hover:none) and (pointer:coarse){
+   .nav{
+     display:flex;
+     flex-wrap:nowrap;
+     justify-content:space-between;
+     align-items:center;
+     gap:8px;
+   }
+   .nav .brand{
+     flex:1 1 auto;
+     width:auto;
+     min-width:0;
+     gap:9px;
+   }
+   .nav .brand > div{min-width:0}
+   .nav .brand-title{
+     font-size:clamp(16px,4.8vw,19px);
+     white-space:nowrap;
+   }
+   .nav .brand-sub{
+     font-size:clamp(7px,2vw,8px);
+     letter-spacing:1.2px;
+     white-space:nowrap;
+   }
+   .nav .menu-btn{
+     display:block;
+     flex:0 0 auto;
+     margin-left:8px;
+     white-space:nowrap;
+   }
+ }
+
 </style>
 <meta name="description" content="Explore Manglor Sadat, also searched as Manglor Sayedan, through the Sadat Shajra family tree, Sadat Nasab, ancestral histories, Pir Baba and family heritage.">
 <meta name="keywords" content="Manglor, Manglor Sadat, Manglor Sayedan, Sadat Shajra, Sadat Nasab, Sayedan, Sadat, Shajra, Peer Baba, Pir Baba">
