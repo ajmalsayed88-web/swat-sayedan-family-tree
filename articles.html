@@ -47,13 +47,14 @@ footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#92
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.grid{grid-template-columns:1fr}.photo{height:220px}.header-inner{align-items:flex-start;flex-direction:column}.hero{padding:45px 15px 30px}.wrap{width:calc(100% - 28px)}.toolbar{align-items:stretch}.toolbar input{width:100%;flex:auto}}
 </style>
+<script type="application/ld+json" id="seo-page-schema">{"@context":"https://schema.org","@type":"CollectionPage","name":"Manglor Sadat Biographies and Ancestral Stories","url":"https://sadatshajra.com/articles.html","isPartOf":{"@id":"https://sadatshajra.com/#website"},"inLanguage":["en","ur"]}</script>
 </head>
 <body>
 <div class="topline"></div>
 <header><div class="header-inner"><a class="brand" href="index.html">Sadat Shajra</a><nav class="nav"><a class="btn" href="index.html">← Home</a><a class="btn" href="ancestor-history.html">Ancestor histories</a><button class="btn" id="languageToggle" type="button">اردو</button></nav></div></header>
 <section class="hero"><div class="kicker">Manglor Sadat · Heritage & memories</div><h1 id="pageHeading">Biographies & ancestral stories</h1><p id="pageIntro">Discover the lives, memories and contributions recorded by our family. Select a biography to read its complete story.</p></section>
 <main class="wrap"><div id="listingView"><div class="toolbar"><input id="searchInput" type="search" placeholder="Search biographies by name or title..." aria-label="Search biographies"></div><div id="biographyList" class="grid"><div class="status">Loading published biographies…</div></div></div><section id="detailView" class="detail" hidden></section></main>
-<footer>Manglor Sadat Family Heritage</footer>
+<footer>Manglor Sadat Family Heritage · <a href="/privacy.html">Privacy Policy &amp; Cookies</a></footer>
 <script>
 const SUPABASE_URL="https://mkpgibnfftqihoztpnhy.supabase.co";
 const SUPABASE_KEY="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
@@ -80,6 +81,7 @@ function renderList(){
   return '<a class="card" href="articles.html?id='+encodeURIComponent(item.id)+'"><div class="photo">'+photo+'</div><div class="card-body"><small>Family biography</small><h2 dir="'+dir+'">'+safe(name)+'</h2>'+(title?'<h3 dir="'+dir+'">'+safe(title)+'</h3>':'')+'<p class="excerpt" dir="'+dir+'">'+safe(excerpt(story))+'</p><span class="read">Read full biography →</span></div></a>';
  }).join("");
 }
+function updateArticleSEO(item,name,title,story){const url=location.origin+location.pathname+"?id="+encodeURIComponent(item.id);let c=document.querySelector('link[rel="canonical"]');if(!c){c=document.createElement("link");c.rel="canonical";document.head.append(c);}c.href=url;const d=document.querySelector('meta[name="description"]');if(d)d.content=String(story||title||name).replace(/\s+/g," ").slice(0,160);document.title=(name+(title&&title!==name?" — "+title:""))+" | Sadat Shajra";let x=document.getElementById("dynamic-story-schema");if(!x){x=document.createElement("script");x.id="dynamic-story-schema";x.type="application/ld+json";document.head.append(x);}x.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":name+(title&&title!==name?" — "+title:""),"description":String(story||"").slice(0,5000),"url":url,"inLanguage":/[\u0600-\u06ff]/.test(story||"")?"ur":"en","isPartOf":{"@id":"https://sadatshajra.com/#website"},"publisher":{"@id":"https://sadatshajra.com/#organization"},...(item.photo_url&&/^https:\/\//.test(item.photo_url)?{image:item.photo_url}:{})});}
 function renderDetail(item){
  $("listingView").hidden=true;
  const name=textFor(item,"ancestor_name","ancestor_name_ur");

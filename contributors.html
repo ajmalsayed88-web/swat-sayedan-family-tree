@@ -29,6 +29,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#92
 
 .admin-card-actions{display:flex;gap:8px;padding:0 20px 18px}.admin-card-actions .btn{flex:1}
 </style>
+<script type="application/ld+json" id="seo-page-schema">{"@context":"https://schema.org","@type":"CollectionPage","name":"Manglor Sadat Contributions and Achievements","url":"https://sadatshajra.com/contributors.html","isPartOf":{"@id":"https://sadatshajra.com/#website"},"inLanguage":["en","ur"]}</script>
 </head>
 <body>
 <div class="topline"></div>
@@ -54,7 +55,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#92
 </form></div><p id="adminStatus" role="status" aria-live="polite"></p>
 </section>
 </main>
-<footer>Manglor Sadat · Recognising service, preserving legacy</footer>
+<footer>Manglor Sadat · Recognising service, preserving legacy · <a href="/privacy.html">Privacy Policy &amp; Cookies</a></footer>
 <script>
 const SUPABASE_URL="https://mkpgibnfftqihoztpnhy.supabase.co";
 const SUPABASE_KEY="sb_publishable_t8OgRxv90fao6omiHsTmiw_1UfkbkUc";
@@ -78,6 +79,7 @@ function renderList(){
  list.querySelectorAll("[data-edit]").forEach(button=>button.addEventListener("click",()=>startEdit(button.dataset.edit)));
  list.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteContribution(button.dataset.delete)));
 }
+function updateContributorSEO(item){const url=location.origin+location.pathname+"?id="+encodeURIComponent(item.id);let c=document.querySelector('link[rel="canonical"]');if(!c){c=document.createElement("link");c.rel="canonical";document.head.append(c);}c.href=url;const d=document.querySelector('meta[name="description"]');if(d)d.content=String(item.contribution||item.role_title||item.full_name).replace(/\s+/g," ").slice(0,160);document.title=item.full_name+(item.role_title?" — "+item.role_title:"")+" | Sadat Shajra";let x=document.getElementById("dynamic-story-schema");if(!x){x=document.createElement("script");x.id="dynamic-story-schema";x.type="application/ld+json";document.head.append(x);}x.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ProfilePage","name":item.full_name,"description":String(item.contribution||"").slice(0,5000),"url":url,"isPartOf":{"@id":"https://sadatshajra.com/#website"},"mainEntity":{"@type":"Person","name":item.full_name,...(item.role_title?{jobTitle:item.role_title}:{})},...(item.photo_path?{image:photoUrl(item.photo_path)}:{})});}
 function renderDetail(item){
  $("listingView").classList.add("hidden");const view=$("detailView");view.classList.remove("hidden");
  view.innerHTML='<div class="detail-top"><a class="btn" href="contributors.html">← All contributions</a><a class="btn" href="events.html">Family events archive</a></div><div class="detail-content">'+(item.photo_path?'<img class="detail-photo" src="'+esc(photoUrl(item.photo_path))+'" alt="'+esc(item.full_name)+'">':'')+'<div class="detail-category">'+esc(item.category)+'</div><h2>'+esc(item.full_name)+'</h2>'+(item.role_title?'<h3>'+esc(item.role_title)+'</h3>':'')+'<h4>Contribution to the community</h4><div class="story">'+esc(item.contribution)+'</div>'+(item.achievements?'<h4>Achievements &amp; notable work</h4><div class="story">'+esc(item.achievements)+'</div>':'')+'</div>';
