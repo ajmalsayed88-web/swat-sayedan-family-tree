@@ -83,6 +83,8 @@ function updateContributorSEO(item){const url=location.origin+location.pathname+
 function renderDetail(item){
  $("listingView").classList.add("hidden");const view=$("detailView");view.classList.remove("hidden");
  view.innerHTML='<div class="detail-top"><a class="btn" href="contributors.html">← All contributions</a><a class="btn" href="events.html">Family events archive</a></div><div class="detail-content">'+(item.photo_path?'<img class="detail-photo" src="'+esc(photoUrl(item.photo_path))+'" alt="'+esc(item.full_name)+'">':'')+'<div class="detail-category">'+esc(item.category)+'</div><h2>'+esc(item.full_name)+'</h2>'+(item.role_title?'<h3>'+esc(item.role_title)+'</h3>':'')+'<h4>Contribution to the community</h4><div class="story">'+esc(item.contribution)+'</div>'+(item.achievements?'<h4>Achievements &amp; notable work</h4><div class="story">'+esc(item.achievements)+'</div>':'')+'</div>';
+ document.getElementById("seo-page-schema")?.remove();
+ updateContributorSEO(item);
  document.title=item.full_name+" — Contributions & Achievements | Sadat Shajra";
 }
 async function loadContributions(){
