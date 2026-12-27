@@ -89,6 +89,8 @@ function renderDetail(item){
  let story=textFor(item,"history","history_ur");
  const dir=(language==="ur"||(!item.history&&item.history_ur&&language==="en"))?"rtl":"ltr";
  const isUrduFallback=language==="en"&&!item.history&&!!item.history_ur;
+ document.getElementById("seo-page-schema")?.remove();
+ updateArticleSEO(item,name,title,story);
  $("detailView").hidden=false;
  $("detailView").innerHTML='<div class="detail-actions"><a class="btn" href="articles.html">← All biographies</a><a class="btn" href="ancestor-history.html">Ancestor histories</a></div><div class="kicker">Manglor Sadat · Family biography</div><h2 dir="'+(language==="ur"?"rtl":"ltr")+'">'+safe(name)+'</h2>'+(title?'<h3 dir="'+(language==="ur"?"rtl":"ltr")+'">'+safe(title)+'</h3>':'')+(item.photo_url?'<img src="'+safe(item.photo_url)+'" alt="'+safe(name)+'">':'')+(isUrduFallback?'<p class="excerpt">Original Urdu biography (English version not available).</p>':'')+'<div class="story" dir="'+dir+'">'+safe(story||"No biography text is available yet.")+'</div>';
 }
