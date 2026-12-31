@@ -153,17 +153,18 @@ section{padding:78px 0}
 .event-copy small{color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-size:10px}
 .event-copy h3{font:500 29px/1.15 var(--serif);margin:12px 0}
 .event-copy p{color:var(--muted);font-size:13px;margin:0 0 22px}
-footer{background:#121416;border-top:1px solid var(--line);padding:32px 0;color:#aaa59a;font-size:11px}
-.footer-row{display:flex;flex-direction:column;align-items:stretch;gap:12px}
-.footer-brand{font:18px var(--serif);color:var(--gold2)}
-.footer-tagline{color:#aaa59a}
-.footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px;margin-top:10px;max-width:620px}
-.footer-group{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
-.footer-group-title{color:var(--ivory);font:500 12px var(--serif);letter-spacing:.5px;margin:0 0 2px}
-.footer-links a{color:var(--gold2);white-space:normal;text-decoration:none}
-.footer-links a:hover{color:var(--ivory);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:800px){.footer-row{text-align:left}.footer-links{width:100%;max-width:none;gap:20px 18px}}
-@media(max-width:430px){.footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+footer{background:#121416;border-top:1px solid var(--line);padding:38px 0 42px;color:#aaa59a;font-size:12px}
+.footer-row{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+.footer-intro{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid rgba(199,166,106,.18)}
+.footer-brand{font:22px var(--serif);letter-spacing:.2px;color:var(--gold2)}
+.footer-tagline{color:#aaa59a;font-size:12px;line-height:1.7}
+.footer-links{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.2fr);gap:clamp(28px,7vw,88px);max-width:780px;width:100%}
+.footer-group{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.footer-group-title{color:var(--gold2);font:600 10px/1.5 Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;margin:0 0 5px;padding-bottom:10px;width:100%;border-bottom:1px solid rgba(199,166,106,.2)}
+.footer-links a{display:inline-block;color:#c9b88f;font-size:12px;line-height:1.6;white-space:normal;text-decoration:none;transition:color .18s ease,transform .18s ease}
+.footer-links a:hover{color:var(--ivory);transform:translateX(3px)}
+@media(max-width:800px){.footer-row{gap:21px}.footer-intro{align-items:flex-start;flex-direction:column;gap:5px;padding-bottom:17px}.footer-links{max-width:none;gap:28px}}
+@media(max-width:430px){footer{padding:30px 0 34px}.footer-links{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:16px}.footer-group{gap:10px}.footer-group-title{font-size:9px;letter-spacing:1.3px}.footer-links a{font-size:11px;line-height:1.55}}
 .preview-label{position:fixed;right:12px;bottom:12px;z-index:10;background:#c7a66a;color:#191a19;padding:7px 10px;font-size:10px;letter-spacing:1px;text-transform:uppercase;box-shadow:0 4px 20px #0006}
 @media(max-width:800px){
  .wrap{width:min(100% - 34px,650px)}
@@ -905,8 +906,10 @@ body.home-login-open{overflow:hidden}
 
 <footer>
   <div class="wrap footer-row">
-    <div class="footer-brand">SadatShajra</div>
-    <div class="footer-tagline">Preserving heritage with accuracy, dignity and care.</div>
+    <div class="footer-intro">
+      <div class="footer-brand">SadatShajra</div>
+      <div class="footer-tagline">Preserving heritage with accuracy, dignity and care.</div>
+    </div>
     <nav class="footer-links" aria-label="Footer navigation">
       <div class="footer-group">
         <h2 class="footer-group-title">Information</h2>
