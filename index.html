@@ -154,8 +154,13 @@ section{padding:78px 0}
 .event-copy h3{font:500 29px/1.15 var(--serif);margin:12px 0}
 .event-copy p{color:var(--muted);font-size:13px;margin:0 0 22px}
 footer{background:#121416;border-top:1px solid var(--line);padding:30px 0;color:#aaa59a;font-size:11px}
-.footer-row{display:flex;justify-content:space-between;align-items:center;gap:18px}
-.footer-brand{font:18px var(--serif);color:var(--gold2)}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-brand{font:18px var(--serif);color:var(--gold2);flex:1 1 150px}
+.footer-tagline{flex:1 1 230px}
+.footer-links{display:flex;flex:2 1 480px;justify-content:flex-end;flex-wrap:wrap;gap:9px 16px}
+.footer-links a{color:var(--gold2);white-space:nowrap}
+.footer-links a:hover{color:var(--ivory);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){.footer-row{flex-direction:column;text-align:center;gap:14px}.footer-links{justify-content:center;gap:10px 14px}}
 .preview-label{position:fixed;right:12px;bottom:12px;z-index:10;background:#c7a66a;color:#191a19;padding:7px 10px;font-size:10px;letter-spacing:1px;text-transform:uppercase;box-shadow:0 4px 20px #0006}
 @media(max-width:800px){
  .wrap{width:min(100% - 34px,650px)}
@@ -896,7 +901,22 @@ body.home-login-open{overflow:hidden}
 </div>
 
 <footer>
-  <div class="wrap footer-row"><div class="footer-brand">SadatShajra</div><div>Preserving heritage with accuracy, dignity and care.</div><div>Preserving heritage with accuracy, dignity and care.</div><div><a href="/privacy.html">Privacy Policy</a></div></div>
+  <div class="wrap footer-row">
+    <div class="footer-brand">SadatShajra</div>
+    <div class="footer-tagline">Preserving heritage with accuracy, dignity and care.</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/about.html">About</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/family-tree.html">Family Tree</a>
+      <a href="/family-tree-view.html">Family Tree View</a>
+      <a href="/family-print.html">Family Search &amp; Print</a>
+      <a href="/ancestor-history.html">Ancestor History</a>
+      <a href="/articles.html">Articles</a>
+      <a href="/events.html">Events</a>
+    </nav>
+  </div>
 </footer>
 
 <script>
