@@ -700,6 +700,7 @@ async function searchFamily(){
       .from("family_members")
       .select("id,name,urdu_name")
       .eq("approved",true)
+      .is("deleted_at",null)
       .ilike("name","%"+father+"%")
       .order("name")
       .limit(30);
@@ -718,6 +719,7 @@ async function searchFamily(){
       .from("family_members")
       .select("id,name,urdu_name,father_id,branch")
       .eq("approved",true)
+      .is("deleted_at",null)
       .in("father_id",fatherIds)
       .ilike("name","%"+person+"%")
       .order("name")
@@ -780,6 +782,7 @@ async function getMember(id){
     .select("id,name,urdu_name,father_id,branch")
     .eq("id",id)
     .eq("approved",true)
+      .is("deleted_at",null)
     .maybeSingle();
 
   if(error) throw error;
@@ -824,6 +827,7 @@ async function loadFamily(id){
       .from("family_members")
       .select("id,name,urdu_name,branch")
       .eq("approved",true)
+      .is("deleted_at",null)
       .eq("father_id",selected.id)
       .order("name")
       .limit(1000);
