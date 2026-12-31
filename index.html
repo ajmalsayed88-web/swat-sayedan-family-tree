@@ -1053,9 +1053,10 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!announceme
       if (!data || data.length < pageSize) break;
     }
 
-    const root = allMembers.find(member =>
-      String(member.name || "").trim().toLowerCase() === "peer baba"
-    );
+    const root = allMembers.find(member => {
+      const name = String(member.name || "").trim().toLowerCase();
+      return name === "peer baba" || name.includes("pir baba") || name.includes("ali tirmizi");
+    });
 
     if (!root) {
       stats.generations.textContent = "—";

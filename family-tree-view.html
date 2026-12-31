@@ -965,6 +965,7 @@ async function searchFamily() {
     db.from("family_members")
       .select("id,name,urdu_name,father_id,branch")
       .eq("approved",true)
+    .is("deleted_at",null)
       .ilike("name",pattern)
       .order("name")
       .limit(20),
@@ -972,6 +973,7 @@ async function searchFamily() {
     db.from("family_members")
       .select("id,name,urdu_name,father_id,branch")
       .eq("approved",true)
+    .is("deleted_at",null)
       .ilike("urdu_name",pattern)
       .order("name")
       .limit(20)
@@ -1015,6 +1017,7 @@ async function getMemberById(id) {
     .select("id,name,urdu_name,father_id,branch")
     .eq("id",id)
     .eq("approved",true)
+    .is("deleted_at",null)
     .maybeSingle();
 
   if (error) throw error;
@@ -1031,6 +1034,7 @@ async function getChildren(id) {
     .select("id,name,urdu_name,father_id,branch")
     .eq("father_id",id)
     .eq("approved",true)
+    .is("deleted_at",null)
     .order("name");
 
   if (error) throw error;
@@ -1040,11 +1044,16 @@ async function getChildren(id) {
   return children;
 }
 
+function isPeerBabaRootName(value) {
+  const name = String(value || "").normalize("NFKC").trim().toLowerCase();
+  return name === "peer baba" || name.includes("pir baba") || name.includes("ali tirmizi");
+}
+
 async function buildAncestorPath(selected) {
   const path = [selected];
   const visited = new Set([String(selected.id)]);
   let current = selected;
-  let foundPeerBaba = selected.name.trim().toLowerCase() === "peer baba";
+  let foundPeerBaba = isPeerBabaRootName(selected.name);
 
   for (let i=0; i<100 && current.father_id; i++) {
     const parent = await getMemberById(current.father_id);
@@ -1058,7 +1067,7 @@ async function buildAncestorPath(selected) {
     path.push(parent);
     current = parent;
 
-    if (parent.name.trim().toLowerCase() === "peer baba") {
+    if (isPeerBabaRootName(parent.name)) {
       foundPeerBaba = true;
       break;
     }
